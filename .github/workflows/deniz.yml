@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */3 * * *'   # v0.59.01: GitHub zamanlanmış koşuların yarısını atlıyor; 3 saatte bir istenince gerçekte ~4–6 kez çalışır
   workflow_dispatch:
 permissions:
   contents: read
