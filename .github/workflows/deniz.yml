@@ -89,7 +89,7 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude '.git' --exclude '.github' --exclude 'hatti' --exclude '_site' --exclude '_new' --exclude '_last' --exclude '.cache' ./ _site/
-          if [ -f _new/deniz/v1/index.json ]; then mkdir -p _site/deniz && cp -r _new/deniz/v1 _site/deniz/; rm -rf _last/deniz && mkdir -p _last && cp -r _new/deniz _last/;
+          if [ -f _new/deniz/v1/index.json ]; then python3 hatti/son_birlestir.py _new/deniz/v1 _last/deniz/v1; mkdir -p _site/deniz && cp -r _new/deniz/v1 _site/deniz/; rm -rf _last/deniz && mkdir -p _last && cp -r _new/deniz _last/;   # v0.60.07: düşen bölge önceki iyi veriyle kalır
           elif [ -d _last/deniz/v1 ]; then mkdir -p _site/deniz && cp -r _last/deniz/v1 _site/deniz/; echo "yeni veri yok; son veri kullanıldı"; fi
           python3 hatti/sabit_birlestir.py _site/deniz/v1   # 0.60.02: navigasyon verisi (km, th, lm, harita)
       - name: Son deniz verisini sakla
