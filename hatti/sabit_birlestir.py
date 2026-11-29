@@ -1,4 +1,4 @@
-# 0.60.02: deniz haritası kulvarının sabit verisi (km ince kıyı, th tehlike, lm liman, harita PMTiles) siteye eklenir; index.json'a kayıtları birleştirilir.
+# 0.60.02: deniz haritası kulvarının sabit verisi (km ince kıyı, th tehlike, lm liman, harita PMTiles; 0.60.06: sinir) siteye eklenir; index.json'a kayıtları birleştirilir.
 import json, os, shutil, sys
 site = sys.argv[1] if len(sys.argv) > 1 else '_site/deniz/v1'; S = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sabit', 'v1')
 p = os.path.join(site, 'index.json')
@@ -10,6 +10,8 @@ for r in I.get('regions', []):
         for k in ('km', 'th', 'lm'):
             if k in x: r[k] = x[k]
 I['harita'] = X['harita']
+if 'sinir' in X: I['sinir'] = X['sinir']      # 0.60.06: ayrıntılı Yunan karasuyu sınırı (rota motoru ve harita)
 json.dump(I, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-for d in ('km', 'th', 'lm', 'harita'): shutil.copytree(os.path.join(S, d), os.path.join(site, d), dirs_exist_ok=True)
+for d in ('km', 'th', 'lm', 'harita', 'sinir'):
+    if os.path.isdir(os.path.join(S, d)): shutil.copytree(os.path.join(S, d), os.path.join(site, d), dirs_exist_ok=True)
 print('sabit veri eklendi:', ', '.join(r['id'] for r in X['regions']))
