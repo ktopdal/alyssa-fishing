@@ -1,0 +1,240 @@
+{
+ "v": 1,
+ "gen": "2026-11-28T14:28Z",
+ "alan": [
+  22.4,
+  34.3,
+  42.0,
+  43.0
+ ],
+ "kaynak": {
+  "alan": [
+   22.4,
+   34.3,
+   42.0,
+   43.0
+  ],
+  "osm": {
+   "turkey": "2026-11-27T21:21:21Z",
+   "greece": "2026-11-27T21:21:21Z",
+   "cyprus": "2026-11-27T21:21:21Z",
+   "bulgaria": "2026-11-27T21:21:21Z",
+   "georgia": "2026-11-27T21:21:21Z",
+   "syria": "2026-11-27T21:21:21Z",
+   "lebanon": "2026-11-27T21:21:21Z"
+  },
+  "kara_indirme": "2026-11-28T14:13Z",
+  "uretim": "2026-11-28T14:28Z"
+ },
+ "nat_kaya": {
+  "toplam": 630,
+  "denizde": 92
+ },
+ "km": {
+  "doseme": {
+   "deniz": 5592,
+   "kiyi": 1695,
+   "kara": 9765,
+   "kara_dosyali": 50
+  },
+  "bayt": 1918422,
+  "nx": 196,
+  "ny": 87
+ },
+ "th": {
+  "doseme": 713,
+  "bayt": 1783492,
+  "say": {
+   "nokta": {
+    "batik": 138,
+    "engel": 46,
+    "kaya_ortulu": 1204,
+    "yasak": 16,
+    "kaya_batik": 3225,
+    "kaya_acik": 62,
+    "ciftlik": 7
+   },
+   "alan": {
+    "kaya_acik": 90,
+    "ciftlik": 300,
+    "siglik": 11,
+    "yasak": 63,
+    "kaya_ortulu": 47,
+    "batik": 26,
+    "engel": 8,
+    "kablo": 1
+   },
+   "cizgi": {
+    "kablo": 73,
+    "engel": 2,
+    "kaya_ortulu": 1
+   }
+  }
+ },
+ "lm": {
+  "n": 1015,
+  "ek": 979,
+  "doseme": 214,
+  "bayt": 167316,
+  "tum_bayt": 151697,
+  "say": {
+   "marina": 599,
+   "barinak": 33,
+   "liman": 195,
+   "demir": 188,
+   "yakit": 23,
+   "kizak": 407,
+   "feribot": 549
+  },
+  "adsiz": {
+   "marina": 248,
+   "barinak": 6,
+   "liman": 72,
+   "demir": 149,
+   "yakit": 17,
+   "kizak": 390,
+   "feribot": 191
+  }
+ },
+ "adacik": 12138,
+ "katman": {
+  "kara": 13499,
+  "adacik": 12138,
+  "kiyi": 20776,
+  "su": 448,
+  "yapi": 7011,
+  "liman": 604,
+  "lm": 1994,
+  "isaret": 2529,
+  "tehlike": 5866,
+  "ad": 14404
+ },
+ "harita": {
+  "genel": {
+   "doseme": 60,
+   "bayt": 177748
+  },
+  "ege": {
+   "doseme": 32712,
+   "bayt": 12999208
+  },
+  "marmara": {
+   "doseme": 9020,
+   "bayt": 1879765
+  },
+  "akdeniz": {
+   "doseme": 36669,
+   "bayt": 5752294
+  },
+  "karadeniz": {
+   "doseme": 36422,
+   "bayt": 4326938
+  }
+ },
+ "bolge": {
+  "ege": {
+   "batik": 89,
+   "batik_alan": 18,
+   "ciftlik": 5,
+   "ciftlik_alan": 232,
+   "engel": 33,
+   "engel_alan": 8,
+   "engel_cizgi": 2,
+   "isaret_bik": 78,
+   "isaret_fener": 265,
+   "isaret_fenerk": 953,
+   "isaret_sam": 279,
+   "kablo_alan": 1,
+   "kablo_cizgi": 33,
+   "kaya_acik": 55,
+   "kaya_acik_alan": 81,
+   "kaya_batik": 3224,
+   "kaya_ortulu": 1128,
+   "kaya_ortulu_alan": 41,
+   "lm_barinak": 21,
+   "lm_demir": 152,
+   "lm_feribot": 392,
+   "lm_kizak": 304,
+   "lm_liman": 89,
+   "lm_marina": 416,
+   "lm_yakit": 8,
+   "siglik_alan": 8,
+   "yasak": 2,
+   "yasak_alan": 20
+  },
+  "marmara": {
+   "batik": 4,
+   "ciftlik_alan": 3,
+   "engel": 7,
+   "isaret_bik": 27,
+   "isaret_fener": 65,
+   "isaret_fenerk": 222,
+   "isaret_sam": 31,
+   "kablo_cizgi": 5,
+   "kaya_acik": 4,
+   "kaya_acik_alan": 2,
+   "kaya_ortulu": 9,
+   "kaya_ortulu_alan": 1,
+   "lm_barinak": 6,
+   "lm_demir": 5,
+   "lm_feribot": 114,
+   "lm_kizak": 11,
+   "lm_liman": 53,
+   "lm_marina": 44,
+   "lm_yakit": 3,
+   "yasak_alan": 7
+  },
+  "akdeniz": {
+   "batik": 47,
+   "batik_alan": 4,
+   "ciftlik": 2,
+   "ciftlik_alan": 14,
+   "engel": 10,
+   "isaret_bik": 52,
+   "isaret_fener": 109,
+   "isaret_fenerk": 224,
+   "isaret_sam": 173,
+   "kablo_cizgi": 33,
+   "kaya_acik": 4,
+   "kaya_acik_alan": 9,
+   "kaya_batik": 1,
+   "kaya_ortulu": 61,
+   "kaya_ortulu_alan": 3,
+   "kaya_ortulu_cizgi": 1,
+   "lm_barinak": 4,
+   "lm_demir": 35,
+   "lm_feribot": 42,
+   "lm_kizak": 58,
+   "lm_liman": 31,
+   "lm_marina": 124,
+   "lm_yakit": 12,
+   "siglik_alan": 3,
+   "yasak": 11,
+   "yasak_alan": 41
+  },
+  "karadeniz": {
+   "batik": 3,
+   "batik_alan": 3,
+   "ciftlik_alan": 54,
+   "engel": 4,
+   "isaret_bik": 16,
+   "isaret_fener": 75,
+   "isaret_fenerk": 275,
+   "isaret_sam": 32,
+   "kablo_cizgi": 4,
+   "kaya_acik": 4,
+   "kaya_acik_alan": 3,
+   "kaya_ortulu": 13,
+   "kaya_ortulu_alan": 3,
+   "lm_barinak": 4,
+   "lm_demir": 5,
+   "lm_feribot": 93,
+   "lm_kizak": 27,
+   "lm_liman": 55,
+   "lm_marina": 72,
+   "lm_yakit": 2,
+   "yasak": 1,
+   "yasak_alan": 4
+  }
+ }
+}

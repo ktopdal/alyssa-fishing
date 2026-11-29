@@ -1,0 +1,30 @@
+{
+ "A_kara_cokgeni": {
+  "toplam": 13499,
+  "alan_disi": 21,
+  "km_eksik": 0,
+  "ornek": []
+ },
+ "B_rastgele": {
+  "nokta": 200000,
+  "karada": 81823,
+  "karada_ama_maskede_deniz": 0,
+  "denizde": 118177,
+  "denizde_ama_maskede_kara": 438,
+  "temkin_orani": 0.0037
+ },
+ "C_vektor": {
+  "zoom": 13,
+  "eksik": 0,
+  "cok_kucuk_4m2_alti": 5,
+  "ornek": []
+ },
+ "D_th": {
+  "kayit": 4698,
+  "kutu_disi": 0
+ },
+ "D_lm": {
+  "kayit": 1015,
+  "kutu_disi": 0
+ }
+}
