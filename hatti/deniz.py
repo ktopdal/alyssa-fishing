@@ -108,14 +108,40 @@ def pick_datasets(product_id, want='phy', pref=None):
     }
 
 
+def gecikme_penceresi(msg, t0, t1):
+    """v0.60.07: Copernicus tahmini geciktiğinde (veri seti istenen zamandan önce bitiyor) eldeki son pencere. Bulamazsa None."""
+    import re
+    m = re.search(r'time dimension exceed the dataset coordinates \[([^,\]]+),\s*([^\]]+)\]', msg)
+    if not m:
+        return None
+    a = dt.datetime.fromisoformat(m.group(1).strip().replace('Z', '+00:00')).replace(tzinfo=None)
+    b = dt.datetime.fromisoformat(m.group(2).strip().replace('Z', '+00:00')).replace(tzinfo=None)
+    T0 = dt.datetime.fromisoformat(t0); T1 = dt.datetime.fromisoformat(t1)
+    nb = min(T1, b); na = max(a, nb - (T1 - T0))
+    if na >= nb:
+        return None
+    return na.strftime('%Y-%m-%dT%H:%M:%S'), nb.strftime('%Y-%m-%dT%H:%M:%S')
+
+
 def open_sub(dsid, variables, bbox, t0, t1, zmax=None):
     import copernicusmarine as cm
-    kw = dict(dataset_id=dsid, variables=variables, minimum_longitude=bbox[0], maximum_longitude=bbox[2],
-              minimum_latitude=bbox[1], maximum_latitude=bbox[3], start_datetime=t0, end_datetime=t1,
-              coordinates_selection_method='outside')
-    if zmax is not None:
-        kw.update(minimum_depth=0, maximum_depth=zmax)
-    return cm.open_dataset(**kw)
+    def kw(a, b):
+        k = dict(dataset_id=dsid, variables=variables, minimum_longitude=bbox[0], maximum_longitude=bbox[2],
+                 minimum_latitude=bbox[1], maximum_latitude=bbox[3], start_datetime=a, end_datetime=b,
+                 coordinates_selection_method='outside')
+        if zmax is not None:
+            k.update(minimum_depth=0, maximum_depth=zmax)
+        return k
+    try:
+        return cm.open_dataset(**kw(t0, t1))
+    except Exception as e:
+        # v0.60.07 (29 Kasım): Akdeniz tahmini bir gün geride kaldığında Ege ve Akdeniz bölgeleri bütünüyle düşüyordu (derinlik dahil).
+        # Artık eldeki en son pencere alınır; bölge, derinliği ve öteki verisiyle yayında kalır.
+        w = gecikme_penceresi(str(e), t0, t1)
+        if not w:
+            raise
+        print('::warning title=Copernicus gecikmesi %s::istenen %s–%s; eldeki son pencere %s–%s' % (dsid, t0, t1, w[0], w[1]), flush=True)
+        return cm.open_dataset(**kw(w[0], w[1]))
 
 
 # ---------------------------------------------------------------- döşemeleri yaz
