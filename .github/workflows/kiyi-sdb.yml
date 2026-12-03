@@ -1,0 +1,80 @@
+# Copernicus kıyı uydu derinliği (BATHYMETRY_GLO_PHY_COASTAL_L4_MY_016_001, 100 m) indirme denemesi.
+# Elle çalışır (Actions > kiyi-sdb > Run workflow). Kutu: batı,güney,doğu,kuzey.
+# Secrets: COPERNICUSMARINE_SERVICE_USERNAME, COPERNICUSMARINE_SERVICE_PASSWORD (deniz.yml ile aynı hesap).
+# Çıktı: veri/kiyi-sdb dalı. Atıf: "Generated using E.U. Copernicus Marine Service Information".
+name: kiyi-sdb
+on:
+  workflow_dispatch:
+    inputs:
+      kutu:
+        description: 'batı,güney,doğu,kuzey'
+        default: '26.55,38.05,26.95,38.35'
+      dal:
+        description: 'çıktı dalı'
+        default: 'veri/kiyi-sdb'
+permissions:
+  contents: write
+concurrency:
+  group: kiyi-sdb
+  cancel-in-progress: false
+jobs:
+  indir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Paketler
+        run: pip install -q copernicusmarine
+      - name: İndir
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+          KUTU: ${{ inputs.kutu }}
+        run: |
+          if [ -z "$COPERNICUSMARINE_SERVICE_USERNAME" ]; then echo "Copernicus bilgileri yok"; exit 1; fi
+          mkdir -p "$RUNNER_TEMP/out"
+          cd "$RUNNER_TEMP/out"
+          python3 - <<'EOF'
+          import os
+          import copernicusmarine as cm
+          P = 'BATHYMETRY_GLO_PHY_COASTAL_L4_MY_016_001'
+          w, s, e, n = [float(x) for x in os.environ['KUTU'].split(',')]
+          cat = cm.describe(product_id=P, disable_progress_bar=True)
+          ids = []
+          for p in cat.products:
+              for d in p.datasets:
+                  vs = set()
+                  for v in d.versions[-1:]:
+                      for part in v.parts:
+                          for sv in part.services:
+                              for var in sv.variables:
+                                  vs.add(var.short_name)
+                  print('veri seti:', d.dataset_id, sorted(vs), flush=True)
+                  ids.append(d.dataset_id)
+          ok = 0
+          for did in ids:
+              try:
+                  cm.subset(dataset_id=did, minimum_longitude=w, maximum_longitude=e,
+                            minimum_latitude=s, maximum_latitude=n,
+                            output_directory='.', output_filename=did + '.nc',
+                            disable_progress_bar=True)
+                  print('indi:', did, flush=True)
+                  ok += 1
+              except Exception as ex:
+                  print('hata:', did, type(ex).__name__, str(ex)[:400], flush=True)
+          print('toplam indirilen:', ok, 'of', len(ids))
+          EOF
+          ls -la
+          printf 'Kaynak: Generated using E.U. Copernicus Marine Service Information.\nUrun: BATHYMETRY_GLO_PHY_COASTAL_L4_MY_016_001\nKutu: %s\n' "$KUTU" > OKU.txt
+      - name: Çıktıyı dala yaz
+        env:
+          DAL: ${{ inputs.dal }}
+          KUTU: ${{ inputs.kutu }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          git init -q -b tmp
+          git add -A
+          git -c user.name=ktopdal -c user.email=ktopdal@users.noreply.github.com commit -qm "Copernicus kıyı uydu derinliği: $KUTU"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/$DAL"
