@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "gen": "2026-12-04T18:10Z",
+ "not": "Alyssa ek yer adları ve noktaları: haritada olmayan koy, burun, ada adları ve yakıt gibi noktalar. Kenny'nin gönderdiği harita ekranlarından okunur (avukat görüşü: ad ve rakam gerçektir, çizgi kopyalanmaz). Harita ek katmanından çizer, arama bulur.",
+ "ad": [
+  [
+   26.7795,
+   38.2,
+   "koyu",
+   "Sığacık Koyu",
+   40
+  ]
+ ],
+ "lm": [
+  [
+   26.78183,
+   38.19527,
+   "yakit",
+   "Petrol Ofisi"
+  ]
+ ],
+ "kaynaklar": {
+  "Sığacık Koyu": "Navionics ekranı, Kenny 4 Aralık 2026; yazı yeri kendi haritamızda koyun ortası",
+  "Petrol Ofisi": "Navionics ekranı (yakıt istasyonu, balıkçı limanının kuzey rıhtımı), Kenny 4 Aralık 2026; konum fenerlere göre, ±10 m"
+ }
+}

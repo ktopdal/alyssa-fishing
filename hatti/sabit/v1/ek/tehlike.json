@@ -1,6 +1,6 @@
 {
  "v": 1,
- "gen": "2026-12-04T16:30Z",
+ "gen": "2026-12-04T18:10Z",
  "not": "Alyssa ek tehlike ve çiftlikleri: OSM'de olmayan, kendi işaretlediklerimiz. sabit_birlestir.py th karolarına katar; harita ek katmanından çizer.",
  "alan": [
   {
@@ -94,6 +94,19 @@
    "kaynak": "Esri World Imagery üzerinden çizildi (kafes kümesi + ~19 m pay); Kenny, 4 Aralık 2026"
   }
  ],
- "pts": [],
- "cizgi": []
+ "pts": [
+  [
+   26.78506,
+   38.19877,
+   "batik",
+   null,
+   null,
+   "ek-bt-001",
+   0
+  ]
+ ],
+ "cizgi": [],
+ "kaynaklar": {
+  "ek-bt-001": "Navionics ekranında 'REP (2020)' batık (2020'de bildirilmiş); Kenny'nin ekran görüntülerinden (4 Aralık 2026), Sığacık mendirek fenerlerine göre konumlandı, ±15 m"
+ }
 }
