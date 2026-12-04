@@ -1,0 +1,99 @@
+{
+ "v": 1,
+ "gen": "2026-12-04T16:30Z",
+ "not": "Alyssa ek tehlike ve çiftlikleri: OSM'de olmayan, kendi işaretlediklerimiz. sabit_birlestir.py th karolarına katar; harita ek katmanından çizer.",
+ "alan": [
+  {
+   "tip": "ciftlik",
+   "derinlik": null,
+   "ad": null,
+   "kimlik": "ek-cf-001",
+   "kesin": 1,
+   "halka": [
+    [
+     26.632432,
+     38.128907
+    ],
+    [
+     26.632432,
+     38.125673
+    ],
+    [
+     26.626209,
+     38.125673
+    ],
+    [
+     26.626209,
+     38.128907
+    ],
+    [
+     26.632432,
+     38.128907
+    ]
+   ],
+   "kaynak": "Esri World Imagery üzerinden çizildi (kafes kümesi + ~19 m pay); Kenny, 4 Aralık 2026"
+  },
+  {
+   "tip": "ciftlik",
+   "derinlik": null,
+   "ad": null,
+   "kimlik": "ek-cf-002",
+   "kesin": 1,
+   "halka": [
+    [
+     26.646803,
+     38.193254
+    ],
+    [
+     26.644563,
+     38.190122
+    ],
+    [
+     26.646532,
+     38.189252
+    ],
+    [
+     26.648772,
+     38.192383
+    ],
+    [
+     26.646803,
+     38.193254
+    ]
+   ],
+   "kaynak": "Esri World Imagery üzerinden çizildi (kafes kümesi + ~19 m pay); Kenny, 4 Aralık 2026"
+  },
+  {
+   "tip": "ciftlik",
+   "derinlik": null,
+   "ad": null,
+   "kimlik": "ek-cf-003",
+   "kesin": 1,
+   "halka": [
+    [
+     26.646753,
+     38.182016
+    ],
+    [
+     26.652114,
+     38.183605
+    ],
+    [
+     26.651191,
+     38.185528
+    ],
+    [
+     26.64583,
+     38.183939
+    ],
+    [
+     26.646753,
+     38.182016
+    ]
+   ],
+   "kaynak": "Esri World Imagery üzerinden çizildi (kafes kümesi + ~19 m pay); Kenny, 4 Aralık 2026"
+  }
+ ],
+ "pts": [],
+ "cizgi": []
+}
