@@ -1,0 +1,84 @@
+# Alyssa deniz veri hattı (tahminler, derinlik, gelgit). Yalnız veri üretir ve önbelleğe yazar; siteyi koymaz.
+# v0.60.42 (Kenny, 5 Aralık: "her seferinde 40 dakika beklemeyelim"): veri üretimi yayından ayrıldı. Bitince site-ve-deniz kendiliğinden
+#   yeni veriyle yeniden yayınlanır (workflow_run). Uygulama ya da elle eklenen veri (hatti/sabit) yayınları bu işi hiç beklemez.
+# Gerekli Secrets: COPERNICUSMARINE_SERVICE_USERNAME, COPERNICUSMARINE_SERVICE_PASSWORD (Settings > Secrets and variables > Actions)
+name: deniz-veri
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hatti/deniz.py'
+      - 'hatti/ticon.py'
+      - 'hatti/gelgit_dogrula.py'
+      - 'hatti/son_birlestir.py'
+      - 'hatti/bolgeler.json'
+permissions:
+  contents: read
+concurrency:
+  group: deniz-veri
+  cancel-in-progress: false
+jobs:
+  veri:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Paketler
+        run: pip install -q copernicusmarine numpy xarray rasterio
+      # v0.57.10: derinlik önbelleği (EMODnet + NCEI parçaları) yalnız yeni parça indiyse kaydedilir (deniz.py .cache/deniz/_yeni yazar)
+      - name: Derinlik önbelleği
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/deniz
+          key: bati-v3-${{ github.run_id }}
+          restore-keys: |
+            bati-v3-
+            bati-v2-
+            bati-v1-
+      - name: Son deniz verisi (yedek)
+        uses: actions/cache/restore@v4
+        with:
+          path: _last/deniz
+          key: deniz-last-${{ github.run_id }}
+          restore-keys: deniz-last-
+      - name: Deniz verisi
+        id: deniz
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: |
+          if [ -z "$COPERNICUSMARINE_SERVICE_USERNAME" ]; then echo "Copernicus bilgileri yok; deniz verisi atlandı"; exit 1; fi
+          python3 hatti/deniz.py --out _new/deniz/v1 --cache .cache/deniz
+      - name: Derinlik önbelleğini sakla
+        if: hashFiles('.cache/deniz/_yeni') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/deniz
+          key: bati-v3-${{ github.run_id }}
+      - name: TICON-4 önbelleği
+        uses: actions/cache@v4
+        with:
+          path: .cache/ticon
+          key: ticon4-v1
+      - name: Gelgit istasyonları (TICON-4)
+        continue-on-error: true
+        run: python3 hatti/ticon.py --out _new/deniz/v1 --cache .cache/ticon
+      - name: Gelgit doğrulaması
+        continue-on-error: true
+        run: python3 hatti/gelgit_dogrula.py --out _new/deniz/v1
+      # v0.60.07: düşen bölge önceki iyi veriyle kalır; sonuç _last'e yazılır ve site-ve-deniz onu kullanır
+      - name: Birleştir
+        run: |
+          if [ -f _last/deniz/v1/index.json ]; then python3 hatti/son_birlestir.py _new/deniz/v1 _last/deniz/v1; fi
+          rm -rf _last/deniz && mkdir -p _last && cp -r _new/deniz _last/
+      - name: Son deniz verisini sakla
+        uses: actions/cache/save@v4
+        with:
+          path: _last/deniz
+          key: deniz-last-${{ github.run_id }}
