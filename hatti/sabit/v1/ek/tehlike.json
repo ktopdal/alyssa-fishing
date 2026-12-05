@@ -1,6 +1,6 @@
 {
  "v": 1,
- "gen": "2026-12-05T16:46Z",
+ "gen": "2026-12-05T17:16Z",
  "not": "Alyssa ek tehlike ve çiftlikleri: OSM'de olmayan, kendi işaretlediklerimiz. sabit_birlestir.py th karolarına katar; harita ek katmanından çizer.",
  "alan": [
   {
@@ -6370,6 +6370,72 @@
     ]
    ],
    "kaynak": "Sentinel-2 L2A uydu taraması (Copernicus; 2025-03–2026-08): kafes kümesi + 20 m pay; Alyssa, 2026-12-05 · aday mugla:31"
+  },
+  {
+   "tip": "ciftlik",
+   "derinlik": null,
+   "ad": null,
+   "kimlik": "ek-cf-103",
+   "kesin": 0,
+   "halka": [
+    [
+     26.512332,
+     40.282934
+    ],
+    [
+     26.512113,
+     40.283045
+    ],
+    [
+     26.512094,
+     40.2834
+    ],
+    [
+     26.512542,
+     40.286651
+    ],
+    [
+     26.51325,
+     40.288137
+    ],
+    [
+     26.513421,
+     40.288292
+    ],
+    [
+     26.513596,
+     40.288345
+    ],
+    [
+     26.514115,
+     40.288252
+    ],
+    [
+     26.516628,
+     40.287622
+    ],
+    [
+     26.517569,
+     40.286826
+    ],
+    [
+     26.51759,
+     40.286508
+    ],
+    [
+     26.517414,
+     40.286342
+    ],
+    [
+     26.512606,
+     40.282982
+    ],
+    [
+     26.512332,
+     40.282934
+    ]
+   ],
+   "kaynak": "Sentinel-2 L2A uydu taraması (Copernicus; 2025-01–2026-11): kafes kümesi + 20 m pay; Alyssa, 2026-12-05 · aday kuzeyege:78"
   }
  ],
  "pts": [
