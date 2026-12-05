@@ -1,6 +1,6 @@
 {
  "v": 1,
- "gen": "2026-12-05T10:25Z",
+ "gen": "2026-12-05T15:18Z",
  "not": "Alyssa ek tehlike ve çiftlikleri: OSM'de olmayan, kendi işaretlediklerimiz. sabit_birlestir.py th karolarına katar; harita ek katmanından çizer.",
  "alan": [
   {
@@ -114,8 +114,8 @@
    0
   ],
   [
-   27.01952,
-   37.68873,
+   27.02037,
+   37.68922,
    "kaya",
    null,
    null,
@@ -127,6 +127,6 @@
  "kaynaklar": {
   "ek-bt-001": "Navionics ekranında 'REP (2020)' batık (2020'de bildirilmiş); Kenny'nin ekran görüntülerinden (4 Aralık 2026), Sığacık mendirek fenerlerine göre konumlandı, ±15 m",
   "ek-ky-001": "Navionics ekranı, Kenny 5 Aralık 2026 · Bozalan Burnu önünde kaya (Rocks), seçili nokta",
-  "ek-ky-002": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta · Bayrak Adası yanında kaya (Rocks)"
+  "ek-ky-002": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta 37°41,353′ K 27°1,222′ D · Bayrak Adası güneydoğusunda kaya (topluluk bildirimi, dar geçit uyarısıyla); önceki konum ≈ 90 m kaymıştı"
  }
 }

@@ -1,6 +1,6 @@
 {
  "v": 1,
- "gen": "2026-12-05T10:25Z",
+ "gen": "2026-12-05T15:18Z",
  "not": "Alyssa ek yer adları ve noktaları: haritada olmayan koy, burun, ada adları ve yakıt gibi noktalar. Kenny'nin gönderdiği harita ekranlarından okunur (avukat görüşü: ad ve rakam gerçektir, çizgi kopyalanmaz). Harita ek katmanından çizer, arama bulur.",
  "ad": [
   [
@@ -95,8 +95,8 @@
    40
   ],
   [
-   27.01952,
-   37.68873,
+   27.0146,
+   37.6921,
    "ada",
    "Bayrak Adası",
    30
@@ -304,8 +304,19 @@
   "Süreyya Bey Koyu": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta",
   "Han Koyu": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta",
   "Altınkoy": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta",
-  "Bayrak Adası": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta · Navionics: ada 14 m yüksek, fenerli; ad seçili kayanın yanında, ±100 m",
-  "Bayrak Adası Feneri": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta · fener adanın üstünde, ±100 m"
+  "Bayrak Adası": "Navionics ekranları, Kenny 5 Aralık 2026 · ad adanın batısında (Navionics'teki gibi; feneri OSM'de, adın üstüne binmesin), ölçek çubuğundan ±20 m",
+  "Akıntı çalkantısı": "Navionics ekranı, Kenny 5 Aralık 2026 (Water turbulence: tide rips) · iki seçili nokta, Dilek Geçidi kuzey kanalının batı ağzı",
+  "der Dilek Geçidi, sınır yakını": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)",
+  "der Bayrak güney kanalı ortası": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)",
+  "der Bayrak güney kanalı, kıyı önü": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)",
+  "der Bayrak Adası güneyi": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)",
+  "der Bayrak Adası kuzey ucu": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)",
+  "der Bayrak Adası kuzeyi": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)",
+  "der Dilek Geçidi kuzey kanalı": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)",
+  "der Dilek Geçidi kuzey kanalı 2": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)",
+  "der Psili Ammos adacığı güneyi": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)",
+  "der Engel (üstü 9 m)": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location) · 28,5–29 m suda engel, üstünde 9 m",
+  "der Dilek Geçidi doğu ağzı": "Navionics ekranı, Kenny 5 Aralık 2026 · seçili nokta (Selected location)"
  },
  "der": [
   [
@@ -337,6 +348,72 @@
    38.14895,
    49.5,
    "Güzel Koy açığı"
+  ],
+  [
+   27.02125,
+   37.69803,
+   40,
+   "Dilek Geçidi, sınır yakını"
+  ],
+  [
+   27.01797,
+   37.6878,
+   36,
+   "Bayrak güney kanalı ortası"
+  ],
+  [
+   27.0175,
+   37.68578,
+   12,
+   "Bayrak güney kanalı, kıyı önü"
+  ],
+  [
+   27.01748,
+   37.68958,
+   26,
+   "Bayrak Adası güneyi"
+  ],
+  [
+   27.01703,
+   37.69325,
+   6,
+   "Bayrak Adası kuzey ucu"
+  ],
+  [
+   27.0168,
+   37.69507,
+   22,
+   "Bayrak Adası kuzeyi"
+  ],
+  [
+   27.01613,
+   37.69738,
+   29,
+   "Dilek Geçidi kuzey kanalı"
+  ],
+  [
+   27.01605,
+   37.69973,
+   33.5,
+   "Dilek Geçidi kuzey kanalı 2"
+  ],
+  [
+   27.01602,
+   37.70135,
+   10.5,
+   "Psili Ammos adacığı güneyi"
+  ],
+  [
+   27.01732,
+   37.69828,
+   9,
+   "Engel (üstü 9 m)"
+  ],
+  [
+   27.03073,
+   37.69777,
+   66,
+   "Dilek Geçidi doğu ağzı"
   ]
  ],
  "isaret": [
@@ -371,15 +448,22 @@
    "Tepesi Delik Mağara"
   ],
   [
-   27.01952,
-   37.68873,
-   "fener",
-   "Bayrak Adası Feneri"
+   27.01493,
+   37.6992,
+   "akinti",
+   "Akıntı çalkantısı"
+  ],
+  [
+   27.01393,
+   37.69677,
+   "akinti",
+   "Akıntı çalkantısı"
   ]
  ],
  "bilgi": {
   "Harabeler (Merdivenli) Koyu": "Dip çayır ve kum. Kuzey rüzgârına kapalı.",
   "Ilıca Boğazı": "Dip kum ve çayır, yer yer kaya. Koyun dibinde çamur.",
-  "Silver Fox": "Dip çayır ve kum. Karadan ulaşılabilir. Yazın sinek çok."
+  "Silver Fox": "Dip çayır ve kum. Karadan ulaşılabilir. Yazın sinek çok.",
+  "Akıntı çalkantısı": "Boğaz akıntısı yüzünden su çalkantılı olabilir; rüzgâr akıntıya karşı esince dalga dikleşir."
  }
 }
