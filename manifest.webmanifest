@@ -1,7 +1,7 @@
 {
- "name": "Alyssa: Balık Avı, Hava Durumu",
- "short_name": "Alyssa Fishing",
- "description": "Balık · Hava Durumu · Denizcilik & Mera Zekâsı",
+ "name": "Barbossa: Navigator, Weather, Fishing",
+ "short_name": "Barbossa",
+ "description": "Navigator · Weather · Fishing",
  "id": "./",
  "start_url": "./",
  "scope": "./",
