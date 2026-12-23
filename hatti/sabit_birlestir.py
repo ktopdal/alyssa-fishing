@@ -25,6 +25,23 @@ def ek_katil(site, I):
             for i in range(i0, i1 + 1):
                 for j in range(j0, j1 + 1): dok.setdefault((i, j), []).append((tur, g))
     th = os.path.join(site, 'th'); os.makedirs(th, exist_ok=True)
+    # 0.71.10: 'kucult' = OSM tehlikesinin rota payı (m): yeri ve çevresinin derinliği ayrıntılı bilinen kayada genel 200 m yerine (pts[8]; rota motoru 77q okur)
+    kc = E.get('kucult') or {}
+    if kc:
+        for ad in os.listdir(th):
+            if not ad.endswith('.json'): continue
+            q = os.path.join(th, ad); ham = open(q, encoding='utf-8').read()
+            if not any(k in ham for k in kc): continue
+            T = json.loads(ham); d = False
+            for p in T.get('pts', []):
+                if len(p) > 5 and p[5] in kc:
+                    while len(p) < 9: p.append(None)
+                    if p[8] != kc[p[5]]: p[8] = kc[p[5]]; d = True
+            if d:
+                json.dump(T, open(q, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+                for r in I.get('regions', []):
+                    t = r.get('th')
+                    if t and ad[:-5] in (t.get('tiles') or []) and '+ek' not in str(t.get('gen', '')): t['gen'] = str(t.get('gen', '')) + '+ek' + gen
     for (i, j), L in dok.items():
         k = anahtar(i, j); q = os.path.join(th, k + '.json')
         T = json.load(open(q, encoding='utf-8')) if os.path.exists(q) else {'v': 1, 'gen': gen, 'kutu': [round(j * TS, 2), round(i * TS, 2), round((j + 1) * TS, 2), round((i + 1) * TS, 2)], 'pts': [], 'alan': [], 'cizgi': []}
