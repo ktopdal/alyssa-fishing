@@ -1,5 +1,5 @@
 # 0.60.02: deniz haritası kulvarının sabit verisi (km ince kıyı, th tehlike, lm liman, harita PMTiles; 0.60.06: sinir; 0.60.29: sdb uydudan derinlik) siteye eklenir; index.json'a kayıtları birleştirilir.
-# 0.60.39: ek/tehlike.json = OSM'de olmayan, kendi işaretlediğimiz tehlike ve çiftlikler (Kenny). th karolarına katılır (rota motoru, artı imleç, nokta kartı görür);
+# 0.60.39: ek/tehlike.json = OSM'de olmayan, kendi işaretlediğimiz tehlike ve çiftlikler. th karolarına katılır (rota motoru, artı imleç, nokta kartı görür);
 #   gereken karo yoksa açılır ve bölgenin th listesine yazılır, bölgenin th sürümüne ek sürümü eklenir (uygulama eski karoyu önbellekten vermesin). Harita ek dosyasını ayrıca çizer.
 import json, math, os, shutil, sys
 

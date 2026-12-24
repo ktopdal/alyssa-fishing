@@ -97,13 +97,13 @@ def pick_datasets(product_id, want='phy', pref=None):
         return cands[0] if cands else None
     if want == 'bgc':
         return {'chl': best('chl', [('pft', 'P1D'), ('P1D',)]), 'o2': best('o2', [('bio', 'P1D'), ('P1D',)]),   # v0.56.07: çözünmüş oksijen
-                'kd': best('kd490', [('optics', 'P1D'), ('P1D',)]),    # v0.57.03 (Kenny, Fish Radar kıyası): su berraklığı (ışık sönümü, 1/m)
+                'kd': best('kd490', [('optics', 'P1D'), ('P1D',)]),    # v0.57.03: su berraklığı (ışık sönümü, 1/m)
                 'zoo': best('zooc', [('plankton', 'P1D'), ('pft', 'P1D'), ('P1D',)])}   # v0.57.03: zooplankton (karbon, mmol/m³)
     return {
         'temp': best('thetao', [('P1D',), ('PT1H',)]),
         'cur': best('uo', [('3D', 'PT1H'), ('PT6H',), ('PT1H',), ('P1D',)]),   # MED: 3B saatlik · GLO: 3B 6 saatlik
         'zos': best('zos', [('ssh', '2D_PT1H'), ('PT1H',), ('PT15M',)]),   # 'detided' (gelgitsiz) seçilmez
-        'sal': best('so', [('P1D',), ('PT1H',)]),          # v0.56.07 (Kenny, Fish Radar kıyası): yüzey tuzluluğu
+        'sal': best('so', [('P1D',), ('PT1H',)]),          # v0.56.07: yüzey tuzluluğu
         'mld': best('mlotst', [('P1D',), ('PT1H',)]),      # v0.56.07: karışım tabakası derinliği
     }
 
@@ -392,7 +392,7 @@ def bathy_emodnet(bbox, cache):
 
 
 
-# v0.54.18 (Kenny, Fish Radar kıyası): ince derinlik döşemeleri. EMODnet DTM'nin kendi çözünürlüğü (1/16 açı dakikası = 1/960°, ~115 m),
+# v0.54.18: ince derinlik döşemeleri. EMODnet DTM'nin kendi çözünürlüğü (1/16 açı dakikası = 1/960°, ~115 m),
 # 0,1°'lik ikili döşemeler (96x96 int16, 0,1 m; güneyden kuzeye satır, batıdan doğuya sütun; kara = -32768). Telefon yalnızca gereken döşemeyi indirir.
 BF_RES = 1 / 960
 BF_TS = 0.1
@@ -554,7 +554,7 @@ def write_fine_bathy(reg, out, cache):
     return keys
 
 
-# v0.56.03 (Kenny: "derinlik eğrileri tutarsız"): eğriler ve derinlik renklendirmesi de aynı ince ızgaradan (noktanın derinliğiyle birebir tutar).
+# v0.56.03 (derinlik eğrileri tutarsızdı): eğriler ve derinlik renklendirmesi de aynı ince ızgaradan (noktanın derinliğiyle birebir tutar).
 # 0,5°'lik döşemeler: dc/<anahtar>.json (eğriler) ve dp/<anahtar>.png (renk). Ek paket yok: yürüyen kareler ve PNG yazıcı numpy + zlib.
 DC_LEVELS = [10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1000]
 DC_TS = 0.5
