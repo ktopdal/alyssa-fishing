@@ -1,6 +1,6 @@
 // service worker v2 (çevrimdışı): kabuk önbellekte; index ağ önce (4 sn sınır); bölge verisi yerelden; PMTiles aralık okuma IndexedDB parçalarından
 // Şablon (src3/sw.tpl.js): derleyici yayın ön ekini, sürümü ve kabuk listesini yerine koyar. IndexedDB şeması 76o-off.js offSchema ile AYNI.
-const P='awf-',V='0.71.10',SHELL=P+'shell-'+V,RT=P+'rt-'+V,VND=P+'vnd',OFFC=P+'off-',OFFDB=P+'off',NET_MS=4000,RT_MAX=400;
+const P='awf-',V='0.72.01',SHELL=P+'shell-'+V,RT=P+'rt-'+V,VND=P+'vnd',OFFC=P+'off-',OFFDB=P+'off',NET_MS=4000,RT_MAX=400;
 const PRE=["index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "katalog.json?v=3a6b3323c1", "vendor/maplibre/maplibre-gl.js", "vendor/maplibre/maplibre-gl.css", "vendor/pmtiles/pmtiles.js", "fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2", "fonts/bricolage-grotesque-latin-opsz-normal.woff2", "fonts/ibm-plex-mono-latin-400-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2", "fonts/ibm-plex-mono-latin-600-normal.woff2", "fonts/ibm-plex-mono-latin-ext-400-normal.woff2", "fonts/ibm-plex-mono-latin-ext-500-normal.woff2", "fonts/ibm-plex-mono-latin-ext-600-normal.woff2", "fonts/ibm-plex-sans-latin-400-normal.woff2", "fonts/ibm-plex-sans-latin-500-normal.woff2", "fonts/ibm-plex-sans-latin-600-normal.woff2", "fonts/ibm-plex-sans-latin-ext-400-normal.woff2", "fonts/ibm-plex-sans-latin-ext-500-normal.woff2", "fonts/ibm-plex-sans-latin-ext-600-normal.woff2"];
 // kabuğun hepsi inmeden yeni sürüm etkinleşmez (eksik kabukla eski önbellek silinirse çevrimdışı açılış bozulurdu); inemezse eski sürüm çalışmaya devam eder, tarayıcı sonra yeniden dener
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>Promise.all(PRE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()));});
@@ -8,7 +8,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 // bildirimler (önceki sürümde fetch dinleyicisinin içinde kalmıştı: ilk çalıştırmada eklenmeleri gerekir)
 self.addEventListener('notificationclick',e=>{e.notification.close();const h=(e.notification.data&&e.notification.data.url)||'';e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){if(h)c.postMessage({hash:h});return c.focus();}}return self.clients.openWindow('./'+h);}));});
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{};}catch(_){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'Alyssa',{body:d.body||'',tag:d.tag||'push',icon:'icon-192.png',data:{url:d.url||''}}));});
-self.addEventListener('message',e=>{if(e.data==='sw-surum'&&e.source)e.source.postMessage({sw:V});});
+self.addEventListener('message',e=>{if(e.data==='off-eski'){eskiB=null;return;}if(e.data==='sw-surum'&&e.source)e.source.postMessage({sw:V});});
 const timeout=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('zaman')),ms);p.then(v=>{clearTimeout(t);res(v);},x=>{clearTimeout(t);rej(x);});});
 async function rtPut(req,res){try{const c=await caches.open(/\/vendor\/(ocr|pocr)\//.test(new URL(req.url||req,location.href).pathname)?VND:RT);await c.put(req,res);const ks=await c.keys();for(let i=0;i<ks.length-RT_MAX;i++)await c.delete(ks[i]);}catch(_){}}
 async function offMatch(req){const ks=await caches.keys();for(const k of ks){if(k.indexOf(OFFC)!==0)continue;const c=await caches.open(k);const r=await c.match(req,{ignoreSearch:true});if(r)return r;}return null;}
@@ -20,7 +20,13 @@ const mark=r=>{try{const h=new Headers(r.headers);h.set('X-Off-Cache','1');retur
 async function netFirst(req,put,key){const net=fetch(req,{cache:'no-store'}).then(r=>{if(r.ok&&put){const cp=r.clone();put(key||req,cp);}return r;});
   try{return await timeout(net,NET_MS);}catch(_){const c=await anyMatch(key||req,true);if(c)return mark(c);try{return await net;}catch(x){return new Response('',{status:504,statusText:'offline'});}}}
 // indirilmiş bölgenin döşemesi (sorgu yok sayılır: ?g= her 6 saatte değişir) yerelden; yoksa ağ önce, sonra son kopya
-async function regionFirst(req){const c=await offMatch(req);if(c)return c;return netFirst(req,rtPut);}
+// 0.72.01: harita yenilendiyse (sayfa 76oe-eski.js, chunk '_eski' işareti) değişen kutudaki döşeme ağdan; ağ yoksa indirilmiş eski kopya (20 sn boyunca ağ denenmez)
+let eskiB=null,eskiT=0,eskiKap=0;
+async function eskiMi(p){if(!eskiB||Date.now()-eskiT>60000){try{eskiB=(await iget('chunk','_eski'))||{};}catch(_){eskiB={};}eskiT=Date.now();}
+  const m=/\/([ns])(\d+\.\d+)_([ew])(\d+\.\d+)\.[^/]*$/.exec(p);if(!m||!eskiB.kutu||!eskiB.kutu.length)return false;const la=(m[1]==='s'?-1:1)*m[2],lo=(m[3]==='w'?-1:1)*m[4],t=/\/(bf|km|th|ek\/inceh?)\//.test(p)?.1:.5;
+  return eskiB.kutu.some(k=>lo<k[2]&&lo+t>k[0]&&la<k[3]&&la+t>k[1]);}
+async function regionFirst(req){const c=await offMatch(req);if(!c)return netFirst(req,rtPut);if(!(await eskiMi(new URL(req.url).pathname))||Date.now()<eskiKap)return c;
+  try{const r=await timeout(fetch(req,{cache:'no-store'}),NET_MS);if(r.ok||r.status===404)return r;}catch(_){eskiKap=Date.now()+20000;}return c;}
 async function cacheFirst(req,loose){const c=await anyMatch(req,loose);if(c)return c;try{const r=await fetch(req);if(r.ok)rtPut(req,r.clone());return r;}catch(_){return new Response('',{status:504,statusText:'offline'});}}
 // ---- IndexedDB (sayfadaki OFF_DB ile aynı şema)
 function offSchema(db){[['reg','id'],['pm','path'],['wx','id'],['trk','id']].forEach(([n,k])=>{if(!db.objectStoreNames.contains(n))db.createObjectStore(n,{keyPath:k});});['chunk','pt'].forEach(n=>{if(!db.objectStoreNames.contains(n))db.createObjectStore(n);});}
