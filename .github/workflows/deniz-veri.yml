@@ -1,5 +1,5 @@
 # Alyssa deniz veri hattı (tahminler, derinlik, gelgit). Yalnız veri üretir ve önbelleğe yazar; siteyi koymaz.
-# v0.60.42 (Kenny, 5 Aralık: "her seferinde 40 dakika beklemeyelim"): veri üretimi yayından ayrıldı. Bitince site-ve-deniz kendiliğinden
+# v0.60.42 (her yayında 40 dakika beklenmesin): veri üretimi yayından ayrıldı. Bitince site-ve-deniz kendiliğinden
 #   yeni veriyle yeniden yayınlanır (workflow_run). Uygulama ya da elle eklenen veri (hatti/sabit) yayınları bu işi hiç beklemez.
 # Gerekli Secrets: COPERNICUSMARINE_SERVICE_USERNAME, COPERNICUSMARINE_SERVICE_PASSWORD (Settings > Secrets and variables > Actions)
 name: deniz-veri

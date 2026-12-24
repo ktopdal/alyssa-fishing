@@ -1,5 +1,5 @@
 # Alyssa: siteyi (uygulama + son deniz verisi + sabit ve elle eklenen veri) GitHub Pages'e koyar (GitHub Actions kaynağıyla).
-# v0.60.42 (Kenny, 5 Aralık: "her seferinde 40 dakika beklemeyelim"): deniz verisi artık ayrı işte üretilir (deniz-veri.yml, 6 saatte bir).
+# v0.60.42 (her yayında 40 dakika beklenmesin): deniz verisi artık ayrı işte üretilir (deniz-veri.yml, 6 saatte bir).
 #   Bu iş yalnız son üretilen veriyi önbellekten alır, hatti/sabit (elle eklenenler dahil) ile birleştirir ve yayınlar: birkaç dakika.
 #   Ana dala her yayında ve deniz-veri her başarıyla bittiğinde çalışır.
 # Gerekli ayar: Settings > Pages > Build and deployment > Source: GitHub Actions
@@ -44,9 +44,22 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+      actions: write      # yalnız eski site paketlerini silmek için
     environment:
       name: github-pages
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - id: d
         uses: actions/deploy-pages@v4
+      # Depoda en çok 2 site paketi kalır (yayındaki ve bir önceki). Daha eski sürüme dönüş git geçmişinden yapılır.
+      - name: Eski site paketlerini sil (en çok 2 kalsın)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=github-pages&per_page=100" \
+            --jq '.artifacts | sort_by(.created_at) | reverse | .[2:][].id' | while read -r I; do
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$I" && echo "silindi: $I"; done
