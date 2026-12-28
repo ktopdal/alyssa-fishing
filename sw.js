@@ -1,10 +1,22 @@
-// service worker v2 (çevrimdışı): kabuk önbellekte; index ağ önce (4 sn sınır); bölge verisi yerelden; PMTiles aralık okuma IndexedDB parçalarından
+// service worker v3 (çevrimdışı): kabuk önbellekte; index ağ önce (2,5 sn sınır; değişmediyse yeniden inmez); bölge verisi yerelden; PMTiles aralık okuma IndexedDB parçalarından
 // Şablon (src3/sw.tpl.js): derleyici yayın ön ekini, sürümü ve kabuk listesini yerine koyar. IndexedDB şeması 76o-off.js offSchema ile AYNI.
-const P='awf-',V='0.74.03',SHELL=P+'shell-'+V,RT=P+'rt-'+V,VND=P+'vnd',OFFC=P+'off-',OFFDB=P+'off',NET_MS=4000,RT_MAX=400;
-const PRE=["index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "katalog.json?v=3a6b3323c1", "vendor/maplibre/maplibre-gl.js", "vendor/maplibre/maplibre-gl.css", "vendor/pmtiles/pmtiles.js", "fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2", "fonts/bricolage-grotesque-latin-opsz-normal.woff2", "fonts/ibm-plex-mono-latin-400-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2", "fonts/ibm-plex-mono-latin-600-normal.woff2", "fonts/ibm-plex-mono-latin-ext-400-normal.woff2", "fonts/ibm-plex-mono-latin-ext-500-normal.woff2", "fonts/ibm-plex-mono-latin-ext-600-normal.woff2", "fonts/ibm-plex-sans-latin-400-normal.woff2", "fonts/ibm-plex-sans-latin-500-normal.woff2", "fonts/ibm-plex-sans-latin-600-normal.woff2", "fonts/ibm-plex-sans-latin-ext-400-normal.woff2", "fonts/ibm-plex-sans-latin-ext-500-normal.woff2", "fonts/ibm-plex-sans-latin-ext-600-normal.woff2"];
+const P='awf-',V='0.74.04',SHELL=P+'shell-'+V,RT=P+'rt-'+V,VND=P+'vnd',OFFC=P+'off-',OFFDB=P+'off',NET_MS=4000,NAV_MS=2500,RT_MAX=400;
+const PRE=["index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "katalog.json?v=3a6b3323c1", "vendor/maplibre/maplibre-gl.js", "vendor/maplibre/maplibre-gl.css", "vendor/pmtiles/pmtiles.js", "fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2", "fonts/bricolage-grotesque-latin-opsz-normal.woff2", "fonts/ibm-plex-mono-latin-400-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2", "fonts/ibm-plex-mono-latin-600-normal.woff2", "fonts/ibm-plex-mono-latin-ext-400-normal.woff2", "fonts/ibm-plex-mono-latin-ext-500-normal.woff2", "fonts/ibm-plex-mono-latin-ext-600-normal.woff2", "fonts/ibm-plex-sans-latin-400-normal.woff2", "fonts/ibm-plex-sans-latin-500-normal.woff2", "fonts/ibm-plex-sans-latin-600-normal.woff2", "fonts/ibm-plex-sans-latin-ext-400-normal.woff2", "fonts/ibm-plex-sans-latin-ext-500-normal.woff2", "fonts/ibm-plex-sans-latin-ext-600-normal.woff2"],VAR='dosyalar.a78609287c.json',KOK=new URL('./',location.href).pathname;
 // kabuğun hepsi inmeden yeni sürüm etkinleşmez (eksik kabukla eski önbellek silinirse çevrimdışı açılış bozulurdu); inemezse eski sürüm çalışmaya devam eder, tarayıcı sonra yeniden dener
-self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>Promise.all(PRE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf(P)===0&&k!==SHELL&&k!==RT&&k!==VND&&k.indexOf(OFFC)!==0).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+// 0.74.04: VAR sitedeki her dosyanın içerik kimliğini taşır. Önceki sürümün önbelleğinde aynı kimlikle duran dosya oradan alınır: güncelleme yalnız değişeni indirir (önceden harita motoru, yazı
+//   tipleri, sözlük ve gösterilmiş fotoğraflar her güncellemede baştan iniyordu)
+async function harita(c){for(const r of await c.keys())if(/\/dosyalar\.[0-9a-f]+\.json$/.test(new URL(r.url).pathname)){const x=await c.match(r);return x?x.json():null;}return null;}
+async function onceki(){let o=null;for(const k of await caches.keys())if(k.indexOf(P+'shell-')===0&&k!==SHELL){const c=await caches.open(k),h=await harita(c).catch(()=>null);if(h)o={c,h};}return o;}
+async function kur(){      // no-cache: sayfanın az önce indirdiği dosya sunucuya sorulur, aynıysa ikinci kez inmez
+  const c=await caches.open(SHELL);await c.add(new Request(VAR,{cache:'no-cache'}));const yeni=await harita(c)||{},o=await onceki().catch(()=>null);
+  await Promise.all(PRE.map(async u=>{const y=u.split('?')[0];if(o&&yeni[y]&&o.h[y]===yeni[y]){const r=await o.c.match(u,{ignoreSearch:true});if(r){await c.put(u,r);return;}}await c.add(new Request(u,{cache:'no-cache'}));}));
+  // dağıtım sürerken yarım sürüm kurulmaz: sayfa bu sürümün değilse kurulum bozulur, eski sürüm çalışmayı sürdürür, tarayıcı sonra yeniden dener
+  const x=await(await c.match('index.html')).text();if(x.indexOf('data-surum="'+V+'"')<0)throw new Error('sayfa başka sürüm');}
+// gösterilmiş dosyalar (fotoğraf, sözlük, harita yazısı) değişmediyse yeni sürüme taşınır
+async function tasi(){const yeni=await harita(await caches.open(SHELL)),o=await onceki();if(!yeni||!o)return;const rt=await caches.open(RT);
+  for(const k of await caches.keys())if(k.indexOf(P+'rt-')===0&&k!==RT){const c=await caches.open(k);await Promise.all((await c.keys()).map(async r=>{const p=new URL(r.url).pathname.slice(KOK.length);if(yeni[p]&&yeni[p]===o.h[p]){const x=await c.match(r);if(x)await rt.put(r,x);}}));}}
+self.addEventListener('install',e=>{e.waitUntil(kur().then(()=>self.skipWaiting()));});
+self.addEventListener('activate',e=>{e.waitUntil(tasi().catch(()=>{}).then(()=>caches.keys()).then(ks=>Promise.all(ks.filter(k=>k.indexOf(P)===0&&k!==SHELL&&k!==RT&&k!==VND&&k.indexOf(OFFC)!==0).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 // bildirimler (önceki sürümde fetch dinleyicisinin içinde kalmıştı: ilk çalıştırmada eklenmeleri gerekir)
 self.addEventListener('notificationclick',e=>{e.notification.close();const h=(e.notification.data&&e.notification.data.url)||'';e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus' in c){if(h)c.postMessage({hash:h});return c.focus();}}return self.clients.openWindow('./'+h);}));});
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{};}catch(_){d={body:e.data?e.data.text():''};}e.waitUntil(self.registration.showNotification(d.title||'Alyssa',{body:d.body||'',tag:d.tag||'push',icon:'icon-192.png',data:{url:d.url||''}}));});
@@ -19,6 +31,10 @@ const mark=r=>{try{const h=new Headers(r.headers);h.set('X-Off-Cache','1');retur
 // ağ önce (sınırlı süre), sonra önbellek; geç gelen ağ yanıtı yine önbelleğe yazılır
 async function netFirst(req,put,key){const net=fetch(req,{cache:'no-store'}).then(r=>{if(r.ok&&put){const cp=r.clone();put(key||req,cp);}return r;});
   try{return await timeout(net,NET_MS);}catch(_){const c=await anyMatch(key||req,true);if(c)return mark(c);try{return await net;}catch(x){return new Response('',{status:504,statusText:'offline'});}}}
+// sayfa: ağ önce ki yeni sürüm hemen görünsün. Tarayıcı elindeki kopyayı sunucuya sorar, değişmediyse yeniden inmez (0.74.04; önceden her açılışta 1,5 MB iniyordu). Yanıt 2,5 sn'de gelmezse kabuktaki sürüm
+//   açılır. Ağdan gelen sayfa kabuğa yazılmaz: kabuk hep kendi sürümünün tamamıdır, çevrimdışı açılışta dosyası eksik kalmaz.
+async function sayfa(req){const net=fetch(req,{cache:'no-cache'});net.catch(()=>{});
+  try{const r=await timeout(net,NAV_MS);if(r.ok||r.type==='opaqueredirect')return r;throw 0;}catch(_){const c=await(await caches.open(SHELL)).match('index.html')||await caches.match('index.html');if(c)return mark(c);try{return await net;}catch(x){return new Response('',{status:504,statusText:'offline'});}}}
 // indirilmiş bölgenin döşemesi (sorgu yok sayılır: ?g= her 6 saatte değişir) yerelden; yoksa ağ önce, sonra son kopya
 // 0.72.01: harita yenilendiyse (sayfa 76oe-eski.js, chunk '_eski' işareti) değişen kutudaki döşeme ağdan; ağ yoksa indirilmiş eski kopya (20 sn boyunca ağ denenmez)
 let eskiB=null,eskiT=0,eskiKap=0;
@@ -54,6 +70,6 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(/\.pmtiles$/.test(p)){e.respondWith(pmServe(r,u));return;}
   if(/\/deniz\/v1\/(bf|dc|dp|km|th|lm|ek\/ince|ek\/inceh)\/[^/]+\.(bin|png|json|gz)$/.test(p)&&!/\/(index|tum)\.json$/.test(p)){e.respondWith(regionFirst(r));return;}   // döşeme: indirilmiş bölgedeyse yerelden, değilse ağ önce
   if(/\/deniz\/|\/harita\//.test(p)){e.respondWith(netFirst(r,rtPut));return;}   // index.json, Copernicus tahmini: ağ önce, sonra son kopya
-  if(r.mode==='navigate'||/\/(index\.html)?$/.test(p)){const K=/\/navigator\.html$/.test(p)?'navigator.html':'index.html';e.respondWith(netFirst(r,(k,res)=>caches.open(SHELL).then(c=>c.put(K,res)),K));return;}   // 0.66.05: Navigator denemesi kendi kopyasıyla (ana uygulamanın kabuğunu ezmez)
+  if(r.mode==='navigate'||/\/(index\.html)?$/.test(p)){e.respondWith(sayfa(r));return;}
   if(/[?&]v=/.test(s)||/\/(vendor|fonts|anim|hero|deneme)\//.test(p)||/\.(png|webp|svg|woff2|css|js|webmanifest)$/.test(p)){e.respondWith(cacheFirst(r));return;}
   e.respondWith(netFirst(r,rtPut));});   // geri kalan (ör. paket/ozel.enc.json, parmak izsiz JSON): ağ önce, sonra son kopya
