@@ -6863,6 +6863,7 @@ html.magaza .prosoon:not(.ucopy){display:none!important}
 .pkt-neden{display:flex;gap:8px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#C9A227 16%,transparent);font:600 14px/1.4 var(--body)}
 .pkt-neden svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pkt-durum{margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13.5px}.pkt-durum span{color:var(--muted)}
+.pkt-hes{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}.pkt-hes p{margin:0;flex:1 1 190px;font-size:14px;line-height:1.4}
 .pkt-ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .pkt-k{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
 .pkt-k.pkt-pro{border-color:color-mix(in srgb,#C9A227 60%,var(--line))}
