@@ -1,0 +1,8 @@
+Pusula sayfasındaki harfler (yalnız gereken harfler ayrıldı) / Lettering on the compass page (subsets):
+Cinzel: Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+EB Garamond: Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+Playfair Display: Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display)
+Marcellus: Copyright (c) 2012, Brian J. Bonislawsky DBA Astigmatic (AOETI)
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+
+Harita / Map: Piri Reis, 1513 (kamu malı / public domain), https://commons.wikimedia.org/wiki/File:Piri_reis_world_map_01.jpg
