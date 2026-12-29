@@ -8440,6 +8440,20 @@ html.pkt-0 .pz::after,html.pkt-1 .pz.plus::after{content:"";width:7px;height:8px
 .nobadge .hl.iki .hlc svg{width:15px;height:15px}:is(#hourly,#hX2):not(.nobadge) .hl.iki .hls{display:none}
 .hkiy{margin:10px 0 12px;padding:3px 13px;border-radius:16px;border:1px solid var(--line);background:var(--surface-2)}
 
+.htab .lbl small.lws{display:flex;justify-content:space-between;align-items:baseline;gap:5px;align-self:stretch;margin-right:4px}.nobadge .htab .lbl small.lws{margin-right:-2px}
+.htab .lbl small.lws em{font-style:normal;font-weight:700;color:var(--brand);white-space:nowrap}:is(#hourly,#hX2):not(.nobadge) small.lws.ky em{display:none}
+
+#hourly.hone>#hBar.hmenu{width:min(322px,calc(100% - 20px))}
+#hBar.hmenu .hmlist,#hBar.hmenu .hmoto{width:100%}.hmx i{font-style:normal;white-space:nowrap}
+#hBar.hmenu .hmlist .btn.hmr{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;justify-content:stretch;gap:11px;min-height:40px;padding:0;border:0;background:none!important;box-shadow:none;text-align:left;white-space:normal;color:var(--ink)}
+.hmr .hma{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:0 4px;min-width:0;min-height:38px;padding:3px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);font:500 14px/1.2 var(--body)}
+.hmr .hma b{font-weight:inherit;min-width:0}#hBar.hmenu .hmlist .hmr .hma small{flex:1 0 100%;margin:0;font:600 11px/1.2 var(--body);color:var(--brand)}
+.hmr[aria-pressed="true"] .hma{background:color-mix(in srgb,var(--brand) 14%,var(--surface));border-color:var(--brand);font-weight:700}
+.hmr .hmx{min-width:0;font:500 12.5px/1.28 var(--body);color:var(--muted0,var(--muted));text-wrap:balance}
+.hmr.xmore .hma{border-style:dashed}.msel .hmr.xmb.nod{opacity:1;text-decoration:none}.hmr.nod .hma{opacity:.5;text-decoration:line-through}
+.hmr:active .hma{transform:scale(.98)}
+@media (max-width:349px){#hBar.hmenu .hmlist .btn.hmr{grid-template-columns:108px minmax(0,1fr);gap:8px}.hmr .hma{padding:3px 8px}.hmr .hmx{font-size:12px}}
+
 .hmoto{margin-top:7px;padding:4px 6px 2px;border-top:1px solid var(--line)}
 .otoz{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin:3px 0 6px}
 .otoz span{display:grid;min-width:0}.otoz em{font:500 11px/1.25 var(--body);color:var(--muted0,var(--muted))}.otoz b{font:700 13px/1.2 var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
