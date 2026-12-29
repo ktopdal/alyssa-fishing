@@ -1,13 +1,13 @@
 (function(){"use strict"
 ACILIS.basladi()
 const APP_NAME="Barbossa",APP_SHORT="Barbossa",APP_FULL="Barbossa: Navigator · Weather · Fishing"
-const APP_VERSION="0.74.09"
+const APP_VERSION="0.74.10"
 const PREVIEW=false
 const EDITION="genel"
 const MAGAZA=(()=>{try{const C=window.Capacitor
 return!!(C&&(typeof C.isNativePlatform==="function"?C.isNativePlatform():C.platform&&C.platform!=="web"))||/[?&]magaza=1\b/.test(location.search)}catch(e){return false}})()
-try{if(MAGAZA)document.documentElement.classList.add("magaza")}catch(e){}const CHANGELOG=[{v:"0.74.09",u:["Balıklar Baştan Yazıldı","Bu Hangi Balık? Gövdesinden Bul","Zehirli Türler ve İlk Yardım"],notes:["Balıklar sayfası baştan yazıldı. Artık balığın kendisini anlatır: bu ne balık, alınır mı, yenir mi? Nasıl tutulacağı kendi sayfasında: balığın sayfasında Nasıl Tutulur?’a ya da Fishing’de türe dokun.","Bu Hangi Balık?: önce gövdesini, sonra üstünde gördüğün işareti seç; çizimli adaylar azalır. İnternet gerekmez. Fotoğrafını çekip balıklarla yan yana da bakabilirsin.","Her balığın yeni bir sayfası var: numaralı çizimle nasıl tanınır, karıştığı balıktan farkı ne, boyuna göre Al mı, Bırak mı? cetveli, lezzetli ve yumurtladığı aylar, ömrü ve derinliği.","Dokunma, Yeme: balon balığı, aslan balığı, trakonya, iskorpit, iğneli vatoz ve sokar tek kartta. Soktu mu? düğmesi ilk yardımı adım adım gösterir; sıcak su için 30 dakikalık sayaç, 112 ve 114 düğmeleri var. İnternetsiz çalışır.","Bu Ay Sofrada: şimdi hangi balığın zamanı, nasıl pişirilir, tek bakışta. Balıklarla tanış: tuttuğun balık kendiliğinden işaretlenir, gördüğüne Gördüm dersin.","Yedi yeni tür: balon balığı, aslan balığı, sokar, iğneli vatoz, çizgili yılan-kedi balığı, hamsi ve sardalya; listede artık 52 tür var. Eski 22 çizim de yenilendi: bantlar, lekeler ve yüzgeçler yerinde.","ABD sularında eyalet kuralları seçtiğin dilde yazılır. Av kaydına balon balığı girersen uygulama yenmeyeceğini söyler."]},{v:"0.74.08",u:["Deniz Katmanları: Balık Bugün Kaç Metrede?","Big Game’e Dokuz Yeni Kart","İz Kaydı ve Teknen Kendi Ekranında","Her Değer En İyi Tutan Modelden"],notes:["Yeni sayfa: Deniz Katmanları. Balığını seç; bugün kaç metrede aranacağını, soğuk suyun nerede başladığını, derindeki akıntıyı ve suyun hâlini çizimle gösterir. Önümüzdeki günlere de bakarsın. Balıklar’da ve Araçlar’da; Bugün’deki eski kartın yerini aldı.","Big Game’de dokuz yeni kart: Balık Oltada, Al mı Bırak mı?, Şu An Kim Açık?, Yem Derinliği, Sırtı Düzeni, Çıkmadan Önce, Buz ve Et, Kırılmaya Güven ve Vuruş Defteri. Dönemi kapalı türde kartlar tek satıra iner.","Big Game’de boydan kilo daha doğru: 205 cm orkinos artık 177 değil 158 kg görünür; kılıç, marlin ve yelken de eklendi. Nerede? kartı yazın sıcak suda boş kalmıyor. Kılıç, beyaz orkinos, yazılı orkinos ve mızrak av kaydındaki listede; yasal boy ve dönem uyarısı onlarda da çalışır.","Navigator’da düğmeler iki sıra oldu: altta İz, Bakım, Akü ve Enerji, Kalkış Kontrolü ve Bağlama Yeri. Teknenin adına dokununca teknenin kendi ekranı açılır: ölçüleri, menzili, güvenli sınırları ve durumu tek yerde.","İz Kaydı’nın kendi ekranı var: büyük kırmızı düğmeyle başlar; süre, mesafe ve hız, yolunun çizimiyle birlikte görünür. Eski yolculukların küçük resimleriyle altta durur; adını yazar, haritada açar, paylaşırsın.","Yakıt hesabı Seyir ekranına geldi: rotandaki yakıta dokun. Av süresini de ekleyince deponun yetip yetmediğini ve yedek kalıp kalmadığını söyler.","Hava: ECMWF artık 9 km’lik modelden gelir. Otomatik, sıcaklıktan görüşe her değeri yakındaki istasyonun ölçümüne en yakın modelden alır. Model Kıyas Tablosu’nda yapay zekâ modeli AIFS de hazır durur. Saatlik tabloda Rüzgâr ve Hamle satırının yanında seçili model yazar.","Pro’ya giren bölümlerin yanında artık PRO rozeti var. Rigler’de düğmeler başlığın altına, iki sıraya geldi. Envanter’de Markalarım kendi kutusunun içinde. Kullanılmayan birkaç kart kalktı."]},{v:"0.74.07",u:["iPhone’da Yerinde Duran Alt Çubuk","Daha Kısa Üst Başlık","Haritada Daha Açık Düğmeler"],notes:["iPhone’da klavye kapandıktan sonra alttaki çubuk ekranın ortasına çıkıyordu. Önceki düzeltme yeni iPhone yazılımında yetmiyordu; artık çubuk, başlık ve pencereler hata sürerken de yerinde durur.","Üst başlık kısaldı: tarih ve son güncelleme saati Harita ve Düzenle’nin üstünde; deniz bilgisi, koordinat ve konum adı yukarı çıktı. Başka saat dilimindeki bir konumda tarih ve saat oranınkidir.","Teknesi olanlar için Bugün sayfasına isteğe bağlı bir satır: Bugün çıkılır mı? Düzenle’den açılır, istediğin yere sürüklenir; en üstteyken 15 Gün düğmesinin yanında durur. Dokununca Gitmeli miyim? kartı açılır.","Dar telefonda haritadaki Rota ve Menü düğmelerinin altında adları yazar. Rota hazırlarken haritaya basılı tutunca önce sorulur: Varış Yap ya da Noktayı Kaydet; nokta kaydederken rotan değişmez.","Konumunu telefonun konumuyla eklediğinde kıyıda ya da karada çıkarsan bir kez sorulur: Kıyıdan mı, Tekneyle mi? Tekneyle dersen konum önündeki denize alınır.","Balıklar’da arama kutusu en üstte, yazınca yalnız sonuçlar görünür. Demir alarmında düğmeler hep ekranın altında. iPhone’da pencere açıkken arkadaki sayfa kaymaz."]},{v:"0.74.06",u:["iPhone’da Alt Çubuk Yerinde Duruyor"],notes:["iPhone’da klavye kapandıktan sonra alttaki çubuk bazen ekranın ortasına çıkıyor, üstteki başlık kayboluyordu. Artık ekrana ilk dokunuşunda ikisi de yerine döner."]},{v:"0.74.05",u:["Uygulama Daha Çabuk Açılıyor"],notes:["Uygulamayı ilk kez açan boş ekrana bakmaz: karşılama görüntüsü bir iki saniyede gelir, gerisi arkadan iner. Bağlantı yavaşsa ekranda yazar.","Sonraki açılışlar da kısaldı. Koyu temada açılırken ekran bir an açık renge dönmez, konumunun adı hemen yazar.","Güncelleme yarım inerse uygulama telefondaki sürümle açılır; o da yoksa yeniden dener ve sorar.","Sürüm notlarında son 30 sürüm durur; daha eskiler listenin sonundaki düğmeyle gelir."]},{v:"0.74.04",u:["Daha Hızlı Açılış, Seyirde Daha Az Pil"],notes:["Yavaş telefonlarda uygulama yaklaşık iki kat hızlı açılır. Sekmeler dokununca daha çabuk gelir, bir ayar değişince ekran beklemez.","Seyirde pil daha yavaş biter, telefon daha az ısınır: harita yalnız tekne yer değiştirince çizilir. Harita açıkken altta kalan sayfanın hareketli çizimleri de durur.","Rota Üstte açıkken harita küçük yön oynamalarında titremez; tekne dönünce harita yine döner.","Daha az internet: değişmeyen sayfa her açılışta yeniden inmez, güncelleme yalnız değişen dosyaları indirir. İnternet yavaşsa uygulama beklemez, telefondaki sürümle açılır."]},{v:"0.74.03",u:["Kalkışta Gün Işığı, Yasak Türlerin Tam Listesi"],notes:["Kalkış kontrolüne gün ışığı satırı geldi: varış gün batımından sonraya kalıyorsa söyler, aynı gün dönüş için en geç saati yazar. Gözle geçilecek bölüm karanlığa denk geliyorsa ayrıca uyarır.","Harita: derinlik ve tehlike verisi inmezse kırmızı bir şerit çıkar, boş deniz güvenli gibi görünmez. Rota gemi demir yerinden geçiyorsa not yazar. Rota aramasında marinalar ve barınaklar da çıkar.","Bakım: yeni motorun ilk 20 saat servisi, dizel içten takma motorda şanzıman yağı ve triger kayışı eklendi. Motor saati sürütmede de sayılır, karada araçla giderken sayılmaz. Tarih değişince takvimde eski kayıt kalmaz.","Genel Kurallar’da avı bütün yıl yasak türlerin tam listesi ve kartı olmayan türlerin en küçük boyu var. Av kaydederken yasak tür, yasak dönem ya da küçük boy varsa söyler; ağırlık akla yatmıyorsa sorar.","Yarım kalan form kaybolmaz: kaydetmeden çıkarsan yazdıkların bir dahaki açılışta geri gelir. Daha sayfasında Yedekle düğmesi var; kayıtlarını dosyaya alıp geri yükleyebilirsin.","Sekme adları ve küçük yazılar güneşte daha okunur, gece haritasında onay penceresi de kırmızı düzende. Sözlük başlıkları seçtiğin dilde. Uzak bir yerin güneş ve ay saatleri o yerin saatiyle. Ekran okuyucu pencereleri ve alarmları söyler."]},{v:"0.74.02",u:["Tekne Masrafları, Kendi Teknen ve Günlük Bildirim"],notes:["Araçlar’da Tekne Masrafları: bağlama, sigorta, bakım, yakıt ve öteki giderleri yaz, teknenin yılda, ayda, haftada, günde, motor saatinde ve deniz milinde ne tuttuğunu gör. Kiraya vermeyi düşünüyorsan başabaş kirayı, önerilen kirayı ve kâr zarar noktasını da çıkarır.","Aynı sayfada Bölüş: çıkışta kim ne ödedi yaz, kimin kime ne vereceği çıksın. Yakıtı litre fiyatından, teknenin payını masraflarından hesaplar; sonucu arkadaşlarına gönderebilirsin.","Teknem: kendi teknenin markasını, modelini, ölçülerini, motorunu ve depolarını yazabilirsin. Yazdığın kadarıyla menzil, süre, en uzak mera, gövde hızı ve bağlama alanı çıkar. Yarım yol ve tam yol ayrı satırda; rota işaretli satırla hesaplanır.","Her gün tek bildirim: en iyi balık saati, ortalama sıcaklık, yağmur ya da kar ve varsa hava uyarısı. Fırtına, gök gürültülü fırtına, dolu, çok kuvvetli yağış ya da kaba deniz geliyorsa ayrıca uyarır. Daha › Bildirimler’den açılır; her gün kendiliğinden gelmesi için mağaza uygulaması gerekir.","Balık Nerede artık en iyi üç yerine beş yeri gösterir; dördüncü ve beşinci haritada daha küçük balıkla işaretli.","Gizlilik metni güncellendi: konumun, bildirimlerin ve bilgilerin kime gittiği daha açık yazıyor. Paketlerin fiyatı yalnız mağazadan gösterilir.","Güvenlik: seyirde rotanın dışına çıkınca ses ve titreşimle de uyarır. Demir alarmı telefon uykudan dönünce boşuna çalmaz. Yeri yanlış 39 barınak haritadan kaldırıldı. Kayıt yazılamazsa ya da açılamazsa uygulama bunu söyler ve yedekten geri getirir."]},{v:"0.74.01",u:["Balıklar, Araçlar, Bakım ve Senin Sekmen"],notes:["Türler sayfasının yerine Balıklar geldi: şu an bu sularda çıkan balıklar, yasal boyu, yasak dönemi, sevdiği su ve takımı tek kartta. Tanımadığın balığın fotoğrafını çek, çizimlerle yan yana karşılaştır.","Takvim, Bugün sayfasının içine 15 Gün düğmesi olarak taşındı. Alt çubukta boşalan yer senin: en çok kullandığın aracı ya da kendi kurduğun sayfayı koy, değiştirmek için sekmeye basılı tut.","Daha sayfasında Araçlar: Pusula, Demir Alarmı, Akü ve Enerji, Bakım, Birim Çevirici, Sürüklenme ve Kurşun, Düğüm Kütüphanesi ve Sözlük tek yerde, büyük düğmelerle.","Bakım kendi sayfasında: motor yağından can salına 14 hazır madde, kalan gün ve motor saati, geçmiş, masraf ve fatura fotoğrafı. Göstergedeki saati bir kez yaz; seyirde geçen süre kendiliğinden eklenir.","Avlarım yenilendi: yılın özeti, aylara göre av sayısı, türlerin rekorları ve avlarından çıkan en iyi saat, rüzgâr, derinlik. Balık gelmeyen çıkışı da yazabilirsin; öneriler ondan da öğrenir.","Teknem: hazır teknelerde motorunu seçince yakıt tüketimi kendiliğinden yazılır, istersen kendi değerini girersin.","Yapay zekâya bir şey gitmeden önce neyin, kime gittiği yazar ve iznin bir kez sorulur; Ayarlar’dan geri alabilirsin. Yapay zekâ cevaplarının altında Bildir var.","Küçük yazılar büyüdü, küçük düğmelerin dokunma alanı genişledi."]},{v:"0.73.10",u:["Yeni Başlıklar, Teknem ve Daha Temkinli Rota"],notes:["Sayfa başlıkları yenilendi: ad, her sayfada aynı yerde ve fotoğrafın üstünde durur; tarih, zemin, koordinat ve konum üstte alt alta yazar. Navigator’da Demir, Pusula, Harita, Seyir ve Marina düğmeleri tek sırada.","Fishing’de ısırma puanı ve av puanı tek kartta toplandı: en iyi av saati, nedenleri ve yağmur uyarısı birlikte görünür.","Rüzgâr ve hamle uygulamanın her yerinde seçtiğin birimle yazar, yanında ikinci birim durur. Harita teması Otomatik’te gündüz açık, gün batınca gece olur.","Cam görünüm tek anahtarla açılıp kapanır. Telefon uygulamasında pil tasarrufu açılınca kendiliğinden kapanır, bitince geri gelir.","Teknem: Alya 8 ve Alyssa Sky/Fly 11 ölçüleriyle hazır gelir, kendi tekneni artı düğmesiyle eklersin. Onaylayınca bütün değerler kilitlenir ve kart kısa bir özete iner. Tekne ve kaptan fotoğrafı üç küçük çubukla yerine oturur.","Akü ve Enerji’de kahve makinesi ya da tuvalet gibi kısa çalışan cihazlar günde kaç kullanım olduğuyla girilir; hazır sayılar teknedeki kişi sayısına göre gelir. Cihaz ancak Tamam’a basınca eklenir.","Rota daha temkinli: teknenden alçak bir köprünün altından geçen rota geçersiz sayılır, gereken veri inmediyse kartta kırmızı yazar, kaba derinlik ondalıksız gösterilir.","Seyirde doğruluğu kötü konum sayılmaz, rotadan ayrılınca uyarı daha erken gelir, konum kesilince üstte kırmızı yazar. Demir alarmı kendiliğinden susmaz; konum uzun süre gelmezse yine çalar.","İçe aldığın GPX rotası denetlenir: karadan, sığdan ya da yasak alandan geçen bölümü haritada kırmızı olur.","Gece haritasında kara ile deniz ayrıldı. Ayın doğuş ve batış saati dakikası dakikasına hesaplanır. Telefonunun saati konumun saatinden farklıysa üstte konumun saati yazar.","Haritada basılı tuttuğun noktanın denizde mi karada mı olduğu önce kendi kıyı verimizden okunur. Google haritası yalnız seçtiğin açılışta kalır; harita yeniden açılınca kendi haritamız gelir."]},{v:"0.73.09",u:["Solunar Kartı Fishing Sayfasında"],notes:["Solunar kartı, uygulamayı daha önce kullananlarda da Fishing sayfasına, ısırma puanının altına taşındı. Yerini istersen Düzenle’den değiştirirsin.","Uygulama ilk kez açılırken karşılama ekranından önce boş sayfa görünmüyor; dilin Türkçe değilse açılışta Türkçe yazı belirmiyor."]},{v:"0.73.08",u:["Yeni Solunar Kartı","Daha Sade Bir Harita"],notes:["Fishing sayfasında, ısırma puanının altında yeni Solunar kartı: günün 24 saati, güneşin ve ayın gökyüzündeki yolu, major ve minor dönemler, ayın o günkü hâli ve en iyi pencere tek resimde. Ay en yüksekte ya da en alçaktayken major, ufku keserken minor olur; küçük tekne şu anki saati gösterir.","Harita: dokunmak yalnız açık pencereyi kapatır; nokta seçmek için parmağını basılı tut. Tek pencerede derinlik, dip türü, kıyıya uzaklık ve 100 metre içindeki fener ya da batık var, Konumu Kaydet en altta. Kayıtlı konumu taşımak için işaretini basılı tutup sürükle. Artı imlecin bulut düğmesi o noktanın önümüzdeki saatlerdeki havasını gösterir.","Üstteki konum adı artık düğme: dokununca Konumlar açılır, tarih ve güncelleme saati altında. Saatlik tabloda UV sıcaklığın altında renkli bant oldu, boş satırlar artık gizlenmiyor, Düzenle doğrudan tablonun düzenini açıyor. Konumun karadaysa tablo bunu söyler.","Android uygulamasında üstteki başlık çubuğu kalktı, klavye yazı kutusunu örtmüyor ve Google hesabınla girebiliyorsun.","Düzeltildi: bağlantı zayıfken ayrıntılı derinlik bir kez inmeyince uygulama kapanana dek kaba derinlik görünüyordu; artık kendiliğinden yeniden deniyor, rota da eksik veriyle hesaplandıysa bunu söylüyor."]},{v:"0.73.07",u:["Noktaların Yalnız Sende"],notes:["Kaydettiğin noktalar ve rotalar yalnız sende: telefonunda, hesabınla girdiysen öteki cihazlarında da durur. Nokta kaydederken çıkan Sadece ben kutusu ile rota ayrıntısındaki Görünürlük seçimi kalktı. Daha önce herkese açık diye işaretlediklerin de özel oldu; hiçbiri paylaşılmamıştı. Bir noktayı ya da rotayı Paylaş düğmesiyle istediğin kişiye göndermek eskisi gibi."]},{v:"0.73.06",u:["Yeni Giriş Ekranı"],notes:["Giriş artık ayrı ve sade bir ekranda: Apple, Google ya da e-posta ile devam et. Hesabın yoksa ilk girişte açılır; e-postayla yeni hesap açarken şifre iki kez yazılır, ad isteğe bağlıdır. Giriş bitince ana sayfa açılır. Hem telefonda hem hesapta veri varsa hangisinin kalacağı aynı ekranda sorulur. Apple düğmesi yerinde, yakında çalışacak. Girişsiz başlamak eskisi gibi. Herkese açık kaydedilen POI’nin tam yeriyle göründüğü kayıt ekranında açıkça yazıyor. Gizlilik politikasına bu ve hesap açarken yazılan ad eklendi; bu yüzden koşullar bir kez yeniden onaylanır."]},{v:"0.73.05",u:["Yunan Adalarının Marinaları"],notes:["Navigator › Marinalar listesine yakın Yunan adalarının marinaları eklendi: Kos, Leros (Leros Marina ve Lakki Marina), Samos, Midilli ve Rodos. Her birinde VHF kanalı ve çağrı adı, telefon, yer sayısı, su çekimi, girerken dikkat edilecekler, hizmetler ve giriş limanı bilgisi var; kaynakların çeliştiği yerde küçük değeri yazdım ve altta belirttim. Haritadaki rozete dokununca da açılıyor. İzmit Körfezi, Güney Marmara ve Osmangazi Köprüsü’nde on fenerin ışık yazısı güncellendi."]},{v:"0.73.04",u:["Köprüler ve Boğaz Rotaları"],notes:["Köprüler deniz haritasında: Boğaz’ın üç köprüsü, Haliç’teki köprüler, Osmangazi, 1915 Çanakkale, Cunda ve Dolap Boğazı. Ortadaki sayı altındaki açıklık, metre olarak; ≈ varsa yaklaşık, ? varsa bilinmiyor. Teknem’e su üstü yüksekliğini yazarsan rota alçak bir köprünün altından geçtiğinde uyarırım. Boğaz rotaları düzeldi: Kandilli önünde ayırım hattını kesip zikzak yapan rota artık kendi şeridinde kalıyor ve hattan uzak duruyor. Teos gibi dar ağızlı limanlardan Orta ve Açıktan seçiliyken de rota çıkıyor; geçidin dar olduğunu listede söylerim. Mesafe, süre ve yakıta liman içindeki yol da katılıyor. Haritaya Mudanya, Gemlik, Esenköy ve Darıca limanları eklendi."]},{v:"0.73.03",u:["Gerçek Kuzey, Derinlik Payı ve Kalkış Kontrolü"],notes:["Pusula artık haritadaki gibi gerçek kuzeyi gösteriyor: telefonun manyetik okumasına bulunduğun yerin sapması ekleniyor (Ege’de yaklaşık 5–6°). Teknenin kendi pusulasına da eşitleyebilirsin; hedefin yönünü o zaman teknenin pusulasındaki dereceyle de yazar. Teknem penceresine Derinlik payı eklendi: rotanın teknenin altında bırakacağı su, girmezsen 3 m. Seyre başlarken onay penceresinde kalkış kontrolü çıkıyor: rüzgâr, hava değişimi, çevrimdışı harita ve akü uyarılarını tek yerde görürsün. Teknem ve Güvenlik ekranlarının sonunda sıradaki adımın düğmesi var."]},{v:"0.73.02",u:["Akü ve Enerji: Akün Kaç Gün Yeter?"],notes:["Navigator’daki Güneş Verimi kartı Akü ve Enerji oldu. Servis akünü, panelini ve teknede kullandığın cihazları seç: akünün kaç gün yeteceğini, güneş batınca ve sabah yüzde kaç kalacağını görürsün. Barbossa teknen varsa hepsi dolu gelir. Kart, neyi kapatınca kaç gün kazanacağını söyler, çok çeken cihazda uyarır; motoru, jeneratörü ve marina fişini de hesaba katar. Şimdiki yüzdeyi arada bir yazdıkça hesap teknene göre düzelir. Şalterinde BOTH varsa demir alarmını kurunca yalnız servise almanı hatırlatır. Kalkış kontrolüne akü satırı eklendi."]},{v:"0.73.01",u:["Güneş Verimi, Polen ve Yüksekte Rüzgâr"],notes:["Navigator’da yeni Güneş Verimi kartı var: panelinin gücünü yaz, aküye saat saat ve gün gün kaç amper saat gireceğini gör; günlük tüketimini girersen yetip yetmeyeceğini de söyler. Drone sayfasında 80, 120 ve 180 metredeki rüzgâr yazıyor, uygun saatler seçtiğin yüksekliğe göre hesaplanıyor. Saatlik tablonun sonuna Polen satırı geldi: zeytin, çayır ve öteki polenlerden o saatte en çok rahatsız edeni yazar, polen yoksa gizlenir. Kalkış kontrolü sisi artık en başta söylüyor. Koyu temada yağmur ve basınç değişimi daha okunaklı."]},{v:"0.72.10",u:["Yeni Saatlik Tablo"],notes:["Bugün’deki saatlik tablonun solunda artık büyük, renkli simgeler var. UV sıcaklığın hemen altında ve 3’ten başlayarak renkleniyor, Görüş tablonun sonunda. Hava simgesi sisi ve pusu da gösteriyor; sis zor tahmin edilir, simge çıkmaması “sis olmaz” demek değildir. Rozet’e basınca her satırın verisini hangi modelin verdiği yazıyor. Spor satırları tek tabloda toplandı. Model uyumu, Akıntı ve Sürüklenme kapalı geliyor; Düzenle’den açabilirsin. Gelgit satırı ve tablonun altındaki harita kalktı: gelgit grafiği kendi kartında, harita sağ üstte. Kaydırma hafifledi: saatler tabloyla aynı anda kayıyor."]},{v:"0.72.09",u:["Altın Balıklar"],notes:["Balık puanındaki balıklar yeniden çizildi: gözü, pulları, kanadı ve kuyruğuyla. Saatlik tabloda şu anki saatin balıkları kuyruk sallıyor; aynı balıklar Takvim ve Fishing’de de var. Takvim’deki hava simgeleri Bugün’dekilerle aynı oldu. Zıpkın, EGI ve Drone sayfalarının başlıkları artık her fotoğrafın üstünde rahat okunuyor."]},{v:"0.72.08",u:["Saatlik Tablo Daha Geniş ve Daha Anlaşılır"],notes:["Bugün’deki saatlik tablonun kutuları genişledi, yazılar ve hava simgeleri büyüdü; damlalar yağmurun gücünü gösteriyor. Bulutluluk hava simgesinin altından çıktı, yağışın altında kendi satırında: yağmur ihtimaliyle karışmaz. Nem sıcaklığın altında, su sıcaklığı balık eğrisinin altında. Solda artık satırın adı yazıyor; model adları için Rozet’e dokun. Hissedilen sıcaklık değerin altında."]},{v:"0.72.07",u:["İstanbul ve İzmit Körfezi Derinlikleri Düzeltildi"],notes:["Fenerbahçe’den Büyükçekmece’ye uzanan kıyıda ve İzmit Körfezi’nde derinlikler yeniden en ayrıntılı kaynaktan çiziliyor; önceki sürümde kabalaşmıştı. Güney Marmara’da ve liman ağızlarında yanlış görünen küçük çukurlar, sığlıklar ve kırık derinlik çizgileri giderildi. Bu bölgeleri çevrimdışı indirdiysen yeniden indir."]},{v:"0.72.06",u:["Güney Marmara’nın Derinlikleri Yenilendi"],notes:["Marmara, Avşa, Paşalimanı ve Ekinlik adaları, Kapıdağ, Bandırma, Mudanya, Gemlik, Armutlu ve Yalova kıyılarında derinlikler yarım metre aralıkla yenilendi; Marmara’nın ortasında derin çizgiler sıklaştı. Yeni fenerler, şamandıralar, kayalar, batıklar ve balık çiftlikleri eklendi. İskeleler ve tersane havuzları artık gerçek şekliyle çiziliyor. Dip Türü katmanında haritadan okunan çamur, kum, çakıl yazıları var. Bu bölgeyi çevrimdışı indirdiysen yeniden indir."]},{v:"0.72.05",u:["Harita Araçlarında Küçük İyileştirme"],notes:["Haritanın iç denetim araçları yenilendi. Derinlikler ve rotalar değişmedi."]},{v:"0.72.04",u:["Adalar ve Anadolu Yakası Yarım Metrelik Eğrilerle"],notes:["Adalar’ın ve Caddebostan’dan Darıca’ya Anadolu yakasının derinliği baştan çizildi. 30 m’ye kadar yarım metrelik, 30–50 m arası 1 m’lik eğriler var: Harita Seçenekleri’nde Eğri Yoğunluğu’nu Tümü’ne getir. 600’den fazla kaya, batıklar, sığlıklar, şamandıralar ve liman fenerleri (çakış düzeniyle) haritada; rota kayalardan ve batıklardan uzak geçer. Yıldız Kayalığı, Pendik ve Aydınlı’daki eski fener kayıtları yenilendi. Rota: Orta tercihte kıyıyı izlemek yolu %30’dan fazla uzatıyorsa rota artık doğrudan karşıya geçer. Haritayı telefona indirdiysen yeniden indir."]},{v:"0.72.03",u:["İzmit Körfezi ve Daha İnce Derinlik"],notes:["İzmit Körfezi’nin derinliği baştan çizildi: Eskihisar’dan İzmit’e 1–2 m aralıklı eğriler, 200 m’lik çanak, fenerler, şamandıralar, batıklar ve kayalar. Körfezin trafik ayırım düzeni ve gemi demir yerleri haritada; rota bunlara uyar. Girmenin yasak olduğu alanlar (Yarımca–Tütünçiftlik, Gölcük, Dil Burnu) kırmızı kesik çizgiyle görünür, rota içlerinden geçmez. Küçükçekmece–Avcılar önünde 30 m’ye kadar yarım metrelik eğriler var: Harita Seçenekleri’nde Eğri Yoğunluğu’nu Tümü’ne getir. İstanbul Boğazı’nın dik kıyılarında 10–20 m eğrileri yerine oturdu. Haritayı telefona indirdiysen yeniden indir."]},{v:"0.72.02",u:["Haritayı Döndürme Tuşu ve Google Haritaları"],notes:["Harita Seçenekleri’nde uydu seçimlerinin altında yeni tuş: Haritayı Döndürmeye İzin Ver. Kapalı gelir; iki parmakla yakınlaştırırken harita artık yanlışlıkla dönmez. Pusula düğmesi yerinde: basınca harita kuzeye döner. Google ve Google Uydu haritaları yeniden açılıyor; açılamazsa hata ekranı yerine kendi haritamıza dönülür. Bugün sayfasındaki harita kartı artık kendi çizimimiz: ana haritayla aynı kıyı, son bakılan yer internetsizken de görünür. Harita açılırken bir an görünen koyu mavi görüntü kalktı. Mağaza sürümünde Ücretsiz ve Pro paketlerde kendi haritamızın sade hâli var: kara, kıyı, yer adları ve limanlar."]},{v:"0.72.01",u:["Baştan Çizilen Boğaz ve İstanbul Kıyıları"],notes:["İstanbul Boğazı’nın tamamı, Kadıköy–Fenerbahçe ve Kumkapı’dan Büyükçekmece’ye kadar Marmara kıyısı baştan çizildi: ayrıntılı derinlik çizgileri, fenerler, şamandıralar, kayalar, batıklar ve yer adları. Marmara’nın kalanındaki eski ayrıntılı derinlik katmanı kaldırıldı: orada yeni çizim gelene kadar derinlik daha kabadır. Çanakkale ve Ayvalık çevresinde haritada kalan artı ve kutu biçimli izler temizlendi. Harita yenilendiğinde telefona indirilmiş eski bölge artık geçersiz sayılır ve uygulama uyarır: yeniden indirebilir ya da internetten yeni çizimle devam edebilirsin. İnternet yoksa eski harita açılır, üstünde kırmızı uyarı durur. Harita resmî seyir haritası değildir."]},{v:"0.71.10",u:["Boğaz’da Kayalar, Batıklar, Şamandıralar ve İki Yöne Rota"],notes:["İstinye ile Karadeniz arasına 120 kaya, 11 batık, 45 şamandıra ve fener, 22 yer adı eklendi; derinliği bilinen batığın yanında derinliği yazar. Rota burada artık iki yöne de çıkıyor: her yönde kendi trafik şeridinden gider, karşı kıyıya şeridi dik keserek geçer. Çanakkale’de de karşı şeride girip çıkmaz. Keçilik Koyu’nun eksik kıyısı tamamlandı. Harita resmî seyir haritası değildir; gemi trafiğini gözle izle."]}]
-const CL_ESKI={f:{de:"surumler-de.8de682f61a.json",en:"surumler-en.c315ac34e6.json",es:"surumler-es.39bb0eb679.json",fr:"surumler-fr.39f8185780.json",it:"surumler-it.6f15ff7eff.json",tr:"surumler.b06e97edda.json"},n:57}
+try{if(MAGAZA)document.documentElement.classList.add("magaza")}catch(e){}const CHANGELOG=[{v:"0.74.10",u:["Marmara’nın Derinleri","Balık Nerede? Artık Derinliği İzliyor"],notes:["Marmara’nın derin çukurları (Çınarcık, Orta Marmara, Tekirdağ, İmralı) gerçek derinliğinde çizilir: Çınarcık’ın dibi 950 değil 1.250 metre civarı. Kabartmadaki köşeli kutular kalktı.","Silivri ve Büyükçekmece açığında haritada görünen iki sığlık gerçekte yoktu, silindi: orada su 60–80 metre. Rotalar artık çevresinden dolanmaz.","Haritada “Balık nerede?” artık kare kare değil: boyalı alan türün derinliğini kıyı boyunca izler, balık simgesi tam o derinlikte durur.","Haritadaki su sıcaklığı katmanı kesintisiz ve yumuşak: haritayı kaydırdıkça seninle gelir, düz kenarlı dikdörtgen kalmaz.","Erdek, Bandırma, Karabiga, Lapseki, Gelibolu ve Çanakkale’de Deniz Katmanları artık doluyor: su sıcaklığı ve akıntı Marmara’nın ayrıntılı modelinden gelir. Burada sayfa boş kalıyordu."]},{v:"0.74.09",u:["Balıklar Baştan Yazıldı","Bu Hangi Balık? Gövdesinden Bul","Zehirli Türler ve İlk Yardım"],notes:["Balıklar sayfası baştan yazıldı. Artık balığın kendisini anlatır: bu ne balık, alınır mı, yenir mi? Nasıl tutulacağı kendi sayfasında: balığın sayfasında Nasıl Tutulur?’a ya da Fishing’de türe dokun.","Bu Hangi Balık?: önce gövdesini, sonra üstünde gördüğün işareti seç; çizimli adaylar azalır. İnternet gerekmez. Fotoğrafını çekip balıklarla yan yana da bakabilirsin.","Her balığın yeni bir sayfası var: numaralı çizimle nasıl tanınır, karıştığı balıktan farkı ne, boyuna göre Al mı, Bırak mı? cetveli, lezzetli ve yumurtladığı aylar, ömrü ve derinliği.","Dokunma, Yeme: balon balığı, aslan balığı, trakonya, iskorpit, iğneli vatoz ve sokar tek kartta. Soktu mu? düğmesi ilk yardımı adım adım gösterir; sıcak su için 30 dakikalık sayaç, 112 ve 114 düğmeleri var. İnternetsiz çalışır.","Bu Ay Sofrada: şimdi hangi balığın zamanı, nasıl pişirilir, tek bakışta. Balıklarla tanış: tuttuğun balık kendiliğinden işaretlenir, gördüğüne Gördüm dersin.","Yedi yeni tür: balon balığı, aslan balığı, sokar, iğneli vatoz, çizgili yılan-kedi balığı, hamsi ve sardalya; listede artık 52 tür var. Eski 22 çizim de yenilendi: bantlar, lekeler ve yüzgeçler yerinde.","ABD sularında eyalet kuralları seçtiğin dilde yazılır. Av kaydına balon balığı girersen uygulama yenmeyeceğini söyler."]},{v:"0.74.08",u:["Deniz Katmanları: Balık Bugün Kaç Metrede?","Big Game’e Dokuz Yeni Kart","İz Kaydı ve Teknen Kendi Ekranında","Her Değer En İyi Tutan Modelden"],notes:["Yeni sayfa: Deniz Katmanları. Balığını seç; bugün kaç metrede aranacağını, soğuk suyun nerede başladığını, derindeki akıntıyı ve suyun hâlini çizimle gösterir. Önümüzdeki günlere de bakarsın. Balıklar’da ve Araçlar’da; Bugün’deki eski kartın yerini aldı.","Big Game’de dokuz yeni kart: Balık Oltada, Al mı Bırak mı?, Şu An Kim Açık?, Yem Derinliği, Sırtı Düzeni, Çıkmadan Önce, Buz ve Et, Kırılmaya Güven ve Vuruş Defteri. Dönemi kapalı türde kartlar tek satıra iner.","Big Game’de boydan kilo daha doğru: 205 cm orkinos artık 177 değil 158 kg görünür; kılıç, marlin ve yelken de eklendi. Nerede? kartı yazın sıcak suda boş kalmıyor. Kılıç, beyaz orkinos, yazılı orkinos ve mızrak av kaydındaki listede; yasal boy ve dönem uyarısı onlarda da çalışır.","Navigator’da düğmeler iki sıra oldu: altta İz, Bakım, Akü ve Enerji, Kalkış Kontrolü ve Bağlama Yeri. Teknenin adına dokununca teknenin kendi ekranı açılır: ölçüleri, menzili, güvenli sınırları ve durumu tek yerde.","İz Kaydı’nın kendi ekranı var: büyük kırmızı düğmeyle başlar; süre, mesafe ve hız, yolunun çizimiyle birlikte görünür. Eski yolculukların küçük resimleriyle altta durur; adını yazar, haritada açar, paylaşırsın.","Yakıt hesabı Seyir ekranına geldi: rotandaki yakıta dokun. Av süresini de ekleyince deponun yetip yetmediğini ve yedek kalıp kalmadığını söyler.","Hava: ECMWF artık 9 km’lik modelden gelir. Otomatik, sıcaklıktan görüşe her değeri yakındaki istasyonun ölçümüne en yakın modelden alır. Model Kıyas Tablosu’nda yapay zekâ modeli AIFS de hazır durur. Saatlik tabloda Rüzgâr ve Hamle satırının yanında seçili model yazar.","Pro’ya giren bölümlerin yanında artık PRO rozeti var. Rigler’de düğmeler başlığın altına, iki sıraya geldi. Envanter’de Markalarım kendi kutusunun içinde. Kullanılmayan birkaç kart kalktı."]},{v:"0.74.07",u:["iPhone’da Yerinde Duran Alt Çubuk","Daha Kısa Üst Başlık","Haritada Daha Açık Düğmeler"],notes:["iPhone’da klavye kapandıktan sonra alttaki çubuk ekranın ortasına çıkıyordu. Önceki düzeltme yeni iPhone yazılımında yetmiyordu; artık çubuk, başlık ve pencereler hata sürerken de yerinde durur.","Üst başlık kısaldı: tarih ve son güncelleme saati Harita ve Düzenle’nin üstünde; deniz bilgisi, koordinat ve konum adı yukarı çıktı. Başka saat dilimindeki bir konumda tarih ve saat oranınkidir.","Teknesi olanlar için Bugün sayfasına isteğe bağlı bir satır: Bugün çıkılır mı? Düzenle’den açılır, istediğin yere sürüklenir; en üstteyken 15 Gün düğmesinin yanında durur. Dokununca Gitmeli miyim? kartı açılır.","Dar telefonda haritadaki Rota ve Menü düğmelerinin altında adları yazar. Rota hazırlarken haritaya basılı tutunca önce sorulur: Varış Yap ya da Noktayı Kaydet; nokta kaydederken rotan değişmez.","Konumunu telefonun konumuyla eklediğinde kıyıda ya da karada çıkarsan bir kez sorulur: Kıyıdan mı, Tekneyle mi? Tekneyle dersen konum önündeki denize alınır.","Balıklar’da arama kutusu en üstte, yazınca yalnız sonuçlar görünür. Demir alarmında düğmeler hep ekranın altında. iPhone’da pencere açıkken arkadaki sayfa kaymaz."]},{v:"0.74.06",u:["iPhone’da Alt Çubuk Yerinde Duruyor"],notes:["iPhone’da klavye kapandıktan sonra alttaki çubuk bazen ekranın ortasına çıkıyor, üstteki başlık kayboluyordu. Artık ekrana ilk dokunuşunda ikisi de yerine döner."]},{v:"0.74.05",u:["Uygulama Daha Çabuk Açılıyor"],notes:["Uygulamayı ilk kez açan boş ekrana bakmaz: karşılama görüntüsü bir iki saniyede gelir, gerisi arkadan iner. Bağlantı yavaşsa ekranda yazar.","Sonraki açılışlar da kısaldı. Koyu temada açılırken ekran bir an açık renge dönmez, konumunun adı hemen yazar.","Güncelleme yarım inerse uygulama telefondaki sürümle açılır; o da yoksa yeniden dener ve sorar.","Sürüm notlarında son 30 sürüm durur; daha eskiler listenin sonundaki düğmeyle gelir."]},{v:"0.74.04",u:["Daha Hızlı Açılış, Seyirde Daha Az Pil"],notes:["Yavaş telefonlarda uygulama yaklaşık iki kat hızlı açılır. Sekmeler dokununca daha çabuk gelir, bir ayar değişince ekran beklemez.","Seyirde pil daha yavaş biter, telefon daha az ısınır: harita yalnız tekne yer değiştirince çizilir. Harita açıkken altta kalan sayfanın hareketli çizimleri de durur.","Rota Üstte açıkken harita küçük yön oynamalarında titremez; tekne dönünce harita yine döner.","Daha az internet: değişmeyen sayfa her açılışta yeniden inmez, güncelleme yalnız değişen dosyaları indirir. İnternet yavaşsa uygulama beklemez, telefondaki sürümle açılır."]},{v:"0.74.03",u:["Kalkışta Gün Işığı, Yasak Türlerin Tam Listesi"],notes:["Kalkış kontrolüne gün ışığı satırı geldi: varış gün batımından sonraya kalıyorsa söyler, aynı gün dönüş için en geç saati yazar. Gözle geçilecek bölüm karanlığa denk geliyorsa ayrıca uyarır.","Harita: derinlik ve tehlike verisi inmezse kırmızı bir şerit çıkar, boş deniz güvenli gibi görünmez. Rota gemi demir yerinden geçiyorsa not yazar. Rota aramasında marinalar ve barınaklar da çıkar.","Bakım: yeni motorun ilk 20 saat servisi, dizel içten takma motorda şanzıman yağı ve triger kayışı eklendi. Motor saati sürütmede de sayılır, karada araçla giderken sayılmaz. Tarih değişince takvimde eski kayıt kalmaz.","Genel Kurallar’da avı bütün yıl yasak türlerin tam listesi ve kartı olmayan türlerin en küçük boyu var. Av kaydederken yasak tür, yasak dönem ya da küçük boy varsa söyler; ağırlık akla yatmıyorsa sorar.","Yarım kalan form kaybolmaz: kaydetmeden çıkarsan yazdıkların bir dahaki açılışta geri gelir. Daha sayfasında Yedekle düğmesi var; kayıtlarını dosyaya alıp geri yükleyebilirsin.","Sekme adları ve küçük yazılar güneşte daha okunur, gece haritasında onay penceresi de kırmızı düzende. Sözlük başlıkları seçtiğin dilde. Uzak bir yerin güneş ve ay saatleri o yerin saatiyle. Ekran okuyucu pencereleri ve alarmları söyler."]},{v:"0.74.02",u:["Tekne Masrafları, Kendi Teknen ve Günlük Bildirim"],notes:["Araçlar’da Tekne Masrafları: bağlama, sigorta, bakım, yakıt ve öteki giderleri yaz, teknenin yılda, ayda, haftada, günde, motor saatinde ve deniz milinde ne tuttuğunu gör. Kiraya vermeyi düşünüyorsan başabaş kirayı, önerilen kirayı ve kâr zarar noktasını da çıkarır.","Aynı sayfada Bölüş: çıkışta kim ne ödedi yaz, kimin kime ne vereceği çıksın. Yakıtı litre fiyatından, teknenin payını masraflarından hesaplar; sonucu arkadaşlarına gönderebilirsin.","Teknem: kendi teknenin markasını, modelini, ölçülerini, motorunu ve depolarını yazabilirsin. Yazdığın kadarıyla menzil, süre, en uzak mera, gövde hızı ve bağlama alanı çıkar. Yarım yol ve tam yol ayrı satırda; rota işaretli satırla hesaplanır.","Her gün tek bildirim: en iyi balık saati, ortalama sıcaklık, yağmur ya da kar ve varsa hava uyarısı. Fırtına, gök gürültülü fırtına, dolu, çok kuvvetli yağış ya da kaba deniz geliyorsa ayrıca uyarır. Daha › Bildirimler’den açılır; her gün kendiliğinden gelmesi için mağaza uygulaması gerekir.","Balık Nerede artık en iyi üç yerine beş yeri gösterir; dördüncü ve beşinci haritada daha küçük balıkla işaretli.","Gizlilik metni güncellendi: konumun, bildirimlerin ve bilgilerin kime gittiği daha açık yazıyor. Paketlerin fiyatı yalnız mağazadan gösterilir.","Güvenlik: seyirde rotanın dışına çıkınca ses ve titreşimle de uyarır. Demir alarmı telefon uykudan dönünce boşuna çalmaz. Yeri yanlış 39 barınak haritadan kaldırıldı. Kayıt yazılamazsa ya da açılamazsa uygulama bunu söyler ve yedekten geri getirir."]},{v:"0.74.01",u:["Balıklar, Araçlar, Bakım ve Senin Sekmen"],notes:["Türler sayfasının yerine Balıklar geldi: şu an bu sularda çıkan balıklar, yasal boyu, yasak dönemi, sevdiği su ve takımı tek kartta. Tanımadığın balığın fotoğrafını çek, çizimlerle yan yana karşılaştır.","Takvim, Bugün sayfasının içine 15 Gün düğmesi olarak taşındı. Alt çubukta boşalan yer senin: en çok kullandığın aracı ya da kendi kurduğun sayfayı koy, değiştirmek için sekmeye basılı tut.","Daha sayfasında Araçlar: Pusula, Demir Alarmı, Akü ve Enerji, Bakım, Birim Çevirici, Sürüklenme ve Kurşun, Düğüm Kütüphanesi ve Sözlük tek yerde, büyük düğmelerle.","Bakım kendi sayfasında: motor yağından can salına 14 hazır madde, kalan gün ve motor saati, geçmiş, masraf ve fatura fotoğrafı. Göstergedeki saati bir kez yaz; seyirde geçen süre kendiliğinden eklenir.","Avlarım yenilendi: yılın özeti, aylara göre av sayısı, türlerin rekorları ve avlarından çıkan en iyi saat, rüzgâr, derinlik. Balık gelmeyen çıkışı da yazabilirsin; öneriler ondan da öğrenir.","Teknem: hazır teknelerde motorunu seçince yakıt tüketimi kendiliğinden yazılır, istersen kendi değerini girersin.","Yapay zekâya bir şey gitmeden önce neyin, kime gittiği yazar ve iznin bir kez sorulur; Ayarlar’dan geri alabilirsin. Yapay zekâ cevaplarının altında Bildir var.","Küçük yazılar büyüdü, küçük düğmelerin dokunma alanı genişledi."]},{v:"0.73.10",u:["Yeni Başlıklar, Teknem ve Daha Temkinli Rota"],notes:["Sayfa başlıkları yenilendi: ad, her sayfada aynı yerde ve fotoğrafın üstünde durur; tarih, zemin, koordinat ve konum üstte alt alta yazar. Navigator’da Demir, Pusula, Harita, Seyir ve Marina düğmeleri tek sırada.","Fishing’de ısırma puanı ve av puanı tek kartta toplandı: en iyi av saati, nedenleri ve yağmur uyarısı birlikte görünür.","Rüzgâr ve hamle uygulamanın her yerinde seçtiğin birimle yazar, yanında ikinci birim durur. Harita teması Otomatik’te gündüz açık, gün batınca gece olur.","Cam görünüm tek anahtarla açılıp kapanır. Telefon uygulamasında pil tasarrufu açılınca kendiliğinden kapanır, bitince geri gelir.","Teknem: Alya 8 ve Alyssa Sky/Fly 11 ölçüleriyle hazır gelir, kendi tekneni artı düğmesiyle eklersin. Onaylayınca bütün değerler kilitlenir ve kart kısa bir özete iner. Tekne ve kaptan fotoğrafı üç küçük çubukla yerine oturur.","Akü ve Enerji’de kahve makinesi ya da tuvalet gibi kısa çalışan cihazlar günde kaç kullanım olduğuyla girilir; hazır sayılar teknedeki kişi sayısına göre gelir. Cihaz ancak Tamam’a basınca eklenir.","Rota daha temkinli: teknenden alçak bir köprünün altından geçen rota geçersiz sayılır, gereken veri inmediyse kartta kırmızı yazar, kaba derinlik ondalıksız gösterilir.","Seyirde doğruluğu kötü konum sayılmaz, rotadan ayrılınca uyarı daha erken gelir, konum kesilince üstte kırmızı yazar. Demir alarmı kendiliğinden susmaz; konum uzun süre gelmezse yine çalar.","İçe aldığın GPX rotası denetlenir: karadan, sığdan ya da yasak alandan geçen bölümü haritada kırmızı olur.","Gece haritasında kara ile deniz ayrıldı. Ayın doğuş ve batış saati dakikası dakikasına hesaplanır. Telefonunun saati konumun saatinden farklıysa üstte konumun saati yazar.","Haritada basılı tuttuğun noktanın denizde mi karada mı olduğu önce kendi kıyı verimizden okunur. Google haritası yalnız seçtiğin açılışta kalır; harita yeniden açılınca kendi haritamız gelir."]},{v:"0.73.09",u:["Solunar Kartı Fishing Sayfasında"],notes:["Solunar kartı, uygulamayı daha önce kullananlarda da Fishing sayfasına, ısırma puanının altına taşındı. Yerini istersen Düzenle’den değiştirirsin.","Uygulama ilk kez açılırken karşılama ekranından önce boş sayfa görünmüyor; dilin Türkçe değilse açılışta Türkçe yazı belirmiyor."]},{v:"0.73.08",u:["Yeni Solunar Kartı","Daha Sade Bir Harita"],notes:["Fishing sayfasında, ısırma puanının altında yeni Solunar kartı: günün 24 saati, güneşin ve ayın gökyüzündeki yolu, major ve minor dönemler, ayın o günkü hâli ve en iyi pencere tek resimde. Ay en yüksekte ya da en alçaktayken major, ufku keserken minor olur; küçük tekne şu anki saati gösterir.","Harita: dokunmak yalnız açık pencereyi kapatır; nokta seçmek için parmağını basılı tut. Tek pencerede derinlik, dip türü, kıyıya uzaklık ve 100 metre içindeki fener ya da batık var, Konumu Kaydet en altta. Kayıtlı konumu taşımak için işaretini basılı tutup sürükle. Artı imlecin bulut düğmesi o noktanın önümüzdeki saatlerdeki havasını gösterir.","Üstteki konum adı artık düğme: dokununca Konumlar açılır, tarih ve güncelleme saati altında. Saatlik tabloda UV sıcaklığın altında renkli bant oldu, boş satırlar artık gizlenmiyor, Düzenle doğrudan tablonun düzenini açıyor. Konumun karadaysa tablo bunu söyler.","Android uygulamasında üstteki başlık çubuğu kalktı, klavye yazı kutusunu örtmüyor ve Google hesabınla girebiliyorsun.","Düzeltildi: bağlantı zayıfken ayrıntılı derinlik bir kez inmeyince uygulama kapanana dek kaba derinlik görünüyordu; artık kendiliğinden yeniden deniyor, rota da eksik veriyle hesaplandıysa bunu söylüyor."]},{v:"0.73.07",u:["Noktaların Yalnız Sende"],notes:["Kaydettiğin noktalar ve rotalar yalnız sende: telefonunda, hesabınla girdiysen öteki cihazlarında da durur. Nokta kaydederken çıkan Sadece ben kutusu ile rota ayrıntısındaki Görünürlük seçimi kalktı. Daha önce herkese açık diye işaretlediklerin de özel oldu; hiçbiri paylaşılmamıştı. Bir noktayı ya da rotayı Paylaş düğmesiyle istediğin kişiye göndermek eskisi gibi."]},{v:"0.73.06",u:["Yeni Giriş Ekranı"],notes:["Giriş artık ayrı ve sade bir ekranda: Apple, Google ya da e-posta ile devam et. Hesabın yoksa ilk girişte açılır; e-postayla yeni hesap açarken şifre iki kez yazılır, ad isteğe bağlıdır. Giriş bitince ana sayfa açılır. Hem telefonda hem hesapta veri varsa hangisinin kalacağı aynı ekranda sorulur. Apple düğmesi yerinde, yakında çalışacak. Girişsiz başlamak eskisi gibi. Herkese açık kaydedilen POI’nin tam yeriyle göründüğü kayıt ekranında açıkça yazıyor. Gizlilik politikasına bu ve hesap açarken yazılan ad eklendi; bu yüzden koşullar bir kez yeniden onaylanır."]},{v:"0.73.05",u:["Yunan Adalarının Marinaları"],notes:["Navigator › Marinalar listesine yakın Yunan adalarının marinaları eklendi: Kos, Leros (Leros Marina ve Lakki Marina), Samos, Midilli ve Rodos. Her birinde VHF kanalı ve çağrı adı, telefon, yer sayısı, su çekimi, girerken dikkat edilecekler, hizmetler ve giriş limanı bilgisi var; kaynakların çeliştiği yerde küçük değeri yazdım ve altta belirttim. Haritadaki rozete dokununca da açılıyor. İzmit Körfezi, Güney Marmara ve Osmangazi Köprüsü’nde on fenerin ışık yazısı güncellendi."]},{v:"0.73.04",u:["Köprüler ve Boğaz Rotaları"],notes:["Köprüler deniz haritasında: Boğaz’ın üç köprüsü, Haliç’teki köprüler, Osmangazi, 1915 Çanakkale, Cunda ve Dolap Boğazı. Ortadaki sayı altındaki açıklık, metre olarak; ≈ varsa yaklaşık, ? varsa bilinmiyor. Teknem’e su üstü yüksekliğini yazarsan rota alçak bir köprünün altından geçtiğinde uyarırım. Boğaz rotaları düzeldi: Kandilli önünde ayırım hattını kesip zikzak yapan rota artık kendi şeridinde kalıyor ve hattan uzak duruyor. Teos gibi dar ağızlı limanlardan Orta ve Açıktan seçiliyken de rota çıkıyor; geçidin dar olduğunu listede söylerim. Mesafe, süre ve yakıta liman içindeki yol da katılıyor. Haritaya Mudanya, Gemlik, Esenköy ve Darıca limanları eklendi."]},{v:"0.73.03",u:["Gerçek Kuzey, Derinlik Payı ve Kalkış Kontrolü"],notes:["Pusula artık haritadaki gibi gerçek kuzeyi gösteriyor: telefonun manyetik okumasına bulunduğun yerin sapması ekleniyor (Ege’de yaklaşık 5–6°). Teknenin kendi pusulasına da eşitleyebilirsin; hedefin yönünü o zaman teknenin pusulasındaki dereceyle de yazar. Teknem penceresine Derinlik payı eklendi: rotanın teknenin altında bırakacağı su, girmezsen 3 m. Seyre başlarken onay penceresinde kalkış kontrolü çıkıyor: rüzgâr, hava değişimi, çevrimdışı harita ve akü uyarılarını tek yerde görürsün. Teknem ve Güvenlik ekranlarının sonunda sıradaki adımın düğmesi var."]},{v:"0.73.02",u:["Akü ve Enerji: Akün Kaç Gün Yeter?"],notes:["Navigator’daki Güneş Verimi kartı Akü ve Enerji oldu. Servis akünü, panelini ve teknede kullandığın cihazları seç: akünün kaç gün yeteceğini, güneş batınca ve sabah yüzde kaç kalacağını görürsün. Barbossa teknen varsa hepsi dolu gelir. Kart, neyi kapatınca kaç gün kazanacağını söyler, çok çeken cihazda uyarır; motoru, jeneratörü ve marina fişini de hesaba katar. Şimdiki yüzdeyi arada bir yazdıkça hesap teknene göre düzelir. Şalterinde BOTH varsa demir alarmını kurunca yalnız servise almanı hatırlatır. Kalkış kontrolüne akü satırı eklendi."]},{v:"0.73.01",u:["Güneş Verimi, Polen ve Yüksekte Rüzgâr"],notes:["Navigator’da yeni Güneş Verimi kartı var: panelinin gücünü yaz, aküye saat saat ve gün gün kaç amper saat gireceğini gör; günlük tüketimini girersen yetip yetmeyeceğini de söyler. Drone sayfasında 80, 120 ve 180 metredeki rüzgâr yazıyor, uygun saatler seçtiğin yüksekliğe göre hesaplanıyor. Saatlik tablonun sonuna Polen satırı geldi: zeytin, çayır ve öteki polenlerden o saatte en çok rahatsız edeni yazar, polen yoksa gizlenir. Kalkış kontrolü sisi artık en başta söylüyor. Koyu temada yağmur ve basınç değişimi daha okunaklı."]},{v:"0.72.10",u:["Yeni Saatlik Tablo"],notes:["Bugün’deki saatlik tablonun solunda artık büyük, renkli simgeler var. UV sıcaklığın hemen altında ve 3’ten başlayarak renkleniyor, Görüş tablonun sonunda. Hava simgesi sisi ve pusu da gösteriyor; sis zor tahmin edilir, simge çıkmaması “sis olmaz” demek değildir. Rozet’e basınca her satırın verisini hangi modelin verdiği yazıyor. Spor satırları tek tabloda toplandı. Model uyumu, Akıntı ve Sürüklenme kapalı geliyor; Düzenle’den açabilirsin. Gelgit satırı ve tablonun altındaki harita kalktı: gelgit grafiği kendi kartında, harita sağ üstte. Kaydırma hafifledi: saatler tabloyla aynı anda kayıyor."]},{v:"0.72.09",u:["Altın Balıklar"],notes:["Balık puanındaki balıklar yeniden çizildi: gözü, pulları, kanadı ve kuyruğuyla. Saatlik tabloda şu anki saatin balıkları kuyruk sallıyor; aynı balıklar Takvim ve Fishing’de de var. Takvim’deki hava simgeleri Bugün’dekilerle aynı oldu. Zıpkın, EGI ve Drone sayfalarının başlıkları artık her fotoğrafın üstünde rahat okunuyor."]},{v:"0.72.08",u:["Saatlik Tablo Daha Geniş ve Daha Anlaşılır"],notes:["Bugün’deki saatlik tablonun kutuları genişledi, yazılar ve hava simgeleri büyüdü; damlalar yağmurun gücünü gösteriyor. Bulutluluk hava simgesinin altından çıktı, yağışın altında kendi satırında: yağmur ihtimaliyle karışmaz. Nem sıcaklığın altında, su sıcaklığı balık eğrisinin altında. Solda artık satırın adı yazıyor; model adları için Rozet’e dokun. Hissedilen sıcaklık değerin altında."]},{v:"0.72.07",u:["İstanbul ve İzmit Körfezi Derinlikleri Düzeltildi"],notes:["Fenerbahçe’den Büyükçekmece’ye uzanan kıyıda ve İzmit Körfezi’nde derinlikler yeniden en ayrıntılı kaynaktan çiziliyor; önceki sürümde kabalaşmıştı. Güney Marmara’da ve liman ağızlarında yanlış görünen küçük çukurlar, sığlıklar ve kırık derinlik çizgileri giderildi. Bu bölgeleri çevrimdışı indirdiysen yeniden indir."]},{v:"0.72.06",u:["Güney Marmara’nın Derinlikleri Yenilendi"],notes:["Marmara, Avşa, Paşalimanı ve Ekinlik adaları, Kapıdağ, Bandırma, Mudanya, Gemlik, Armutlu ve Yalova kıyılarında derinlikler yarım metre aralıkla yenilendi; Marmara’nın ortasında derin çizgiler sıklaştı. Yeni fenerler, şamandıralar, kayalar, batıklar ve balık çiftlikleri eklendi. İskeleler ve tersane havuzları artık gerçek şekliyle çiziliyor. Dip Türü katmanında haritadan okunan çamur, kum, çakıl yazıları var. Bu bölgeyi çevrimdışı indirdiysen yeniden indir."]},{v:"0.72.05",u:["Harita Araçlarında Küçük İyileştirme"],notes:["Haritanın iç denetim araçları yenilendi. Derinlikler ve rotalar değişmedi."]},{v:"0.72.04",u:["Adalar ve Anadolu Yakası Yarım Metrelik Eğrilerle"],notes:["Adalar’ın ve Caddebostan’dan Darıca’ya Anadolu yakasının derinliği baştan çizildi. 30 m’ye kadar yarım metrelik, 30–50 m arası 1 m’lik eğriler var: Harita Seçenekleri’nde Eğri Yoğunluğu’nu Tümü’ne getir. 600’den fazla kaya, batıklar, sığlıklar, şamandıralar ve liman fenerleri (çakış düzeniyle) haritada; rota kayalardan ve batıklardan uzak geçer. Yıldız Kayalığı, Pendik ve Aydınlı’daki eski fener kayıtları yenilendi. Rota: Orta tercihte kıyıyı izlemek yolu %30’dan fazla uzatıyorsa rota artık doğrudan karşıya geçer. Haritayı telefona indirdiysen yeniden indir."]},{v:"0.72.03",u:["İzmit Körfezi ve Daha İnce Derinlik"],notes:["İzmit Körfezi’nin derinliği baştan çizildi: Eskihisar’dan İzmit’e 1–2 m aralıklı eğriler, 200 m’lik çanak, fenerler, şamandıralar, batıklar ve kayalar. Körfezin trafik ayırım düzeni ve gemi demir yerleri haritada; rota bunlara uyar. Girmenin yasak olduğu alanlar (Yarımca–Tütünçiftlik, Gölcük, Dil Burnu) kırmızı kesik çizgiyle görünür, rota içlerinden geçmez. Küçükçekmece–Avcılar önünde 30 m’ye kadar yarım metrelik eğriler var: Harita Seçenekleri’nde Eğri Yoğunluğu’nu Tümü’ne getir. İstanbul Boğazı’nın dik kıyılarında 10–20 m eğrileri yerine oturdu. Haritayı telefona indirdiysen yeniden indir."]},{v:"0.72.02",u:["Haritayı Döndürme Tuşu ve Google Haritaları"],notes:["Harita Seçenekleri’nde uydu seçimlerinin altında yeni tuş: Haritayı Döndürmeye İzin Ver. Kapalı gelir; iki parmakla yakınlaştırırken harita artık yanlışlıkla dönmez. Pusula düğmesi yerinde: basınca harita kuzeye döner. Google ve Google Uydu haritaları yeniden açılıyor; açılamazsa hata ekranı yerine kendi haritamıza dönülür. Bugün sayfasındaki harita kartı artık kendi çizimimiz: ana haritayla aynı kıyı, son bakılan yer internetsizken de görünür. Harita açılırken bir an görünen koyu mavi görüntü kalktı. Mağaza sürümünde Ücretsiz ve Pro paketlerde kendi haritamızın sade hâli var: kara, kıyı, yer adları ve limanlar."]},{v:"0.72.01",u:["Baştan Çizilen Boğaz ve İstanbul Kıyıları"],notes:["İstanbul Boğazı’nın tamamı, Kadıköy–Fenerbahçe ve Kumkapı’dan Büyükçekmece’ye kadar Marmara kıyısı baştan çizildi: ayrıntılı derinlik çizgileri, fenerler, şamandıralar, kayalar, batıklar ve yer adları. Marmara’nın kalanındaki eski ayrıntılı derinlik katmanı kaldırıldı: orada yeni çizim gelene kadar derinlik daha kabadır. Çanakkale ve Ayvalık çevresinde haritada kalan artı ve kutu biçimli izler temizlendi. Harita yenilendiğinde telefona indirilmiş eski bölge artık geçersiz sayılır ve uygulama uyarır: yeniden indirebilir ya da internetten yeni çizimle devam edebilirsin. İnternet yoksa eski harita açılır, üstünde kırmızı uyarı durur. Harita resmî seyir haritası değildir."]}]
+const CL_ESKI={f:{de:"surumler-de.ebaea85906.json",en:"surumler-en.5726c67d8f.json",es:"surumler-es.f7421cf7c2.json",fr:"surumler-fr.782b130c23.json",it:"surumler-it.c98eb4e034.json",tr:"surumler.c269a2f118.json"},n:57}
 document.documentElement.lang="tr"
 const verGt=(a,b)=>{const pa=String(a).split(".").map(Number),pb=String(b).split(".").map(Number)
 for(let i=0;i<3;i++){if((pa[i]||0)!==(pb[i]||0))return(pa[i]||0)>(pb[i]||0)}return false}
@@ -133,7 +133,7 @@ const I18N_PAT_FR=[],I18N_PAT_ES=[],I18N_PAT_DE=[],I18N_PAT_IT=[]
 const I18N_XD={fr:[I18N_FR,I18N_PAT_FR],es:[I18N_ES,I18N_PAT_ES],de:[I18N_DE,I18N_PAT_DE],it:[I18N_IT,I18N_PAT_IT]}
 const I18N_SP={}
 const I18N_LEGAL={}
-const I18N_XSRC={de:"i18n-de.js?v=bcecca903d",es:"i18n-es.js?v=587ca3c28d",fr:"i18n-fr.js?v=0ca21b5bf8",it:"i18n-it.js?v=c14a31530a"}
+const I18N_XSRC={de:"i18n-de.js?v=5117da9042",es:"i18n-es.js?v=60d96bd991",fr:"i18n-fr.js?v=ca6d832d27",it:"i18n-it.js?v=a590e0167d"}
 const langAvail=l=>l==="tr"||l==="en"||!!I18N_XD[l]&&(I18N_XSRC?!!I18N_XSRC[l]:Object.keys(I18N_XD[l][0]).length>0)
 function lang(){let l=""
 try{l=S&&S.settings&&S.settings.lang||""}catch(e){}if(l==="tr"||l==="en")return l
@@ -141,7 +141,7 @@ if(l&&langAvail(l))return l
 if(I18N.nav==null){let n=""
 try{n=String(navigator.language||(navigator.languages||[])[0]||"")}catch(e){}const x=n.slice(0,2).toLowerCase()
 I18N.nav=/^tr/i.test(n)?"tr":x!=="en"&&I18N_XD[x]&&langAvail(x)?x:"en"}return I18N.nav}const isEN=()=>lang()!=="tr"
-const I18N_ENSRC="i18n-en.js?v=a64fc61c32"
+const I18N_ENSRC="i18n-en.js?v=59f134ce2f"
 async function i18nLoad(){if(!isEN())return
 const xs=lang()!=="en"&&I18N_XSRC?I18N_XSRC[lang()]:null
 const xp=xs&&!I18N.xOk?(async()=>{for(let i=0;i<2;i++){try{const r=await fetch(xs)
@@ -3917,9 +3917,12 @@ return""}function dzRegion(L){const I=DZ.idx
 if(!I||!L)return null
 return(I.regions||[]).find((r=>(r.tiles||[]).length&&L.lon>=r.bbox[0]&&L.lon<r.bbox[2]&&L.lat>=r.bbox[1]&&L.lat<r.bbox[3]))||null}function dzTileName(L){const I=DZ.idx
 if(!I||!L)return null
-for(const R of I.regions||[]){if(!(L.lon>=R.bbox[0]&&L.lon<R.bbox[2]&&L.lat>=R.bbox[1]&&L.lat<R.bbox[3]))continue
+let ilk=null
+for(const R of I.regions||[]){if(!(L.lon>=R.bbox[0]&&L.lon<R.bbox[2]&&L.lat>=(R.id==="marmara"?Math.min(40.14,R.bbox[1]):R.bbox[1])&&L.lat<R.bbox[3]))continue
 const ts=R.tile||.5,k=dzKey(Math.floor(L.lat/ts)*ts,Math.floor(L.lon/ts)*ts)
-if((R.tiles||[]).includes(k))return R.id+"/"+k}return null}const dzFailMs=n=>((DZ.failM||{})[n]||30)*6e4,dzFailSet=(n,m)=>{(DZ.failM=DZ.failM||{})[n]=m}
+if(!(R.tiles||[]).includes(k))continue
+if(R.id==="marmara"&&L.lat>=40.14)return R.id+"/"+k
+ilk=ilk||R.id+"/"+k}return ilk}const dzFailMs=n=>((DZ.failM||{})[n]||30)*6e4,dzFailSet=(n,m)=>{(DZ.failM=DZ.failM||{})[n]=m}
 async function dzLoad(L){if(!L||PREVIEW&&!DZ.test)return null
 await dzIndex()
 const n=dzTileName(L)
@@ -3935,7 +3938,7 @@ clearTimeout(DZ.redraw)
 DZ.redraw=setTimeout((()=>{try{if(S.wx&&typeof buildWx==="function"){WX=buildWx()
 DAYS_CACHE=null}renderAll()
 if(typeof mapSstRefresh==="function")mapSstRefresh()
-if(typeof h2NeredeCiz==="function"&&H2.map&&H2.nrDurum==="veri")h2NeredeCiz()}catch(e){}}),200)}else{DZ.fail[n]=Date.now()
+if(typeof h2DenizGeldi==="function")h2DenizGeldi()}catch(e){}}),200)}else{DZ.fail[n]=Date.now()
 dzFailSet(n,30)}}catch(e){DZ.fail[n]=Date.now()
 dzFailSet(n,5)}delete DZ.busy[n]
 return DZ.tiles[n]||null}let DZ_OFF=false
@@ -4108,7 +4111,7 @@ if(q-p<6){p=Math.max(a,p-3)
 q=Math.min(b,q+3)}return{D:[p,q],fit:mx,t:ktmT(G.P,(p+q)/2),t0:ktmT(G.P,p),t1:ktmT(G.P,q),dar:q-p<(b-a)*.8,cal}}const ktmDer=z=>ktmYuv(z)+" m"
 function ktmSu(G){const P=G.P,u=P[0][1],x=P[P.length-1][1],S0=G.S
 if(!S0){const h=Math.max(...P.map((p=>p[1])))-Math.min(...P.map((p=>p[1])))
-return[h<1?TX("Su yüzeyden dibe aynı: {0}",tempTxt(u,1)):TX("Su yavaş yavaş soğuyor: yüzey {0}, dip {1}",tempTxt(u,1),tempTxt(x,1)),TX("Belirgin bir sınır yok")]}return S0.yon<0?[TX("Soğuk su {0}’de başlıyor",ktmDer(S0.z)),TX("Üstü {0}, altı {1}",tempTxt(ktmT(P,Math.max(0,S0.z-12)),1),tempTxt(ktmT(P,S0.z+15),1))]:[TX("{0}’nin altı daha ılık",ktmDer(S0.z)),TX("Yüzey {0}, altı {1}",tempTxt(u,1),tempTxt(ktmT(P,S0.z+12),1))]}const ktmGunAd=G=>G.gun===0?TX("bugün"):G.gun===1?TX("yarın"):TX(DOWL[G.d.getDay()])
+return[h<1?TX("Su yüzeyden dibe aynı: {0}",tempTxt(u,1)):x>u?TX("Su derine indikçe ısınıyor: yüzey {0}, dip {1}",tempTxt(u,1),tempTxt(x,1)):TX("Su yavaş yavaş soğuyor: yüzey {0}, dip {1}",tempTxt(u,1),tempTxt(x,1)),TX("Belirgin bir sınır yok")]}return S0.yon<0?[TX("Soğuk su {0}’de başlıyor",ktmDer(S0.z)),TX("Üstü {0}, altı {1}",tempTxt(ktmT(P,Math.max(0,S0.z-12)),1),tempTxt(ktmT(P,S0.z+15),1))]:[TX("{0}’nin altı daha ılık",ktmDer(S0.z)),TX("Yüzey {0}, altı {1}",tempTxt(u,1),tempTxt(ktmT(P,S0.z+12),1))]}const ktmGunAd=G=>G.gun===0?TX("bugün"):G.gun===1?TX("yarın"):TX(DOWL[G.d.getDay()])
 function ktmYanit(id,G){const ad=blrAd(id),B=ktmBant(id,G),dip=fishKind(id)==="dip",L=[]
 if(!B)return null
 const y=blrYasak(id),S0=G.S
@@ -16996,17 +16999,40 @@ function nrOptions(){const ds=days(),dd=ds.find((d=>d.key===dateKey(new Date)))|
 if(!dd)return[]
 const all=seasonNow(dd.date.getMonth()+1,dd.sst,40,"all"),fav=(S.targets||[]).map((t=>t.like||t.id))
 const L8=all.filter((x=>fav.includes(x.id))).concat(all.filter((x=>!fav.includes(x.id)))).map((x=>x.id)),is=ui.nrIste&&spById(ui.nrIste)&&!banNow(ui.nrIste)?[ui.nrIste]:[]
-return is.concat(L8.filter((id=>id!==is[0]))).slice(0,8)}function nrZones(L,id,D){const cal=calOf(id),env=cal&&cal[1],mon=(new Date).getMonth()+1,dr=spDepth(id,mon)
+return is.concat(L8.filter((id=>id!==is[0]))).slice(0,8)}const nrDerinlik=(dep,dr)=>dep==null||!dr?.5:dep>=dr[0]&&dep<=dr[1]?1:Math.max(0,1-Math.min(Math.abs(dep-dr[0]),Math.abs(dep-dr[1]))/Math.max(10,dr[1]))
+function nrDip(c,D,dr){const T=(D.dla||0)>.012&&dr&&!(H2.test&&H2.test.sst)?dzTile(c):null,B=T&&T.bati
+if(!B){let dep=null
+try{const b=denizBati(c)
+if(b&&Math.abs(b.z)>.5)dep=Math.abs(b.z)}catch(e){}return{lat:c.lat,lon:c.lon,dep}}const y=Math.round((c.lat-B.lat0)/B.d),x=Math.round((c.lon-B.lon0)/B.d),hy=Math.floor(D.dla/B.d/2),hx=Math.floor(D.dlo/B.d/2),A=[]
+for(let j=-hy;j<=hy;j++)for(let i=-hx;i<=hx;i++){const yy=y+j,xx=x+i
+if(yy<0||xx<0||yy>=B.ny||xx>=B.nx)continue
+const z=B.za[yy*B.nx+xx]
+if(z===-32768||Math.abs(z)<=.5)continue
+A.push([nrDerinlik(Math.abs(z),dr),j*j+i*i,yy,xx,Math.abs(z)])}A.sort(((a,b)=>b[0]-a[0]||a[1]-b[1]))
+const ks=D.ks&&D.ks.n&&typeof h2KsF==="function"
+for(const a of A.slice(0,12)){const la=B.lat0+a[2]*B.d,lo=B.lon0+a[3]*B.d
+if(!ks||h2KsF(la,lo)>=0)return{lat:la,lon:lo,dep:a[4]}}return{lat:c.lat,lon:c.lon,dep:A.length?A[0][4]:null}}const NR_INC=new Map,nrIncK=(z,dr)=>z.lat.toFixed(4)+","+z.lon.toFixed(4)+","+(dr||[]).join("-")
+function nrInceOku(z,dr,L){const q=NR_INC.get(nrIncK(z,dr))
+return q?Object.assign(z,q,{ince:1,km:distKm(L,q)}):z}async function nrInceAra(Z,dr,ks){if(!dr||typeof depthFine!=="function")return 0
+let n=0
+const orta=(dr[0]+dr[1])/2
+for(const z of Z){const K=nrIncK(z,dr)
+if(z.ince||NR_INC.has(K))continue
+NR_INC.set(K,null)
+let iyi=null
+const kx=Math.cos(z.lat*Math.PI/180)*111320
+try{for(const r of[0,150,300,500,800,1200,1600]){for(let a=0;a<(r?12:1);a++){const t=a*Math.PI/6,la=z.lat+r*Math.cos(t)/110570,lo=z.lon+r*Math.sin(t)/kx,f=await depthFine(la,lo),d=f?f.d:null
+if(!r&&!f)break
+if(d>=Math.max(.6,dr[0])&&d<=dr[1]&&!(ks&&h2KsF(la,lo)<0)&&(!iyi||Math.abs(d-orta)<iyi.u))iyi={lat:la,lon:lo,dep:d,u:Math.abs(d-orta)}}if(iyi)break}}catch(e){}if(iyi){NR_INC.set(K,{lat:iyi.lat,lon:iyi.lon,dep:iyi.dep})
+n++}}return n}function nrZones(L,id,D){const cal=calOf(id),env=cal&&cal[1],mon=(new Date).getMonth()+1,dr=spDepth(id,mon)
 const sc=D.cells.map((c=>{const km=distKm(L,c)
 if(km>nrKm()||c.gr)return null
 const tf=env?tempFit(c.t,env):.6,fs=c.g?Math.min(1,c.g/NR_FRONT):0
-let dep=null
-try{const b=denizBati(c)
-if(b&&Math.abs(b.z)>.5)dep=Math.abs(b.z)}catch(e){}const df=dep==null||!dr?.5:dep>=dr[0]&&dep<=dr[1]?1:Math.max(0,1-Math.min(Math.abs(dep-dr[0]),Math.abs(dep-dr[1]))/Math.max(10,dr[1]))
-return Object.assign({},c,{km,tf,fs,dep,df,s:.35*tf+.25*fs+.3*df+.1*(1-km/nrKm())})})).filter(Boolean).filter((c=>!(c.dep!=null&&dr&&c.df<.25)&&!(env&&c.tf<.2))).sort(((a,b)=>b.s-a.s))
+const q=nrDip(c,D,dr),dep=q.dep,df=nrDerinlik(dep,dr)
+return Object.assign({},c,{lat:q.lat,lon:q.lon,hla:c.lat,hlo:c.lon,km:distKm(L,q),tf,fs,dep,df,s:.35*tf+.25*fs+.3*df+.1*(1-km/nrKm())})})).filter(Boolean).filter((c=>!(c.dep!=null&&dr&&c.df<.25)&&!(env&&c.tf<.2))).sort(((a,b)=>b.s-a.s))
 const out=[],ara=Math.max(1.2*(D.dla||.042)*111.32,Math.min(5,nrKm()/3))
 for(const c of sc){if(out.some((o=>distKm(o,c)<ara)))continue
-out.push(c)
+out.push(nrInceOku(c,dr,L))
 if(out.length===NR_SAY)break}return{zones:out,env,dr,cells:sc}}function nrWhy(z,env,dr){const ta=tempTxt(z.t,true)
 return[!env?TX("su {0}",ta):z.tf>=.99?TX("su {0} (türün sevdiği aralıkta)",ta):z.tf>=.5?TX("su {0} (aralığa yakın)",ta):TX("su {0} (aralık dışı)",ta),z.fs>=1?TX("belirgin sıcaklık kırılması ({0} °C/km)",fmtNum(z.g,2)):z.fs>=.5?TX("hafif kırılma"):"",z.dep!=null?!dr?TX("derinlik ≈ {0} m",Math.round(z.dep)):z.df>=.99?TX("derinlik ≈ {0} m (türün bu mevsimdeki derinliği)",Math.round(z.dep)):TX("derinlik ≈ {0} m (tür {1}–{2} m sever)",Math.round(z.dep),dr[0],dr[1]):""].filter(Boolean).join(" · ")}function nrSvg(L,D,zones){const kx0=Math.cos(L.lat*Math.PI/180),rLa=32/111.32,rLo=rLa/kx0
 const la0=L.lat-rLa,la1=L.lat+rLa,lo0=L.lon-rLo,lo1=L.lon+rLo
@@ -17046,6 +17072,7 @@ const D=typeof bgSstData==="function"?bgSstData(L,NR_KM):null
 const kms='<div class="nr-sps nr-km"><span class="k">En uzak</span>'+NR_KMS.map((k=>'<button type="button" class="bchip" data-nrkm="'+k+'" aria-pressed="'+(k===nrKm())+'">'+k+" km</button>")).join("")+"</div>"
 if(!D||!ui.nrSp){el.innerHTML=head+chips+'<p class="note">'+(D?"Bu ay bu bölgede mevsiminde tür yok.":"Bu nokta için deniz sıcaklığı verisi henüz yok ya da yükleniyor (Türkiye denizleri ve ABD kıyısı).")+"</p>"
 return}const{zones,env,dr}=nrZones(L,ui.nrSp,D)
+nrInceAra(zones,dr,!!(D.ks&&D.ks.n)).then((n=>{if(n)renderNerede()}))
 const fz=D.cells.filter((c=>c.g>=NR_FRONT&&!c.gr&&distKm(L,c)<=nrKm())).sort(((a,b)=>b.g-a.g))[0]
 const sum=fz?TX("En güçlü sıcaklık kırılması {0} nm {1} yönünde ({2} °C/km).",nrNm(distKm(L,fz)),dir8(nrBear(L,fz)),fmtNum(fz.g,2)):TX("Çevrede belirgin sıcaklık kırılması yok; su {0} – {1}.",tempTxt(D.lo,true),tempTxt(D.hi,true))
 const list=zones.map(((z,i)=>'<button type="button" class="nr-z" data-nrgo="'+z.lat.toFixed(5)+","+z.lon.toFixed(5)+'"><i class="n'+(i+1)+'">'+(i+1)+"</i><span><b>"+nrNm(z.km)+" nm "+dir8(nrBear(L,z))+"</b><small>"+esc(nrWhy(z,env,dr))+"</small></span>"+icRaw("map")+"</button>")).join("")
@@ -20845,6 +20872,7 @@ if(e.izle&&!h2IzUzak())return
 h2Gorunen()
 h2OlcekUygula()
 h2NrHareket()
+h2SstTazele()
 h2EksikCiz()}))
 m.on("error",h2Hata)
 m.on("move",h2GSync)
@@ -20876,6 +20904,8 @@ ust({id:"h2-drift-bas",type:"circle",source:"h2-drift",filter:["==",["get","t"],
 if(yazi)ust({id:"h2-drift-yazi",type:"symbol",source:"h2-drift",filter:["==",["get","t"],"bas"],layout:{"text-field":["coalesce",["get","yazi"],TX("Ava başla")],"text-font":["noto-medium"],"text-size":12,"text-offset":[0,1.3],"text-anchor":"top"},paint:{"text-color":R.ok,"text-halo-color":R.hale,"text-halo-width":1.6}})
 ust({id:"h2-catch",type:"circle",source:"h2-catch",paint:{"circle-radius":7,"circle-color":"rgba(0,0,0,0)","circle-stroke-color":R.av,"circle-stroke-width":2.4}})
 ust({id:"h2-grp",type:"circle",source:"h2-grp",paint:{"circle-radius":9,"circle-color":"rgba(0,0,0,0)","circle-stroke-color":["case",["==",["get","me"],1],R.akt,R.grp],"circle-stroke-width":2.4}})
+if(!m.getSource("h2-nr-g"))m.addSource("h2-nr-g",{type:"image",url:SB_BOS,coordinates:[[0,.01],[.01,.01],[.01,0],[0,0]]})
+ust({id:"h2-nr-boya",type:"raster",source:"h2-nr-g",paint:{"raster-opacity":1,"raster-fade-duration":0}},m.getLayer("dh-derca")?"dh-derca":m.getLayer("dh-derc")?"dh-derc":"dh-kara")
 ust({id:"h2-nr-hucre",type:"fill",source:"h2-nr",filter:["==",["geometry-type"],"Polygon"],paint:{"fill-color":R.nrAlan||R.nr,"fill-opacity":["coalesce",["get","o"],.2],"fill-antialias":false}},m.getLayer("dh-derca")?"dh-derca":m.getLayer("dh-derc")?"dh-derc":"dh-kara")
 ust({id:"h2-nr-alan",type:"line",source:"h2-nr",filter:["==",["geometry-type"],"LineString"],paint:{"line-color":R.nr,"line-width":1.4,"line-dasharray":[1,2],"line-opacity":.9}})
 ust({id:"h2-nr",type:"symbol",source:"h2-nr",filter:["==",["geometry-type"],"Point"],layout:Object.assign({"icon-image":"h2nr:"+h2Tema(),"icon-size":["case",[">=",["coalesce",["get","i"],0],3],.72,1],"symbol-sort-key":["*",-1,["coalesce",["get","i"],0]],"icon-allow-overlap":true,"icon-ignore-placement":true},yazi?{"text-field":["get","ad"],"text-font":["noto-medium"],"text-size":11.5,"text-anchor":"top","text-offset":[0,1.35],"text-optional":true}:{}),paint:yazi?{"text-color":R.yazi,"text-halo-color":R.hale,"text-halo-width":1.6}:{}})
@@ -21036,7 +21066,7 @@ h2Cagir("kip",H2.kip,H2.map)}function h2KipUygula(){const w=$("navWrap")
 if(!w)return
 w.dataset.kip=H2.kip
 {const m=H2.map
-if(m)["h2-nr","h2-nr-alan","h2-nr-hucre"].forEach((id=>{if(m.getLayer(id))m.setLayoutProperty(id,"visibility",!h2Cfg().nerede?"none":"visible")}))}h2AracCiz()
+if(m)["h2-nr","h2-nr-alan","h2-nr-hucre","h2-nr-boya"].forEach((id=>{if(m.getLayer(id))m.setLayoutProperty(id,"visibility",!h2Cfg().nerede?"none":"visible")}))}h2AracCiz()
 h2SecCiz()
 navHud()
 h2BacakCiz()
@@ -21108,6 +21138,7 @@ p("h2-nr","text-color",R.yazi)
 p("h2-nr","text-halo-color",R.hale)
 if(m.getLayer("h2-nr"))m.setLayoutProperty("h2-nr","icon-image","h2nr:"+h2Tema())
 p("h2-hedef","circle-stroke-color",R.akt)
+if(h2Cfg().nerede)h2NeredeCiz()
 p("h2-hedef-ic","circle-color",R.akt)
 p("h2-hedef-ic","circle-stroke-color",R.halka)
 p("h2-hedef-yazi","text-color",R.yazi)
@@ -21244,7 +21275,7 @@ vis("h2-ks-yazi",!!c.ks);(m.getStyle().layers||[]).filter((l=>/^h2ksd-/.test(l.i
 vis("h2-loc",!!c.locs)
 vis("h2-catch",!!c.catches)
 vis("h2-grp",!!c.grup&&grpOn())
-h2PoiUygula();["h2-drift-cizgi","h2-drift-ok","h2-drift-bas","h2-drift-yazi"].forEach((id=>vis(id,!!c.drift)));["h2-nr","h2-nr-alan","h2-nr-hucre"].forEach((id=>vis(id,!!c.nerede)))
+h2PoiUygula();["h2-drift-cizgi","h2-drift-ok","h2-drift-bas","h2-drift-yazi"].forEach((id=>vis(id,!!c.drift)));["h2-nr","h2-nr-alan","h2-nr-hucre","h2-nr-boya"].forEach((id=>vis(id,!!c.nerede)))
 if(c.ks)h2KsCiz()
 const w=$("navWrap")
 if(w)w.classList.toggle("h2sat",sat)
@@ -21266,13 +21297,14 @@ Object.keys(m.getStyle().sources||{}).filter((s=>/^h2-(f-|gibs)/.test(s))).forEa
 H2.slope.key=""}const h2DolguY=k=>h2Cfg().fills.indexOf(k)>0?H2_YARI:1
 function h2DolguKur(){const m=H2.map
 if(!m||!H2.hazir)return
-const F=h2Cfg().fills,key=F.join(",")+":"+(ui.satBack||0)+":"+SAT_FB.sst+SAT_FB.chl
+const F=h2Cfg().fills,gc=h2Tema()==="gece",key=F.join(",")+":"+(ui.satBack||0)+":"+SAT_FB.sst+SAT_FB.chl+(gc?"g":"")
 if(H2.dolgu===key)return
 h2DolguSil()
 H2.dolgu=key
 H2.dolguBilgi={}
-F.forEach((f=>{const y=h2DolguY(f)
-if(f==="sst"){const im=!(ui.satBack>0)&&h2SstGoruntu()
+F.forEach((f=>{const y=h2DolguY(f)*(gc?.45:1)
+if(f==="sst"){const im=!(ui.satBack>0)&&sbSst()
+H2.sstKey=im?im.key:""
 if(im){h2Gor("h2-f-sst",im.url,im.k,.68*y)
 H2.dolguBilgi.sst={cm:1,lo:im.lo,hi:im.hi}}else h2Gibs("sst","GHRSST_L4_MUR_Sea_Surface_Temperature",y)}else if(f==="chl"){const n=!(ui.satBack>0)?h2ChlGoruntu(y):0
 if(n)H2.dolguBilgi.chl={cm:1}
@@ -21289,18 +21321,7 @@ H2.sat.k=k
 H2.sat.err[k]=0
 const day=satDay((ui.satBack||0)+SAT_BACK[k]+SAT_FB[k])
 m.addSource(id,{type:"raster",tileSize:256,maxzoom:7,attribution:"Uydu verisi © NASA GIBS",tiles:["https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/"+layer+"/default/"+day+"/GoogleMapsCompatible_Level7/{z}/{y}/{x}.png"]})
-m.addLayer({id,type:"raster",source:id,paint:{"raster-opacity":.62*(y||1)}},h2KaraAlti())}function h2SstGoruntu(){const L0=loc()
-if(!L0||typeof bgSstData!=="function")return null
-const D=H2.test.sst||bgSstData(L0,40)
-if(!D||!D.cells||!D.cells.length)return null
-const la0=Math.min(...D.cells.map((c=>c.lat)))-D.dla/2,la1=Math.max(...D.cells.map((c=>c.lat)))+D.dla/2,lo0=Math.min(...D.cells.map((c=>c.lon)))-D.dlo/2,lo1=Math.max(...D.cells.map((c=>c.lon)))+D.dlo/2
-const W=Math.max(1,Math.round((lo1-lo0)/D.dlo)),H=Math.max(1,Math.round((la1-la0)/D.dla)),cv=document.createElement("canvas")
-cv.width=W
-cv.height=H
-const g=cv.getContext("2d"),span=Math.max(.5,D.hi-D.lo)
-D.cells.forEach((c=>{g.fillStyle=sstCol((c.t-D.lo)/span)
-g.fillRect(Math.floor((c.lon-lo0)/D.dlo),Math.floor((la1-c.lat)/D.dla),1,1)}))
-return{url:cv.toDataURL(),k:[[lo0,la1],[lo1,la1],[lo1,la0],[lo0,la0]],lo:D.lo,hi:D.hi}}function h2ChlGoruntu(y){const L0=loc()
+m.addLayer({id,type:"raster",source:id,paint:{"raster-opacity":.62*(y||1)}},h2KaraAlti())}function h2ChlGoruntu(y){const L0=loc()
 if(!L0||typeof dzTile!=="function"||typeof dzRegion!=="function"||!dzRegion(L0))return 0
 const seen=new Set,ts=dzRegion(L0).tile||.5,now=new Date
 let n=0
@@ -21534,10 +21555,11 @@ F.push({type:"Feature",properties:{t:"cizgi"},geometry:{type:"LineString",coordi
 if(!m||!H2.hazir)return
 const s=m.getSource("h2-nr")
 if(!s)return
-const F=[],ac=!!h2Cfg().nerede;["h2-nr","h2-nr-alan","h2-nr-hucre"].forEach((id=>{if(m.getLayer(id))m.setLayoutProperty(id,"visibility",ac?"visible":"none")}))
+const F=[],ac=!!h2Cfg().nerede;["h2-nr","h2-nr-alan","h2-nr-hucre","h2-nr-boya"].forEach((id=>{if(m.getLayer(id))m.setLayoutProperty(id,"visibility",ac?"visible":"none")}))
 H2.nrDurum=null
 H2.nr=null
 H2.nrSay=null
+let boya=null
 if(ac&&typeof nrZones==="function"){const q=m.getCenter(),L={lat:q.lat,lon:q.lng}
 H2.nrMerkez=L
 const opts=typeof nrOptions==="function"?nrOptions():[]
@@ -21545,21 +21567,29 @@ if(!ui.nrSp||!opts.includes(ui.nrSp))ui.nrSp=opts[0]||null
 const D=H2.test.sst||(typeof bgSstData==="function"?bgSstData(L,NR_KM):null)
 if(!ui.nrSp)H2.nrDurum="tur"
 else if(!D)H2.nrDurum=h2NrVeriDurum(L)
-else{const r=nrZones(L,ui.nrSp,D)
+else{const r=nrZones(L,ui.nrSp,D),ksv=!!(D.ks&&D.ks.n)
 H2.nr=r
+nrInceAra(r.zones,r.dr,ksv).then((n=>{if(n&&H2.nr===r)h2NeredeCiz()}))
 const ad=typeof spName==="function"?spName(ui.nrSp).replace(/ \(.*\)$/,""):ui.nrSp
-const hy=(D.dla||.042)/2,hx=(D.dlo||.042)/2
-let n=0;(r.cells||[]).forEach((c=>{const u=.5*c.tf+.5*c.df
+const hy=(D.dla||.042)/2,hx=(D.dlo||.042)/2,R=h2Renk()
+let n=0
+boya=H2.test.sst?null:sbNerede(L,r.env,r.dr,R.nrAlan||"#12A35A",ksv);(r.cells||[]).forEach((c=>{const u=.5*c.tf+.5*c.df
 if(!(u>=.6))return
 n++
-F.push({type:"Feature",properties:{o:+(.12+.26*Math.min(1,(u-.6)/.4)).toFixed(2)},geometry:{type:"Polygon",coordinates:[[[c.lon-hx,c.lat-hy],[c.lon+hx,c.lat-hy],[c.lon+hx,c.lat+hy],[c.lon-hx,c.lat+hy],[c.lon-hx,c.lat-hy]]]}})}))
+if(boya)return
+const h={lat:c.hla==null?c.lat:c.hla,lon:c.hlo==null?c.lon:c.hlo}
+F.push({type:"Feature",properties:{o:+(.12+.26*Math.min(1,(u-.6)/.4)).toFixed(2)},geometry:{type:"Polygon",coordinates:[[[h.lon-hx,h.lat-hy],[h.lon+hx,h.lat-hy],[h.lon+hx,h.lat+hy],[h.lon-hx,h.lat+hy],[h.lon-hx,h.lat-hy]]]}})}))
 r.zones.forEach(((zz,i)=>F.push({type:"Feature",properties:{n:String(i+1),i,la:zz.lat,lo:zz.lon,ad},geometry:{type:"Point",coordinates:[zz.lon,zz.lat]}})))
 const ring=[]
 for(let a=0;a<=360;a+=6){const p=geoDest(L.lat,L.lon,a,nrKm()*1e3)
 ring.push([p[1],p[0]])}F.push({type:"Feature",properties:{},geometry:{type:"LineString",coordinates:ring}})
 H2.nrDurum=r.zones.length?"ok":"yok"
 H2.nrSay={bolge:r.zones.length,hucre:n}}}s.setData({type:"FeatureCollection",features:F})
-h2NrDurumGuncel()}function h2NrVeriDurum(L){if(typeof dzRegion!=="function"||!dzRegion(L))return"kapsam"
+const g=m.getSource("h2-nr-g")
+if(g)g.updateImage(boya?{url:boya.url,coordinates:boya.k}:{url:SB_BOS,coordinates:[[0,.01],[.01,.01],[.01,0],[0,0]]})
+h2NrDurumGuncel()
+clearTimeout(H2.nrT)
+if(boya)H2.nrT=setTimeout((()=>{if(H2.map&&H2.open&&h2Cfg().nerede&&sbKaroSay(boya)!==boya.karo)h2NeredeCiz()}),2600)}function h2NrVeriDurum(L){if(typeof dzRegion!=="function"||!dzRegion(L))return"kapsam"
 const n=typeof dzTileName==="function"?dzTileName(L):null
 if(!n)return"kapsam"
 if(typeof DZ==="undefined"||DZ.busy[n]||DZ.idxP||!DZ.fail[n])return"veri"
@@ -22311,7 +22341,11 @@ if(!m)return
 m.flyTo({center:[lon,lat],zoom:Math.max(m.getZoom(),12),speed:1.6})
 h2Pick(lat,lon)}setTimeout((()=>{if(window.ALYSSA_QA)Object.assign(window.ALYSSA_QA,{h2:{open:o=>h2Open(o),kapat:()=>h2Kapat(),eski:()=>openMap(),paylas:t=>gotoShared(t),kip:k=>h2Kip(k),pick:(la,lo)=>h2Pick(la,lo),tema:t=>h2TemaSet(t),set:(k,v)=>{h2Set(k,v)
 H2.dolgu=null
-h2Uygula()},cfg:()=>h2Cfg(),map:()=>H2.map,st:()=>({open:H2.open,kip:H2.kip,vek:H2.vek,sade:H2.sade,hazir:H2.hazir,tema:h2Tema(),pick:MPICK?{lat:MPICK.lat,lon:MPICK.lon,id:MPICK.id||null,busy:!!MPICK.busy,depth:MPICK.depth}:null,dl:{busy:H2DL.busy,dp:Object.keys(H2DL.dp).length,dc:Object.keys(H2DL.dc).length},hedef:H2.hedef,tasi:H2.tasi,ksBlok:Object.keys(H2.ks.blk).length,ksCizgi:Object.values(H2.ks.blk).reduce(((a,B)=>a+B.lines.length),0),nvg:{open:NVG.open,map:!!NVG.map,fix:NVG.fix,watch:NVG.watch!=null}}),test:o=>Object.assign(H2.test,o||{}),nr:()=>({durum:H2.nrDurum,say:H2.nrSay,merkez:H2.nrMerkez,sp:ui.nrSp,yazi:h2NrDurumYazi()}),nrCiz:()=>h2NeredeCiz(),ksF:(la,lo)=>h2KsF(la,lo),ksBlok:(x,y)=>{const t=performance.now(),B=h2KsBlok(x,y)
+h2Uygula()},cfg:()=>h2Cfg(),map:()=>H2.map,st:()=>({open:H2.open,kip:H2.kip,vek:H2.vek,sade:H2.sade,hazir:H2.hazir,tema:h2Tema(),pick:MPICK?{lat:MPICK.lat,lon:MPICK.lon,id:MPICK.id||null,busy:!!MPICK.busy,depth:MPICK.depth}:null,dl:{busy:H2DL.busy,dp:Object.keys(H2DL.dp).length,dc:Object.keys(H2DL.dc).length},hedef:H2.hedef,tasi:H2.tasi,ksBlok:Object.keys(H2.ks.blk).length,ksCizgi:Object.values(H2.ks.blk).reduce(((a,B)=>a+B.lines.length),0),nvg:{open:NVG.open,map:!!NVG.map,fix:NVG.fix,watch:NVG.watch!=null}}),test:o=>Object.assign(H2.test,o||{}),nr:()=>({durum:H2.nrDurum,say:H2.nrSay,merkez:H2.nrMerkez,sp:ui.nrSp,yazi:h2NrDurumYazi()}),nrCiz:()=>h2NeredeCiz(),boya:()=>{SB.key=""
+SB.u={}
+const t=performance.now(),a=sbAlan(sbOrta()),t1=performance.now(),s=sbSst(),t2=performance.now()
+h2NeredeCiz()
+return{alan:+(t1-t).toFixed(1),sst:+(t2-t1).toFixed(1),nerede:+(performance.now()-t2).toFixed(1),doseme:a&&a.say,lo:a&&a.lo,hi:a&&a.hi,url:s&&s.url.length,say:H2.nrSay}},ksF:(la,lo)=>h2KsF(la,lo),ksBlok:(x,y)=>{const t=performance.now(),B=h2KsBlok(x,y)
 return{ms:Math.round(performance.now()-t),cizgi:B.lines.length,neg:B.neg,pos:B.pos}},ksKarsilastir:(x,y,n)=>{const B=h2KsBlok(x,y)
 let ayni=0,top=0,sinir=0
 for(let k=0;k<(n||400);k++){const i=Math.floor(Math.random()*100),j=Math.floor(Math.random()*100)
@@ -22344,7 +22378,133 @@ K[k].then((D=>{if(!D){K[k]=null
 return}const s=H2.map===m&&m.getSource(o)
 if(!s)return
 const F=(D.alan||[]).map((p=>({type:"Feature",properties:{},geometry:{type:"Polygon",coordinates:p}}))).concat((D.cekim||[]).map((p=>({type:"Feature",properties:{y:1},geometry:{type:"Polygon",coordinates:p}})))).concat((D.tahmin||[]).map((t=>({type:"Feature",properties:{e:t[2]},geometry:{type:"Point",coordinates:[t[0],t[1]]}}))))
-s.setData({type:"FeatureCollection",features:F})}))}const TAD={v:null,yuk:null,imza:"",eksik:[]}
+s.setData({type:"FeatureCollection",features:F})}))}const SB_N=60,SB_W=SB_N*3,SB_BOS="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+const SB={key:"",al:null,u:{}}
+function sbBulan(a,r,tur,W,Hh){W=W||SB_W
+Hh=Hh||W
+let s=a,d
+const w=2*r+1
+for(let t=0;t<(tur||2);t++){d=new Float32Array(W*Hh)
+for(let y=0;y<Hh;y++){let q=0
+const o=y*W
+for(let x=-r;x<W;x++){if(x+r<W)q+=s[o+x+r]
+if(x-r-1>=0)q-=s[o+x-r-1]
+if(x>=0)d[o+x]=q/w}}s=d
+d=new Float32Array(W*Hh)
+for(let x=0;x<W;x++){let q=0
+for(let y=-r;y<Hh;y++){if(y+r<Hh)q+=s[(y+r)*W+x]
+if(y-r-1>=0)q-=s[(y-r-1)*W+x]
+if(y>=0)d[y*W+x]=q/w}}s=d}return s}const sbYum=t=>{t=t<0?0:t>1?1:t
+return t*t*(3-2*t)}
+const sbOrta=()=>{const m=H2.map
+if(m&&H2.hazir){const q=m.getCenter()
+return{lat:q.lat,lon:q.lng}}return loc()}
+function sbAlan(q){if(!q||typeof dzTile!=="function")return null
+const ts=.5,by=Math.floor(q.lat/ts)-1,bx=Math.floor(q.lon/ts)-1,K=[],now=new Date
+for(let j=0;j<3;j++)for(let i=0;i<3;i++){const P={lat:(by+j+.5)*ts,lon:(bx+i+.5)*ts},T=dzRegion(P)?dzTile(P):null
+K.push(T&&T.temp?T:null)}if(!K.some(Boolean))return null
+const key=by+":"+bx+":"+K.map((T=>T?1:0)).join("")+":"+dateKey(now)+":"+(DZ.idx&&DZ.idx.gen||"")
+if(SB.key===key)return SB.al
+const W=SB_W,v=new Float32Array(W*W),m=new Float32Array(W*W),c=new Float32Array(W*W)
+let hc=1
+K.forEach(((T,n)=>{if(!T)return
+const B=T.temp,ny=T.lat.length,nx=T.lon.length,nz=B.z.length,ti=dzTi(B,now),da=Math.abs(T.lat[1]-T.lat[0]),dl=Math.abs(T.lon[1]-T.lon[0]),r0=Math.floor(n/3)*SB_N,c0=n%3*SB_N,la0=(by+Math.floor(n/3))*ts,lo0=(bx+n%3)*ts
+hc=Math.max(hc,Math.round(da*120))
+const X=new Int16Array(SB_N)
+for(let x=0;x<SB_N;x++)X[x]=Math.max(0,Math.min(nx-1,Math.round((lo0+(x+.5)/120-T.lon[0])/dl)))
+for(let y=0;y<SB_N;y++){const j=Math.max(0,Math.min(ny-1,Math.round((la0+(y+.5)/120-T.lat[0])/da))),o=(r0+y)*W+c0,f=(ti*nz*ny+j)*nx
+for(let x=0;x<SB_N;x++){const t=B.a[f+X[x]]
+c[o+x]=1
+if(t!==-32768){v[o+x]=t*B.s
+m[o+x]=1}}}}))
+const say=[]
+for(let i=0;i<v.length;i+=3)if(m[i])say.push(v[i])
+if(say.length<6){SB.key=key
+return SB.al=null}say.sort(((a,b)=>a-b))
+const r1=Math.max(1,Math.round(hc/2)),r2=Math.max(6,Math.round(hc*2.2)),v1=sbBulan(v,r1),m1=sbBulan(m,r1),v2=sbBulan(v,r2),m2=sbBulan(m,r2),ck=sbBulan(c,7),V=new Float32Array(W*W),A=new Float32Array(W*W)
+for(let i=0;i<V.length;i++){if(!c[i]||m2[i]<.004)continue
+const w=sbYum(m1[i]/.45),a=m1[i]>1e-4?v1[i]/m1[i]:0
+V[i]=w*a+(1-w)*v2[i]/m2[i]
+A[i]=sbYum(m2[i]/.05)*sbYum((ck[i]-.5)*2.1)}SB.key=key
+return SB.al={la0:by*ts,lo0:bx*ts,by,bx,V,A,K,lo:say[Math.floor(say.length*.03)],hi:say[Math.ceil(say.length*.97)-1],say:K.filter(Boolean).length,key}}const sbKose=al=>{const a=al.la0,b=al.lo0
+return[[b,a+1.5],[b+1.5,a+1.5],[b+1.5,a],[b,a]]}
+const sbTuval=(w,h)=>{const cv=document.createElement("canvas")
+cv.width=w
+cv.height=h
+return cv}
+function sbSst(){const al=sbAlan(sbOrta())
+if(!al)return null
+if(SB.u.sst&&SB.u.sst.key===al.key)return SB.u.sst
+const L=new Uint8Array(256*3)
+for(let i=0;i<256;i++){const q=sstCol(i/255).match(/\d+/g)
+L[i*3]=+q[0]
+L[i*3+1]=+q[1]
+L[i*3+2]=+q[2]}const cv=sbTuval(SB_W,SB_W),g=cv.getContext("2d"),I=g.createImageData(SB_W,SB_W),d=I.data,sp=Math.max(.5,al.hi-al.lo)
+for(let y=0;y<SB_W;y++)for(let x=0;x<SB_W;x++){const i=y*SB_W+x,a=al.A[i]
+if(!a)continue
+const k=Math.max(0,Math.min(255,Math.round((al.V[i]-al.lo)/sp*255)))*3,o=((SB_W-1-y)*SB_W+x)*4
+d[o]=L[k]
+d[o+1]=L[k+1]
+d[o+2]=L[k+2]
+d[o+3]=Math.round(a*255)}g.putImageData(I,0,0)
+return SB.u.sst={key:al.key,url:cv.toDataURL(),k:sbKose(al),lo:al.lo,hi:al.hi}}function sbNerede(L,env,dr,renk,ks){const al=sbAlan(L)
+if(!al)return null
+const km=nrKm(),kx=Math.cos(L.lat*Math.PI/180)*111.32,G=240,N=SB_W*2
+let n=0,zv=0
+const y0=Math.max(0,Math.floor((L.lat-km/110.6-al.la0)*G)-2),y1=Math.min(N-1,Math.ceil((L.lat+km/110.6-al.la0)*G)+2),x0=Math.max(0,Math.floor((L.lon-km/kx-al.lo0)*G)-2),x1=Math.min(N-1,Math.ceil((L.lon+km/kx-al.lo0)*G)+2),w=x1-x0+1,h=y1-y0+1
+if(w<4||h<4)return null
+const ka=Math.floor((al.la0+(y0+.5)/G)*10+1e-6),kb=Math.floor((al.la0+(y1+.5)/G)*10+1e-6),kc=Math.floor((al.lo0+(x0+.5)/G)*10+1e-6),kd=Math.floor((al.lo0+(x1+.5)/G)*10+1e-6),KN=kd-kc+1,KI=[],KB=[]
+let karo=0
+for(let a=ka;a<=kb;a++)for(let b=kc;b<=kd;b++){const k=dzKey(a/10,b/10),i=INC.t[k]||null,f=BF.t[k]||null
+KI.push(i)
+KB.push(f)
+karo+=(i?1:0)+(f?1:0)}const zAt=(la,lo)=>{const a=Math.floor(la*10+1e-6),b=Math.floor(lo*10+1e-6),q=(a-ka)*KN+b-kc,fy=la*10-a,fx=lo*10-b,I=KI[q],F=KB[q]
+if(I){const v=I[Math.min(479,fy*480|0)*480+Math.min(479,fx*480|0)]
+if(v!==INC_NA)return v>0?v/10:-1}if(F&&F.length===9216){const v=F[Math.min(95,fy*96|0)*96+Math.min(95,fx*96|0)]
+return v===-32768?-1:v/10}return 0}
+const U=new Float32Array(w*h),W=SB_W,V=(y,x)=>{const q=(y/2|0)*W+(x/2|0)
+return al.A[q]?al.V[q]:null}
+for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const T=al.K[(y/120|0)*3+(x/120|0)],B=T&&T.bati
+if(!B)continue
+const la=al.la0+(y+.5)/G,lo=al.lo0+(x+.5)/G,r=Math.hypot((la-L.lat)*110.6,(lo-L.lon)*kx)
+if(r>km)continue
+let z=zAt(la,lo)
+if(z<0)continue
+if(!z){const by=Math.round((la-B.lat0)/B.d),bx=Math.round((lo-B.lon0)/B.d)
+if(by<0||bx<0||by>=B.ny||bx>=B.nx)continue
+z=B.za[by*B.nx+bx]
+if(z===-32768)continue
+z=Math.abs(z)}if(z<=.5)continue
+const t=V(y,x)
+if(t==null)continue
+zv++
+const tf=env?tempFit(t,env):.6,u=.5*tf+.5*nrDerinlik(z,dr)
+if(u<.55||env&&tf<.2)continue
+if(ks&&h2KsF(la,lo)<0)continue
+U[(y-y0)*w+x-x0]=sbYum((u-.55)/.08)*(.3+.7*Math.min(1,Math.max(0,(u-.6)/.4)))*sbYum((km-r)/.8)
+if(u>=.6)n++}if(!zv)return null
+const B=sbBulan(U,1,1,w,h),q=[1,3,5].map((i=>parseInt(renk.slice(i,i+2),16))),cv=sbTuval(w,h),g=cv.getContext("2d"),I=g.createImageData(w,h),d=I.data
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=B[y*w+x],o=((h-1-y)*w+x)*4
+d[o]=q[0]
+d[o+1]=q[1]
+d[o+2]=q[2]
+d[o+3]=Math.round(a*.46*255)}g.putImageData(I,0,0)
+const la=al.la0+y0/G,lb=al.la0+(y1+1)/G,lo=al.lo0+x0/G,lp=al.lo0+(x1+1)/G
+return{url:cv.toDataURL(),k:[[lo,lb],[lp,lb],[lp,la],[lo,la]],n,karo,KS:[ka,kb,kc,kd]}}function sbKaroSay(b){let n=0
+const[ka,kb,kc,kd]=b.KS
+for(let a=ka;a<=kb;a++)for(let c=kc;c<=kd;c++){const k=dzKey(a/10,c/10)
+n+=(INC.t[k]?1:0)+(BF.t[k]?1:0)}return n}function h2SstTazele(){const m=H2.map
+if(!m||!H2.hazir||!h2Cfg().fills.includes("sst")||ui.satBack>0)return
+const s=m.getSource("h2-f-sst"),im=sbSst()
+if(!im!==!s){H2.dolgu=null
+h2DolguKur()
+return}if(!im||H2.sstKey===im.key)return
+H2.sstKey=im.key
+s.updateImage({url:im.url,coordinates:im.k})
+H2.dolguBilgi.sst={cm:1,lo:im.lo,hi:im.hi}
+if(!$("h2Layers").hidden)h2KatmanCiz()}function h2DenizGeldi(){if(!H2.map||!H2.hazir||!H2.open)return
+h2SstTazele()
+if(h2Cfg().nerede)h2NeredeCiz()}const TAD={v:null,yuk:null,imza:"",eksik:[]}
 const TAD_RENK={acik:"#B42C8C",koyu:"#E67BC9",gece:"#B23A2C"}
 const TAD_KAT=["h2-tad-yazi","h2-tad-dy","h2-tad-ok","h2-tad-k","h2-tad-ay","h2-tad-c","h2-tad-a","h2-tad-dc","h2-tad-da"]
 const TAD_NM=1,TAD_NM_DEMIR=1
