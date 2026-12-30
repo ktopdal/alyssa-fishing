@@ -3262,7 +3262,8 @@ button.crow.takim .v{font-family:var(--body);font-size:13px;line-height:1.35}
 .helphero img{width:42%;max-width:220px;height:auto;flex:none}
 .helphero h3{margin:4px 0 2px}
 .helphero p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
-.helpbtns{flex-wrap:wrap;gap:6px}
+.helpbtns{flex-wrap:wrap;gap:8px}.helpbtns .btn{min-height:44px}
+.yrd-ad{margin:10px 0 2px;font:600 15px var(--body);color:var(--ink);-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
 
 .helphero .helpimg{width:44%;max-width:230px;height:auto;flex:none}
 .bgview .bg-top{position:relative}
