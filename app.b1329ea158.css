@@ -2688,7 +2688,6 @@ body.hasbg .atk .t-stick{background:color-mix(in srgb,var(--bg) 62%,transparent)
 body.hasbg section.view{position:relative;isolation:isolate;--bgl:92px}
 body.hasbg #v-fishing{--bgl:92px}
 body.hasbg #v-takvim,body.hasbg .upage:has(.calcard[data-card="cal-head"]:first-child),body.hasbg #v-bugun:has(#todayCards>.calcard[data-card="cal-head"]:first-child){--bgl:86px}
-body.hasbg section.view::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:var(--bgl);bottom:-40px;background:var(--bg)}
 
 .pgbg{top:-120px;height:400px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 94%);mask-image:linear-gradient(180deg,#000 62%,transparent 94%)}
 
@@ -3352,7 +3351,6 @@ body.notop .pgbg{top:0;height:var(--phh);-webkit-mask-image:linear-gradient(180d
 
 body.notop section.view{padding-top:10px;--bgl:170px}
 
-body.notop section.view::before{top:calc(var(--bgl) - 46px);background:linear-gradient(180deg,transparent,var(--bg) 46px)}
 body.notop.scr::before{background:rgba(8,14,28,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 body.notop #v-rigler .sec-head h2,body.notop #v-envanter .sec-head h2{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 14px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px}
 body.notop #v-rigler .sec-head .sub#rigSub{display:inline-block;width:auto;align-self:flex-start;max-width:100%;color:#fff;background:rgba(6,12,26,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:1px 9px;margin-top:3px}
@@ -4232,8 +4230,6 @@ details.set.adv>summary h4{display:inline}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pagebg:color-mix(in srgb,var(--bg) 45%,#000)}}
 :root[data-theme="dark"]{--pagebg:color-mix(in srgb,var(--bg) 45%,#000)}
 body{background:var(--pagebg)}
-body.hasbg section.view::before{background:var(--pagebg)}
-body.notop section.view::before{background:linear-gradient(180deg,transparent,var(--pagebg) 46px)}
 .sheet,.sheet .bar{background:var(--pagebg)}
 
 .upage .pcards,#todayCards,#fCards{display:flex;flex-direction:column;gap:12px;padding-top:10px}
@@ -4317,9 +4313,9 @@ body #pc-fishing>.tcard>.panel{margin-inline:calc(-1 * max(16px,env(safe-area-in
 .sheet .stack>section.set{margin-top:0!important;margin-bottom:0!important}
 #shareOut:empty{display:none}
 
-body.hasbg .bgview::before{display:none}
 
-body.bgmode.hasbg .bgview{background:linear-gradient(180deg,rgba(7,17,29,0) 0,rgba(7,17,29,.6) 38vw,#07111D 72vw,#07111D 100%)!important}
+body.bgmode.hasbg .bgview{background:none!important}      
+body.bgmode.hasbg .pgbg::after{content:"";position:absolute;inset:0;--k0:calc(var(--szu,0px) + env(safe-area-inset-top,0px) - 18px);background:linear-gradient(180deg,rgba(7,17,29,0) var(--k0),rgba(7,17,29,.6) calc(var(--k0) + 38vw),#07111D calc(var(--k0) + 72vw))}
 body.bgmode.hasbg section.view.bgview{padding-top:calc(env(safe-area-inset-top,0px) + 30px)}
 html.iosedge body.bgmode.hasbg section.view.bgview{padding-top:calc(env(safe-area-inset-top,0px) + var(--edge) + 30px)}
 
@@ -4408,7 +4404,6 @@ body.hasbg .t-hero.t-banner{display:none}
 @media (max-width:640px){
   body.hasbg:not(.bgmode) #v-takvim,body.hasbg:not(.bgmode) .upage:has(.calcard[data-card="cal-head"]:first-child),body.hasbg:not(.bgmode) #v-bugun:has(#todayCards>.calcard[data-card="cal-head"]:first-child){padding-top:8px;--bgl:8px}
   body.hasbg:not(.bgmode) #v-takvim:has(.t-locbar),body.hasbg:not(.bgmode) .upage:has(.calcard[data-card="cal-head"]:first-child .t-locbar),body.hasbg:not(.bgmode) #v-bugun:has(#todayCards>.calcard[data-card="cal-head"]:first-child .t-locbar){--bgl:calc(8px + var(--lbh,65px))}
-  body.hasbg:not(.bgmode) section.view:not(.bgview)::before{top:calc(var(--bgl) - 26px);background:linear-gradient(180deg,color-mix(in srgb,var(--pagebg) 0%,transparent) 0,color-mix(in srgb,var(--pagebg) 70%,transparent) 16px,var(--pagebg) 34px)}
 }
 
 .atk .lt.ltcmp .ltx{display:grid;place-items:center;width:22px;height:22px;font:700 17px/1 var(--body)}
@@ -4553,20 +4548,22 @@ body .upage .pcards>.tcard[data-card="tsum"]>div,body #todayCards>.tcard[data-ca
 body.glass-k.hasbg:not(.bgmode) #glassBg{opacity:1}
 
 body.camz #glassBg:not(.nophoto){background-size:100% 100%;filter:none}
-#camZ{display:none;position:absolute;z-index:0;left:calc(50% - 50vw);width:100vw;bottom:0;overflow:clip;pointer-events:none}
-#camZ>i{display:block;position:sticky;top:calc(var(--vpo,0px) / var(--zoom,1));height:calc(100vh / var(--zoom,1));height:calc(100lvh / var(--zoom,1));background:0 0/100% 100% no-repeat}
-body.glass-k.hasbg.camz:not(.bgmode) #camZ{display:block}
-body.glass-k.hasbg:not(.bgmode) section.view::before{background:transparent!important}
+
+body.glass-k.hasbg.camz:not(.bgmode){background-color:var(--zdip,var(--pagebg));--ckk:color-mix(in srgb,var(--surface) var(--gko,58%),transparent);--ckz:linear-gradient(var(--ckk),var(--ckk)),var(--cbuz) 50% 50%/200% 200% no-repeat}
+:root[data-theme="dark"] body.glass-k.hasbg.camz:not(.bgmode){--ckk:color-mix(in srgb,var(--surface) var(--gkod,52%),transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.glass-k.hasbg.camz:not(.bgmode){--ckk:color-mix(in srgb,var(--surface) var(--gkod,52%),transparent)}}
 
 body.glass-k.hasbg:not(.bgmode) :is(.tcard .panel:not(.fbite):not(.fpick),.atk section.t-sec.t-box,article.rig,.r3panel,#v-envanter .panel,#v-envanter .igrp,.mtile){
-  background:color-mix(in srgb,var(--surface) var(--gko,58%),transparent)!important;
+  background:var(--ckz,color-mix(in srgb,var(--surface) var(--gko,58%),transparent))!important;
   -webkit-backdrop-filter:blur(var(--gkb,20px)) saturate(1.6);backdrop-filter:blur(var(--gkb,20px)) saturate(1.6);
   border-color:rgba(255,255,255,.55)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.18),0 10px 26px -14px rgba(10,23,38,.45)!important}
-:root[data-theme="dark"] body.glass-k.hasbg:not(.bgmode) :is(.tcard .panel:not(.fbite):not(.fpick),.atk section.t-sec.t-box,article.rig,.r3panel,#v-envanter .panel,#v-envanter .igrp,.mtile){background:color-mix(in srgb,var(--surface) var(--gkod,52%),transparent)!important;border-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 26px -14px rgba(0,0,0,.6)!important}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.glass-k.hasbg:not(.bgmode) :is(.tcard .panel:not(.fbite):not(.fpick),.atk section.t-sec.t-box,article.rig,.r3panel,#v-envanter .panel,#v-envanter .igrp,.mtile){background:color-mix(in srgb,var(--surface) var(--gkod,52%),transparent)!important;border-color:rgba(255,255,255,.16)!important}}
+:root[data-theme="dark"] body.glass-k.hasbg:not(.bgmode) :is(.tcard .panel:not(.fbite):not(.fpick),.atk section.t-sec.t-box,article.rig,.r3panel,#v-envanter .panel,#v-envanter .igrp,.mtile){background:var(--ckz,color-mix(in srgb,var(--surface) var(--gkod,52%),transparent))!important;border-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 26px -14px rgba(0,0,0,.6)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.glass-k.hasbg:not(.bgmode) :is(.tcard .panel:not(.fbite):not(.fpick),.atk section.t-sec.t-box,article.rig,.r3panel,#v-envanter .panel,#v-envanter .igrp,.mtile){background:var(--ckz,color-mix(in srgb,var(--surface) var(--gkod,52%),transparent))!important;border-color:rgba(255,255,255,.16)!important}}
 
 body.glass-k.hasbg.camz:not(.bgmode) :is(.tcard .panel:not(.fbite):not(.fpick),.atk section.t-sec.t-box,article.rig,.r3panel,#v-envanter .panel,#v-envanter .igrp,.mtile){-webkit-backdrop-filter:none;backdrop-filter:none}
+body.glass-k.hasbg.camz:not(.bgmode) :is(.tcard .panel:not(.fbite):not(.fpick),.atk section.t-sec.t-box,article.rig,.r3panel,#v-envanter .panel,#v-envanter .igrp,.mtile){background-position:0 0,var(--cbp,50% 50%)!important}
+:is(.tcard,.mtile,.atk section.t-sec,article.rig,.igrp):nth-child(3n+1){--cbp:0 0}:is(.tcard,.mtile,.atk section.t-sec,article.rig,.igrp):nth-child(3n){--cbp:100% 100%}
 
 body.glass-k.hasbg:not(.bgmode) .tcard .panel :is(.tsum-r,.fs-box){background:color-mix(in srgb,var(--surface) var(--gko3,45%),transparent)}
 
@@ -4727,12 +4724,12 @@ body.notop #v-rigler #sysTiles>.tiles.systiles,#v-rigler #sysTiles>.tiles.systil
 
 #v-envanter .ibrands.bcard{margin-top:8px;padding:8px 10px 10px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);box-shadow:0 6px 18px -12px rgba(10,30,50,.45)}
 #v-envanter .ibrands.bcard .ish{margin-top:2px}
-body.glass-k.hasbg:not(.bgmode) #v-envanter .ibrands.bcard{background:color-mix(in srgb,var(--surface) var(--gko,58%),transparent)!important;-webkit-backdrop-filter:blur(var(--gkb,20px)) saturate(1.6);backdrop-filter:blur(var(--gkb,20px)) saturate(1.6);
+body.glass-k.hasbg:not(.bgmode) #v-envanter .ibrands.bcard{background:var(--ckz,color-mix(in srgb,var(--surface) var(--gko,58%),transparent))!important;-webkit-backdrop-filter:blur(var(--gkb,20px)) saturate(1.6);backdrop-filter:blur(var(--gkb,20px)) saturate(1.6);
   border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px -14px rgba(10,23,38,.45)}
 body.glass-k.hasbg:not(.bgmode) #v-envanter .ish>b,body.glass-k.hasbg:not(.bgmode) #v-envanter .ish>span{color:#fff;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 body.glass-k.hasbg:not(.bgmode) #v-envanter .ibrands .btile .bn{color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 
-body.glass-k.hasbg:not(.bgmode) #v-envanter #invSeg>.tiles{background:color-mix(in srgb,var(--surface) var(--gko3,30%),transparent)!important;border-color:rgba(255,255,255,.5)!important}
+body.glass-k.hasbg:not(.bgmode) #v-envanter #invSeg>.tiles{background:var(--ckz,color-mix(in srgb,var(--surface) var(--gko3,30%),transparent))!important;border-color:rgba(255,255,255,.5)!important}
 body.glass-k.hasbg:not(.bgmode) #v-envanter #invSeg .tile>span:last-child{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 body.glass-k.hasbg:not(.bgmode) #v-envanter #invSeg .tile .ic{background:#fff!important;box-shadow:0 1px 3px rgba(10,30,50,.18)}
 
@@ -4839,6 +4836,7 @@ body.glass-k.hasbg:not(.bgmode) #v-rigler article.rig{
 .bgview>.cp-edit{position:absolute;z-index:4;right:max(16px,env(safe-area-inset-right,0px));top:29px}      
 #v-daha .pg-top{z-index:3}
 #v-daha #moreMenu{position:relative;z-index:1}
+.dh-hes{display:flex;justify-content:center;margin:16px 0 4px}.dh-hes[hidden]{display:none}.dh-hes .btn{min-width:min(220px,100%);min-height:44px;padding:0 22px;justify-content:center}      
 
 #v-fishing .fdstick,html.iosedge #v-fishing .fdstick{position:relative;top:auto}
 
@@ -7450,7 +7448,6 @@ body.noglass-k #welcome.wl2.gr .wl2-kart{background:linear-gradient(180deg,rgba(
 .htab.gen td.c.tf small.fl2{font-size:10px}
 
 svg.szf{transform-origin:50% 50%;animation:szYak 52s linear infinite;will-change:transform}
-@media (min-width:641px){svg.szf{transform-origin:50% 33.3vw}}
 @keyframes szYak{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){svg.szf{animation:none}}
 
@@ -8393,6 +8390,18 @@ html.vpk #main :is(.ccam,.subbar,.invfab){translate:0 calc(var(--vpo) / var(--zo
 html.vpk body{will-change:opacity}
 html.vpk body>:is(.toast,.shfly,.f5ghost,.f5big,#cnavBtn,#lnavBtn,#dmrPill,#depoSerit),html.vpk #main :is(.ccam,.invfab),html.vpk .selbar{will-change:transform}
 html.vpk .selbar{bottom:calc(74px + env(safe-area-inset-bottom,0px) - var(--vpo))}
+
+@media (min-width:641px){
+  body{--szf:50vw;--szu:calc(var(--szk,.2) * var(--szf));--szh:min(var(--szf),calc(70vh + var(--szu)))}
+  .pgbg,body.notop .pgbg{top:calc(-1 * var(--szu));height:var(--szf);-webkit-mask-image:linear-gradient(180deg,#000 calc(var(--szh) - 18%),transparent var(--szh));mask-image:linear-gradient(180deg,#000 calc(var(--szh) - 18%),transparent var(--szh))}
+  .hdsc svg{top:calc(-1 * var(--szu));height:var(--szf)}
+  .stsc svg{top:calc(-1 * var(--szu) - var(--hb,0px));height:var(--szf)}
+  svg.szf{animation:none;will-change:auto}      
+}
+
+body.notop.scr::before,html.iosedge.iosz body.notop.scr::before{background:linear-gradient(90deg,rgba(5,10,24,.42),rgba(5,10,24,.2) 60%),var(--pgf,linear-gradient(#0B1626,#0B1626)) 50% 0/auto var(--phh) no-repeat #0B1626!important}
+@media (min-width:641px){body.notop.scr::before,html.iosedge.iosz body.notop.scr::before{background-size:auto,100vw auto!important;background-position:0 0,0 calc(-1 * var(--szu))!important}}
+body.hasbg .rgnav button[disabled]{opacity:.62}      
 
 
 
