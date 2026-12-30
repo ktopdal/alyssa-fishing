@@ -5,6 +5,7 @@
     if (!d) return;
     var f = null; (d.fiyat || []).forEach(function (x) { if (Date.now() >= Date.parse(x[0] + 'T00:00:00+03:00') || !f) f = x; });
     if (f) [['pro', 1], ['plus', 2]].forEach(function (k) { document.querySelectorAll('[data-fiyat="' + k[0] + '"]').forEach(function (e) { e.textContent = tl(f[k[1]]); }); });
+    if (f) document.querySelectorAll('[data-yuk]').forEach(function (e) { e.textContent = tl(Math.round((f[2] - f[1]) * e.dataset.yuk / 12)); });      // 0.76.08: yükseltme bedeli (kalan ay)
     if (d.satis && d.satis.acik) document.querySelectorAll('[data-al]').forEach(function (e) { e.removeAttribute('aria-disabled'); e.href = '../?satin=' + e.dataset.al; e.textContent = e.dataset.al === 'plus' ? 'Pro Plus’ı Satın Al' : 'Pro’yu Satın Al'; });
   }).catch(function () {});
 })();
