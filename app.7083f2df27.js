@@ -1,13 +1,13 @@
 (function(){"use strict"
 ACILIS.basladi()
 const APP_NAME="Barbossa",APP_SHORT="Barbossa",APP_FULL="Barbossa: Navigator · Weather · Fishing"
-const APP_VERSION="0.76.03"
+const APP_VERSION="0.76.04"
 const PREVIEW=false
 const EDITION="genel"
 const MAGAZA=(()=>{try{const C=window.Capacitor
 return!!(C&&(typeof C.isNativePlatform==="function"?C.isNativePlatform():C.platform&&C.platform!=="web"))||/[?&]magaza=1\b/.test(location.search)}catch(e){return false}})()
-try{if(MAGAZA)document.documentElement.classList.add("magaza")}catch(e){}const CHANGELOG=[{v:"0.76.03",u:["Yerinde Duran Arka Plan"],notes:["Sayfayı kaydırınca arka plan artık yerinde duruyor, yalnız kartlar akıyor. Sayfanın en altında görünen kesik zemin kalktı.","Tablette sayfa fotoğrafları ekranın eninde: tekne, balık ve koy ilk kartın üstünde görünür, fotoğraf kartların arkasında sürer.","Daha sayfasının altında Çıkış yap düğmesi var; giriş yapmadıysan yerinde Giriş yap durur."]},{v:"0.76.02",u:["Yeni Şifre Sayfası"],notes:["Şifreni unuttuğunda yeni şifreni belirlediğin sayfa Barbossa’nın tasarımıyla yenilendi; altı dilde açılır."]},{v:"0.76.01",u:["Yardım: Bize Yaz"],notes:["Daha sayfasındaki Yardım’dan bize yazabilirsin. E-posta uygulaman açılır, sürüm ve cihaz bilgisi altta yazılı gelir; cevabı e-postana göndeririz."]},{v:"0.75.10",u:["Saat Dilimi Düzeltmesi"],notes:["Telefonun saat dilimi seçtiğin yerinkinden farklıysa pusuladaki rüzgâr, dalga ve akıntı artık o yerin saatine göre gelir. Dik tutulan geniş tablette pusula daha büyük çizilir."]},{v:"0.75.09",u:["Gizlilik Metninde Konum"],notes:["Gizlilik metninin konum bölümü yenilendi: ekran kapanınca ya da başka uygulamaya geçince konumun okunmaz. Uygulamayı açınca yeniden onayın istenir."]},{v:"0.75.08",u:["Yeni Pusula Sayfası"],notes:["Pusula sayfası baştan çizildi. Sekiz kadran var: Amiral, Piri Reis, Cep Pusulası, Kayrak, Güverte, İznik, Fildişi ve Gece. Sayfadaki Pusulanı Seç şeridinden birine dokun.","Kadran telefonla birlikte akarak döner; telefonu eğince metalin ışığı da kayar. Arka planda Piri Reis’in 1513 tarihli dünya haritası var.","Kadranın çevresinde dört boncuk durur: rüzgâr, dalga, akıntı ve hedef nokta. Altındaki kutular aynı bilgiyi yazıyla verir."]},{v:"0.75.07",u:["Gizlilik Metni Yenilendi"],notes:["Gizlilik metnine ödeme bölümü eklendi. Uygulamayı açınca yeniden onayın istenir."]},{v:"0.75.06",u:["Mağaza Sürümüne Hazırlık"],notes:["Demir alarmındaki uyarı her telefon için netleşti: ekran kapanırsa ya da uygulamadan çıkarsan alarm durur.","Mağazadaki uygulamada giriş ekranı yalnız çalışan giriş yollarını gösterir."]},{v:"0.75.05",u:["Mera Tahmini Hava Verisini Beklemiyor"],notes:["Hava verisi gelmeden Mera Tahmini “mevsiminde tür yok” diyordu; artık bu ayın balıklarını hemen listeliyor."]},{v:"0.75.04",u:["Mera Tahmini: Balık Bugün Nerede, Kaç Metrede?"],notes:["Balık Nerede ile Deniz Katmanları birleşti: Mera Tahmini. Suyun yüzeyden dibe sıcaklığı, balığın mevsimlik derinliği, dibin yapısı, su çizgisi ve yem tek hesapta.","Haritada en iyi yerler numaralı, yanlarında aranacak derinlik yazıyor. 5, 10, 15 ya da 25 km seçilir. Yere dokununca o yerin kesiti açılır: dibin şekli, sıcaklıklar, soğuk su sınırı ve balığın derinliği. Güne dokununca tahmin o güne geçer.","Fishing’deki kart, haritadaki katman ve Balıklar’daki düğme aynı tahmini gösterir. Tahmindir: balığın orada olduğu kesin değildir.","Balığın sayfasındaki düğme sayfayı açıp hemen kapatıyordu; düzeldi."]},{v:"0.75.03",u:["Hava Modelini Seçmek Kolaylaştı"],notes:["Hava modeli penceresinde her modelin yanında kısa bir açıklama var: kimin modeli, ne kadar ayrıntılı, kaç gün. Varsayılan olan da yazıyor.","Otomatik açıkken yalnız başka modele geçen değerler listeleniyor.","Tabloda Rüzgâr ve Hamle satırının yazıları üst üste binmiyor: birim solda, model sağda."]},{v:"0.75.02",u:["Rota Tablette Tam Görünüyor"],notes:["Tablette, katlanabilir telefonda ve yatay ekranda rota bütünüyle görünüyor. Varış bayrağı düğmelerin altında kalmıyor.","Dar telefonlarda gün şeridindeki “Bugün” kesilmiyor, Deniz Katmanları’nda sınırın yazısı sıcaklıkların üstüne binmiyor."]},{v:"0.75.01",u:["Nerede? Haritası Gerçek Kıyıyla"],notes:["Fishing’deki Nerede? kartının haritası kare kare değil: gerçek kıyı çizgisi görünür, su sıcaklığı yumuşak geçişlidir.","Big Game’de Düzenle sağ üste geçti, kartlar öteki sayfalarla aynı çizgide başlar. Tablette Navigator’ın düğmeleri kaptanın altında kalmaz.","Öteki dillerde birkaç söz ve ondalık işareti düzeldi."]},{v:"0.74.10",u:["Marmara’nın Derinleri","Balık Nerede? Artık Derinliği İzliyor"],notes:["Marmara’nın derin çukurları (Çınarcık, Orta Marmara, Tekirdağ, İmralı) gerçek derinliğinde çizilir: Çınarcık’ın dibi 950 değil 1.250 metre civarı. Kabartmadaki köşeli kutular kalktı.","Silivri ve Büyükçekmece açığında haritada görünen iki sığlık gerçekte yoktu, silindi: orada su 60–80 metre. Rotalar artık çevresinden dolanmaz.","Haritada “Balık nerede?” artık kare kare değil: boyalı alan türün derinliğini kıyı boyunca izler, balık simgesi tam o derinlikte durur.","Haritadaki su sıcaklığı katmanı kesintisiz ve yumuşak: haritayı kaydırdıkça seninle gelir, düz kenarlı dikdörtgen kalmaz.","Erdek, Bandırma, Karabiga, Lapseki, Gelibolu ve Çanakkale’de Deniz Katmanları artık doluyor: su sıcaklığı ve akıntı Marmara’nın ayrıntılı modelinden gelir. Burada sayfa boş kalıyordu."]},{v:"0.74.09",u:["Balıklar Baştan Yazıldı","Bu Hangi Balık? Gövdesinden Bul","Zehirli Türler ve İlk Yardım"],notes:["Balıklar sayfası baştan yazıldı. Artık balığın kendisini anlatır: bu ne balık, alınır mı, yenir mi? Nasıl tutulacağı kendi sayfasında: balığın sayfasında Nasıl Tutulur?’a ya da Fishing’de türe dokun.","Bu Hangi Balık?: önce gövdesini, sonra üstünde gördüğün işareti seç; çizimli adaylar azalır. İnternet gerekmez. Fotoğrafını çekip balıklarla yan yana da bakabilirsin.","Her balığın yeni bir sayfası var: numaralı çizimle nasıl tanınır, karıştığı balıktan farkı ne, boyuna göre Al mı, Bırak mı? cetveli, lezzetli ve yumurtladığı aylar, ömrü ve derinliği.","Dokunma, Yeme: balon balığı, aslan balığı, trakonya, iskorpit, iğneli vatoz ve sokar tek kartta. Soktu mu? düğmesi ilk yardımı adım adım gösterir; sıcak su için 30 dakikalık sayaç, 112 ve 114 düğmeleri var. İnternetsiz çalışır.","Bu Ay Sofrada: şimdi hangi balığın zamanı, nasıl pişirilir, tek bakışta. Balıklarla tanış: tuttuğun balık kendiliğinden işaretlenir, gördüğüne Gördüm dersin.","Yedi yeni tür: balon balığı, aslan balığı, sokar, iğneli vatoz, çizgili yılan-kedi balığı, hamsi ve sardalya; listede artık 52 tür var. Eski 22 çizim de yenilendi: bantlar, lekeler ve yüzgeçler yerinde.","ABD sularında eyalet kuralları seçtiğin dilde yazılır. Av kaydına balon balığı girersen uygulama yenmeyeceğini söyler."]},{v:"0.74.08",u:["Deniz Katmanları: Balık Bugün Kaç Metrede?","Big Game’e Dokuz Yeni Kart","İz Kaydı ve Teknen Kendi Ekranında","Her Değer En İyi Tutan Modelden"],notes:["Yeni sayfa: Deniz Katmanları. Balığını seç; bugün kaç metrede aranacağını, soğuk suyun nerede başladığını, derindeki akıntıyı ve suyun hâlini çizimle gösterir. Önümüzdeki günlere de bakarsın. Balıklar’da ve Araçlar’da; Bugün’deki eski kartın yerini aldı.","Big Game’de dokuz yeni kart: Balık Oltada, Al mı Bırak mı?, Şu An Kim Açık?, Yem Derinliği, Sırtı Düzeni, Çıkmadan Önce, Buz ve Et, Kırılmaya Güven ve Vuruş Defteri. Dönemi kapalı türde kartlar tek satıra iner.","Big Game’de boydan kilo daha doğru: 205 cm orkinos artık 177 değil 158 kg görünür; kılıç, marlin ve yelken de eklendi. Nerede? kartı yazın sıcak suda boş kalmıyor. Kılıç, beyaz orkinos, yazılı orkinos ve mızrak av kaydındaki listede; yasal boy ve dönem uyarısı onlarda da çalışır.","Navigator’da düğmeler iki sıra oldu: altta İz, Bakım, Akü ve Enerji, Kalkış Kontrolü ve Bağlama Yeri. Teknenin adına dokununca teknenin kendi ekranı açılır: ölçüleri, menzili, güvenli sınırları ve durumu tek yerde.","İz Kaydı’nın kendi ekranı var: büyük kırmızı düğmeyle başlar; süre, mesafe ve hız, yolunun çizimiyle birlikte görünür. Eski yolculukların küçük resimleriyle altta durur; adını yazar, haritada açar, paylaşırsın.","Yakıt hesabı Seyir ekranına geldi: rotandaki yakıta dokun. Av süresini de ekleyince deponun yetip yetmediğini ve yedek kalıp kalmadığını söyler.","Hava: ECMWF artık 9 km’lik modelden gelir. Otomatik, sıcaklıktan görüşe her değeri yakındaki istasyonun ölçümüne en yakın modelden alır. Model Kıyas Tablosu’nda yapay zekâ modeli AIFS de hazır durur. Saatlik tabloda Rüzgâr ve Hamle satırının yanında seçili model yazar.","Pro’ya giren bölümlerin yanında artık PRO rozeti var. Rigler’de düğmeler başlığın altına, iki sıraya geldi. Envanter’de Markalarım kendi kutusunun içinde. Kullanılmayan birkaç kart kalktı."]},{v:"0.74.07",u:["iPhone’da Yerinde Duran Alt Çubuk","Daha Kısa Üst Başlık","Haritada Daha Açık Düğmeler"],notes:["iPhone’da klavye kapandıktan sonra alttaki çubuk ekranın ortasına çıkıyordu. Önceki düzeltme yeni iPhone yazılımında yetmiyordu; artık çubuk, başlık ve pencereler hata sürerken de yerinde durur.","Üst başlık kısaldı: tarih ve son güncelleme saati Harita ve Düzenle’nin üstünde; deniz bilgisi, koordinat ve konum adı yukarı çıktı. Başka saat dilimindeki bir konumda tarih ve saat oranınkidir.","Teknesi olanlar için Bugün sayfasına isteğe bağlı bir satır: Bugün çıkılır mı? Düzenle’den açılır, istediğin yere sürüklenir; en üstteyken 15 Gün düğmesinin yanında durur. Dokununca Gitmeli miyim? kartı açılır.","Dar telefonda haritadaki Rota ve Menü düğmelerinin altında adları yazar. Rota hazırlarken haritaya basılı tutunca önce sorulur: Varış Yap ya da Noktayı Kaydet; nokta kaydederken rotan değişmez.","Konumunu telefonun konumuyla eklediğinde kıyıda ya da karada çıkarsan bir kez sorulur: Kıyıdan mı, Tekneyle mi? Tekneyle dersen konum önündeki denize alınır.","Balıklar’da arama kutusu en üstte, yazınca yalnız sonuçlar görünür. Demir alarmında düğmeler hep ekranın altında. iPhone’da pencere açıkken arkadaki sayfa kaymaz."]},{v:"0.74.06",u:["iPhone’da Alt Çubuk Yerinde Duruyor"],notes:["iPhone’da klavye kapandıktan sonra alttaki çubuk bazen ekranın ortasına çıkıyor, üstteki başlık kayboluyordu. Artık ekrana ilk dokunuşunda ikisi de yerine döner."]},{v:"0.74.05",u:["Uygulama Daha Çabuk Açılıyor"],notes:["Uygulamayı ilk kez açan boş ekrana bakmaz: karşılama görüntüsü bir iki saniyede gelir, gerisi arkadan iner. Bağlantı yavaşsa ekranda yazar.","Sonraki açılışlar da kısaldı. Koyu temada açılırken ekran bir an açık renge dönmez, konumunun adı hemen yazar.","Güncelleme yarım inerse uygulama telefondaki sürümle açılır; o da yoksa yeniden dener ve sorar.","Sürüm notlarında son 30 sürüm durur; daha eskiler listenin sonundaki düğmeyle gelir."]},{v:"0.74.04",u:["Daha Hızlı Açılış, Seyirde Daha Az Pil"],notes:["Yavaş telefonlarda uygulama yaklaşık iki kat hızlı açılır. Sekmeler dokununca daha çabuk gelir, bir ayar değişince ekran beklemez.","Seyirde pil daha yavaş biter, telefon daha az ısınır: harita yalnız tekne yer değiştirince çizilir. Harita açıkken altta kalan sayfanın hareketli çizimleri de durur.","Rota Üstte açıkken harita küçük yön oynamalarında titremez; tekne dönünce harita yine döner.","Daha az internet: değişmeyen sayfa her açılışta yeniden inmez, güncelleme yalnız değişen dosyaları indirir. İnternet yavaşsa uygulama beklemez, telefondaki sürümle açılır."]},{v:"0.74.03",u:["Kalkışta Gün Işığı, Yasak Türlerin Tam Listesi"],notes:["Kalkış kontrolüne gün ışığı satırı geldi: varış gün batımından sonraya kalıyorsa söyler, aynı gün dönüş için en geç saati yazar. Gözle geçilecek bölüm karanlığa denk geliyorsa ayrıca uyarır.","Harita: derinlik ve tehlike verisi inmezse kırmızı bir şerit çıkar, boş deniz güvenli gibi görünmez. Rota gemi demir yerinden geçiyorsa not yazar. Rota aramasında marinalar ve barınaklar da çıkar.","Bakım: yeni motorun ilk 20 saat servisi, dizel içten takma motorda şanzıman yağı ve triger kayışı eklendi. Motor saati sürütmede de sayılır, karada araçla giderken sayılmaz. Tarih değişince takvimde eski kayıt kalmaz.","Genel Kurallar’da avı bütün yıl yasak türlerin tam listesi ve kartı olmayan türlerin en küçük boyu var. Av kaydederken yasak tür, yasak dönem ya da küçük boy varsa söyler; ağırlık akla yatmıyorsa sorar.","Yarım kalan form kaybolmaz: kaydetmeden çıkarsan yazdıkların bir dahaki açılışta geri gelir. Daha sayfasında Yedekle düğmesi var; kayıtlarını dosyaya alıp geri yükleyebilirsin.","Sekme adları ve küçük yazılar güneşte daha okunur, gece haritasında onay penceresi de kırmızı düzende. Sözlük başlıkları seçtiğin dilde. Uzak bir yerin güneş ve ay saatleri o yerin saatiyle. Ekran okuyucu pencereleri ve alarmları söyler."]},{v:"0.74.02",u:["Tekne Masrafları, Kendi Teknen ve Günlük Bildirim"],notes:["Araçlar’da Tekne Masrafları: bağlama, sigorta, bakım, yakıt ve öteki giderleri yaz, teknenin yılda, ayda, haftada, günde, motor saatinde ve deniz milinde ne tuttuğunu gör. Kiraya vermeyi düşünüyorsan başabaş kirayı, önerilen kirayı ve kâr zarar noktasını da çıkarır.","Aynı sayfada Bölüş: çıkışta kim ne ödedi yaz, kimin kime ne vereceği çıksın. Yakıtı litre fiyatından, teknenin payını masraflarından hesaplar; sonucu arkadaşlarına gönderebilirsin.","Teknem: kendi teknenin markasını, modelini, ölçülerini, motorunu ve depolarını yazabilirsin. Yazdığın kadarıyla menzil, süre, en uzak mera, gövde hızı ve bağlama alanı çıkar. Yarım yol ve tam yol ayrı satırda; rota işaretli satırla hesaplanır.","Her gün tek bildirim: en iyi balık saati, ortalama sıcaklık, yağmur ya da kar ve varsa hava uyarısı. Fırtına, gök gürültülü fırtına, dolu, çok kuvvetli yağış ya da kaba deniz geliyorsa ayrıca uyarır. Daha › Bildirimler’den açılır; her gün kendiliğinden gelmesi için mağaza uygulaması gerekir.","Balık Nerede artık en iyi üç yerine beş yeri gösterir; dördüncü ve beşinci haritada daha küçük balıkla işaretli.","Gizlilik metni güncellendi: konumun, bildirimlerin ve bilgilerin kime gittiği daha açık yazıyor. Paketlerin fiyatı yalnız mağazadan gösterilir.","Güvenlik: seyirde rotanın dışına çıkınca ses ve titreşimle de uyarır. Demir alarmı telefon uykudan dönünce boşuna çalmaz. Yeri yanlış 39 barınak haritadan kaldırıldı. Kayıt yazılamazsa ya da açılamazsa uygulama bunu söyler ve yedekten geri getirir."]},{v:"0.74.01",u:["Balıklar, Araçlar, Bakım ve Senin Sekmen"],notes:["Türler sayfasının yerine Balıklar geldi: şu an bu sularda çıkan balıklar, yasal boyu, yasak dönemi, sevdiği su ve takımı tek kartta. Tanımadığın balığın fotoğrafını çek, çizimlerle yan yana karşılaştır.","Takvim, Bugün sayfasının içine 15 Gün düğmesi olarak taşındı. Alt çubukta boşalan yer senin: en çok kullandığın aracı ya da kendi kurduğun sayfayı koy, değiştirmek için sekmeye basılı tut.","Daha sayfasında Araçlar: Pusula, Demir Alarmı, Akü ve Enerji, Bakım, Birim Çevirici, Sürüklenme ve Kurşun, Düğüm Kütüphanesi ve Sözlük tek yerde, büyük düğmelerle.","Bakım kendi sayfasında: motor yağından can salına 14 hazır madde, kalan gün ve motor saati, geçmiş, masraf ve fatura fotoğrafı. Göstergedeki saati bir kez yaz; seyirde geçen süre kendiliğinden eklenir.","Avlarım yenilendi: yılın özeti, aylara göre av sayısı, türlerin rekorları ve avlarından çıkan en iyi saat, rüzgâr, derinlik. Balık gelmeyen çıkışı da yazabilirsin; öneriler ondan da öğrenir.","Teknem: hazır teknelerde motorunu seçince yakıt tüketimi kendiliğinden yazılır, istersen kendi değerini girersin.","Yapay zekâya bir şey gitmeden önce neyin, kime gittiği yazar ve iznin bir kez sorulur; Ayarlar’dan geri alabilirsin. Yapay zekâ cevaplarının altında Bildir var.","Küçük yazılar büyüdü, küçük düğmelerin dokunma alanı genişledi."]},{v:"0.73.10",u:["Yeni Başlıklar, Teknem ve Daha Temkinli Rota"],notes:["Sayfa başlıkları yenilendi: ad, her sayfada aynı yerde ve fotoğrafın üstünde durur; tarih, zemin, koordinat ve konum üstte alt alta yazar. Navigator’da Demir, Pusula, Harita, Seyir ve Marina düğmeleri tek sırada.","Fishing’de ısırma puanı ve av puanı tek kartta toplandı: en iyi av saati, nedenleri ve yağmur uyarısı birlikte görünür.","Rüzgâr ve hamle uygulamanın her yerinde seçtiğin birimle yazar, yanında ikinci birim durur. Harita teması Otomatik’te gündüz açık, gün batınca gece olur.","Cam görünüm tek anahtarla açılıp kapanır. Telefon uygulamasında pil tasarrufu açılınca kendiliğinden kapanır, bitince geri gelir.","Teknem: Alya 8 ve Alyssa Sky/Fly 11 ölçüleriyle hazır gelir, kendi tekneni artı düğmesiyle eklersin. Onaylayınca bütün değerler kilitlenir ve kart kısa bir özete iner. Tekne ve kaptan fotoğrafı üç küçük çubukla yerine oturur.","Akü ve Enerji’de kahve makinesi ya da tuvalet gibi kısa çalışan cihazlar günde kaç kullanım olduğuyla girilir; hazır sayılar teknedeki kişi sayısına göre gelir. Cihaz ancak Tamam’a basınca eklenir.","Rota daha temkinli: teknenden alçak bir köprünün altından geçen rota geçersiz sayılır, gereken veri inmediyse kartta kırmızı yazar, kaba derinlik ondalıksız gösterilir.","Seyirde doğruluğu kötü konum sayılmaz, rotadan ayrılınca uyarı daha erken gelir, konum kesilince üstte kırmızı yazar. Demir alarmı kendiliğinden susmaz; konum uzun süre gelmezse yine çalar.","İçe aldığın GPX rotası denetlenir: karadan, sığdan ya da yasak alandan geçen bölümü haritada kırmızı olur.","Gece haritasında kara ile deniz ayrıldı. Ayın doğuş ve batış saati dakikası dakikasına hesaplanır. Telefonunun saati konumun saatinden farklıysa üstte konumun saati yazar.","Haritada basılı tuttuğun noktanın denizde mi karada mı olduğu önce kendi kıyı verimizden okunur. Google haritası yalnız seçtiğin açılışta kalır; harita yeniden açılınca kendi haritamız gelir."]},{v:"0.73.09",u:["Solunar Kartı Fishing Sayfasında"],notes:["Solunar kartı, uygulamayı daha önce kullananlarda da Fishing sayfasına, ısırma puanının altına taşındı. Yerini istersen Düzenle’den değiştirirsin.","Uygulama ilk kez açılırken karşılama ekranından önce boş sayfa görünmüyor; dilin Türkçe değilse açılışta Türkçe yazı belirmiyor."]},{v:"0.73.08",u:["Yeni Solunar Kartı","Daha Sade Bir Harita"],notes:["Fishing sayfasında, ısırma puanının altında yeni Solunar kartı: günün 24 saati, güneşin ve ayın gökyüzündeki yolu, major ve minor dönemler, ayın o günkü hâli ve en iyi pencere tek resimde. Ay en yüksekte ya da en alçaktayken major, ufku keserken minor olur; küçük tekne şu anki saati gösterir.","Harita: dokunmak yalnız açık pencereyi kapatır; nokta seçmek için parmağını basılı tut. Tek pencerede derinlik, dip türü, kıyıya uzaklık ve 100 metre içindeki fener ya da batık var, Konumu Kaydet en altta. Kayıtlı konumu taşımak için işaretini basılı tutup sürükle. Artı imlecin bulut düğmesi o noktanın önümüzdeki saatlerdeki havasını gösterir.","Üstteki konum adı artık düğme: dokununca Konumlar açılır, tarih ve güncelleme saati altında. Saatlik tabloda UV sıcaklığın altında renkli bant oldu, boş satırlar artık gizlenmiyor, Düzenle doğrudan tablonun düzenini açıyor. Konumun karadaysa tablo bunu söyler.","Android uygulamasında üstteki başlık çubuğu kalktı, klavye yazı kutusunu örtmüyor ve Google hesabınla girebiliyorsun.","Düzeltildi: bağlantı zayıfken ayrıntılı derinlik bir kez inmeyince uygulama kapanana dek kaba derinlik görünüyordu; artık kendiliğinden yeniden deniyor, rota da eksik veriyle hesaplandıysa bunu söylüyor."]},{v:"0.73.07",u:["Noktaların Yalnız Sende"],notes:["Kaydettiğin noktalar ve rotalar yalnız sende: telefonunda, hesabınla girdiysen öteki cihazlarında da durur. Nokta kaydederken çıkan Sadece ben kutusu ile rota ayrıntısındaki Görünürlük seçimi kalktı. Daha önce herkese açık diye işaretlediklerin de özel oldu; hiçbiri paylaşılmamıştı. Bir noktayı ya da rotayı Paylaş düğmesiyle istediğin kişiye göndermek eskisi gibi."]},{v:"0.73.06",u:["Yeni Giriş Ekranı"],notes:["Giriş artık ayrı ve sade bir ekranda: Apple, Google ya da e-posta ile devam et. Hesabın yoksa ilk girişte açılır; e-postayla yeni hesap açarken şifre iki kez yazılır, ad isteğe bağlıdır. Giriş bitince ana sayfa açılır. Hem telefonda hem hesapta veri varsa hangisinin kalacağı aynı ekranda sorulur. Apple düğmesi yerinde, yakında çalışacak. Girişsiz başlamak eskisi gibi. Herkese açık kaydedilen POI’nin tam yeriyle göründüğü kayıt ekranında açıkça yazıyor. Gizlilik politikasına bu ve hesap açarken yazılan ad eklendi; bu yüzden koşullar bir kez yeniden onaylanır."]},{v:"0.73.05",u:["Yunan Adalarının Marinaları"],notes:["Navigator › Marinalar listesine yakın Yunan adalarının marinaları eklendi: Kos, Leros (Leros Marina ve Lakki Marina), Samos, Midilli ve Rodos. Her birinde VHF kanalı ve çağrı adı, telefon, yer sayısı, su çekimi, girerken dikkat edilecekler, hizmetler ve giriş limanı bilgisi var; kaynakların çeliştiği yerde küçük değeri yazdım ve altta belirttim. Haritadaki rozete dokununca da açılıyor. İzmit Körfezi, Güney Marmara ve Osmangazi Köprüsü’nde on fenerin ışık yazısı güncellendi."]},{v:"0.73.04",u:["Köprüler ve Boğaz Rotaları"],notes:["Köprüler deniz haritasında: Boğaz’ın üç köprüsü, Haliç’teki köprüler, Osmangazi, 1915 Çanakkale, Cunda ve Dolap Boğazı. Ortadaki sayı altındaki açıklık, metre olarak; ≈ varsa yaklaşık, ? varsa bilinmiyor. Teknem’e su üstü yüksekliğini yazarsan rota alçak bir köprünün altından geçtiğinde uyarırım. Boğaz rotaları düzeldi: Kandilli önünde ayırım hattını kesip zikzak yapan rota artık kendi şeridinde kalıyor ve hattan uzak duruyor. Teos gibi dar ağızlı limanlardan Orta ve Açıktan seçiliyken de rota çıkıyor; geçidin dar olduğunu listede söylerim. Mesafe, süre ve yakıta liman içindeki yol da katılıyor. Haritaya Mudanya, Gemlik, Esenköy ve Darıca limanları eklendi."]}]
-const CL_ESKI={f:{de:"surumler-de.04a756b8a2.json",en:"surumler-en.0c81325273.json",es:"surumler-es.2d69503974.json",fr:"surumler-fr.634483c343.json",it:"surumler-it.76eb43db76.json",tr:"surumler.30c332cae5.json"},n:57}
+try{if(MAGAZA)document.documentElement.classList.add("magaza")}catch(e){}const CHANGELOG=[{v:"0.76.04",u:["Büyük Balık Nerede?"],notes:["Big Game’deki iki Nerede? kartı tek kartta birleşti: Büyük Balık Nerede? Balığını ve uzaklığı seç (15, 30, 50 ya da 80 km). En iyi yerleri, kaç metrede arayacağını ve nedenini gösterir.","Karta dokununca sayfası açılır: su sıcaklığı ve klorofil haritası, seçtiğin yerin su kesiti ve neden orası. Tablette kart iki sütun genişliğinde.","Tablette Fishing’in yerleşimi yenilendi: gündüz, gece ve ısırma puanı solda, Solunar ortada, Mera Tahmini sağda."]},{v:"0.76.03",u:["Yerinde Duran Arka Plan"],notes:["Sayfayı kaydırınca arka plan artık yerinde duruyor, yalnız kartlar akıyor. Sayfanın en altında görünen kesik zemin kalktı.","Tablette sayfa fotoğrafları ekranın eninde: tekne, balık ve koy ilk kartın üstünde görünür, fotoğraf kartların arkasında sürer.","Daha sayfasının altında Çıkış yap düğmesi var; giriş yapmadıysan yerinde Giriş yap durur."]},{v:"0.76.02",u:["Yeni Şifre Sayfası"],notes:["Şifreni unuttuğunda yeni şifreni belirlediğin sayfa Barbossa’nın tasarımıyla yenilendi; altı dilde açılır."]},{v:"0.76.01",u:["Yardım: Bize Yaz"],notes:["Daha sayfasındaki Yardım’dan bize yazabilirsin. E-posta uygulaman açılır, sürüm ve cihaz bilgisi altta yazılı gelir; cevabı e-postana göndeririz."]},{v:"0.75.10",u:["Saat Dilimi Düzeltmesi"],notes:["Telefonun saat dilimi seçtiğin yerinkinden farklıysa pusuladaki rüzgâr, dalga ve akıntı artık o yerin saatine göre gelir. Dik tutulan geniş tablette pusula daha büyük çizilir."]},{v:"0.75.09",u:["Gizlilik Metninde Konum"],notes:["Gizlilik metninin konum bölümü yenilendi: ekran kapanınca ya da başka uygulamaya geçince konumun okunmaz. Uygulamayı açınca yeniden onayın istenir."]},{v:"0.75.08",u:["Yeni Pusula Sayfası"],notes:["Pusula sayfası baştan çizildi. Sekiz kadran var: Amiral, Piri Reis, Cep Pusulası, Kayrak, Güverte, İznik, Fildişi ve Gece. Sayfadaki Pusulanı Seç şeridinden birine dokun.","Kadran telefonla birlikte akarak döner; telefonu eğince metalin ışığı da kayar. Arka planda Piri Reis’in 1513 tarihli dünya haritası var.","Kadranın çevresinde dört boncuk durur: rüzgâr, dalga, akıntı ve hedef nokta. Altındaki kutular aynı bilgiyi yazıyla verir."]},{v:"0.75.07",u:["Gizlilik Metni Yenilendi"],notes:["Gizlilik metnine ödeme bölümü eklendi. Uygulamayı açınca yeniden onayın istenir."]},{v:"0.75.06",u:["Mağaza Sürümüne Hazırlık"],notes:["Demir alarmındaki uyarı her telefon için netleşti: ekran kapanırsa ya da uygulamadan çıkarsan alarm durur.","Mağazadaki uygulamada giriş ekranı yalnız çalışan giriş yollarını gösterir."]},{v:"0.75.05",u:["Mera Tahmini Hava Verisini Beklemiyor"],notes:["Hava verisi gelmeden Mera Tahmini “mevsiminde tür yok” diyordu; artık bu ayın balıklarını hemen listeliyor."]},{v:"0.75.04",u:["Mera Tahmini: Balık Bugün Nerede, Kaç Metrede?"],notes:["Balık Nerede ile Deniz Katmanları birleşti: Mera Tahmini. Suyun yüzeyden dibe sıcaklığı, balığın mevsimlik derinliği, dibin yapısı, su çizgisi ve yem tek hesapta.","Haritada en iyi yerler numaralı, yanlarında aranacak derinlik yazıyor. 5, 10, 15 ya da 25 km seçilir. Yere dokununca o yerin kesiti açılır: dibin şekli, sıcaklıklar, soğuk su sınırı ve balığın derinliği. Güne dokununca tahmin o güne geçer.","Fishing’deki kart, haritadaki katman ve Balıklar’daki düğme aynı tahmini gösterir. Tahmindir: balığın orada olduğu kesin değildir.","Balığın sayfasındaki düğme sayfayı açıp hemen kapatıyordu; düzeldi."]},{v:"0.75.03",u:["Hava Modelini Seçmek Kolaylaştı"],notes:["Hava modeli penceresinde her modelin yanında kısa bir açıklama var: kimin modeli, ne kadar ayrıntılı, kaç gün. Varsayılan olan da yazıyor.","Otomatik açıkken yalnız başka modele geçen değerler listeleniyor.","Tabloda Rüzgâr ve Hamle satırının yazıları üst üste binmiyor: birim solda, model sağda."]},{v:"0.75.02",u:["Rota Tablette Tam Görünüyor"],notes:["Tablette, katlanabilir telefonda ve yatay ekranda rota bütünüyle görünüyor. Varış bayrağı düğmelerin altında kalmıyor.","Dar telefonlarda gün şeridindeki “Bugün” kesilmiyor, Deniz Katmanları’nda sınırın yazısı sıcaklıkların üstüne binmiyor."]},{v:"0.75.01",u:["Nerede? Haritası Gerçek Kıyıyla"],notes:["Fishing’deki Nerede? kartının haritası kare kare değil: gerçek kıyı çizgisi görünür, su sıcaklığı yumuşak geçişlidir.","Big Game’de Düzenle sağ üste geçti, kartlar öteki sayfalarla aynı çizgide başlar. Tablette Navigator’ın düğmeleri kaptanın altında kalmaz.","Öteki dillerde birkaç söz ve ondalık işareti düzeldi."]},{v:"0.74.10",u:["Marmara’nın Derinleri","Balık Nerede? Artık Derinliği İzliyor"],notes:["Marmara’nın derin çukurları (Çınarcık, Orta Marmara, Tekirdağ, İmralı) gerçek derinliğinde çizilir: Çınarcık’ın dibi 950 değil 1.250 metre civarı. Kabartmadaki köşeli kutular kalktı.","Silivri ve Büyükçekmece açığında haritada görünen iki sığlık gerçekte yoktu, silindi: orada su 60–80 metre. Rotalar artık çevresinden dolanmaz.","Haritada “Balık nerede?” artık kare kare değil: boyalı alan türün derinliğini kıyı boyunca izler, balık simgesi tam o derinlikte durur.","Haritadaki su sıcaklığı katmanı kesintisiz ve yumuşak: haritayı kaydırdıkça seninle gelir, düz kenarlı dikdörtgen kalmaz.","Erdek, Bandırma, Karabiga, Lapseki, Gelibolu ve Çanakkale’de Deniz Katmanları artık doluyor: su sıcaklığı ve akıntı Marmara’nın ayrıntılı modelinden gelir. Burada sayfa boş kalıyordu."]},{v:"0.74.09",u:["Balıklar Baştan Yazıldı","Bu Hangi Balık? Gövdesinden Bul","Zehirli Türler ve İlk Yardım"],notes:["Balıklar sayfası baştan yazıldı. Artık balığın kendisini anlatır: bu ne balık, alınır mı, yenir mi? Nasıl tutulacağı kendi sayfasında: balığın sayfasında Nasıl Tutulur?’a ya da Fishing’de türe dokun.","Bu Hangi Balık?: önce gövdesini, sonra üstünde gördüğün işareti seç; çizimli adaylar azalır. İnternet gerekmez. Fotoğrafını çekip balıklarla yan yana da bakabilirsin.","Her balığın yeni bir sayfası var: numaralı çizimle nasıl tanınır, karıştığı balıktan farkı ne, boyuna göre Al mı, Bırak mı? cetveli, lezzetli ve yumurtladığı aylar, ömrü ve derinliği.","Dokunma, Yeme: balon balığı, aslan balığı, trakonya, iskorpit, iğneli vatoz ve sokar tek kartta. Soktu mu? düğmesi ilk yardımı adım adım gösterir; sıcak su için 30 dakikalık sayaç, 112 ve 114 düğmeleri var. İnternetsiz çalışır.","Bu Ay Sofrada: şimdi hangi balığın zamanı, nasıl pişirilir, tek bakışta. Balıklarla tanış: tuttuğun balık kendiliğinden işaretlenir, gördüğüne Gördüm dersin.","Yedi yeni tür: balon balığı, aslan balığı, sokar, iğneli vatoz, çizgili yılan-kedi balığı, hamsi ve sardalya; listede artık 52 tür var. Eski 22 çizim de yenilendi: bantlar, lekeler ve yüzgeçler yerinde.","ABD sularında eyalet kuralları seçtiğin dilde yazılır. Av kaydına balon balığı girersen uygulama yenmeyeceğini söyler."]},{v:"0.74.08",u:["Deniz Katmanları: Balık Bugün Kaç Metrede?","Big Game’e Dokuz Yeni Kart","İz Kaydı ve Teknen Kendi Ekranında","Her Değer En İyi Tutan Modelden"],notes:["Yeni sayfa: Deniz Katmanları. Balığını seç; bugün kaç metrede aranacağını, soğuk suyun nerede başladığını, derindeki akıntıyı ve suyun hâlini çizimle gösterir. Önümüzdeki günlere de bakarsın. Balıklar’da ve Araçlar’da; Bugün’deki eski kartın yerini aldı.","Big Game’de dokuz yeni kart: Balık Oltada, Al mı Bırak mı?, Şu An Kim Açık?, Yem Derinliği, Sırtı Düzeni, Çıkmadan Önce, Buz ve Et, Kırılmaya Güven ve Vuruş Defteri. Dönemi kapalı türde kartlar tek satıra iner.","Big Game’de boydan kilo daha doğru: 205 cm orkinos artık 177 değil 158 kg görünür; kılıç, marlin ve yelken de eklendi. Nerede? kartı yazın sıcak suda boş kalmıyor. Kılıç, beyaz orkinos, yazılı orkinos ve mızrak av kaydındaki listede; yasal boy ve dönem uyarısı onlarda da çalışır.","Navigator’da düğmeler iki sıra oldu: altta İz, Bakım, Akü ve Enerji, Kalkış Kontrolü ve Bağlama Yeri. Teknenin adına dokununca teknenin kendi ekranı açılır: ölçüleri, menzili, güvenli sınırları ve durumu tek yerde.","İz Kaydı’nın kendi ekranı var: büyük kırmızı düğmeyle başlar; süre, mesafe ve hız, yolunun çizimiyle birlikte görünür. Eski yolculukların küçük resimleriyle altta durur; adını yazar, haritada açar, paylaşırsın.","Yakıt hesabı Seyir ekranına geldi: rotandaki yakıta dokun. Av süresini de ekleyince deponun yetip yetmediğini ve yedek kalıp kalmadığını söyler.","Hava: ECMWF artık 9 km’lik modelden gelir. Otomatik, sıcaklıktan görüşe her değeri yakındaki istasyonun ölçümüne en yakın modelden alır. Model Kıyas Tablosu’nda yapay zekâ modeli AIFS de hazır durur. Saatlik tabloda Rüzgâr ve Hamle satırının yanında seçili model yazar.","Pro’ya giren bölümlerin yanında artık PRO rozeti var. Rigler’de düğmeler başlığın altına, iki sıraya geldi. Envanter’de Markalarım kendi kutusunun içinde. Kullanılmayan birkaç kart kalktı."]},{v:"0.74.07",u:["iPhone’da Yerinde Duran Alt Çubuk","Daha Kısa Üst Başlık","Haritada Daha Açık Düğmeler"],notes:["iPhone’da klavye kapandıktan sonra alttaki çubuk ekranın ortasına çıkıyordu. Önceki düzeltme yeni iPhone yazılımında yetmiyordu; artık çubuk, başlık ve pencereler hata sürerken de yerinde durur.","Üst başlık kısaldı: tarih ve son güncelleme saati Harita ve Düzenle’nin üstünde; deniz bilgisi, koordinat ve konum adı yukarı çıktı. Başka saat dilimindeki bir konumda tarih ve saat oranınkidir.","Teknesi olanlar için Bugün sayfasına isteğe bağlı bir satır: Bugün çıkılır mı? Düzenle’den açılır, istediğin yere sürüklenir; en üstteyken 15 Gün düğmesinin yanında durur. Dokununca Gitmeli miyim? kartı açılır.","Dar telefonda haritadaki Rota ve Menü düğmelerinin altında adları yazar. Rota hazırlarken haritaya basılı tutunca önce sorulur: Varış Yap ya da Noktayı Kaydet; nokta kaydederken rotan değişmez.","Konumunu telefonun konumuyla eklediğinde kıyıda ya da karada çıkarsan bir kez sorulur: Kıyıdan mı, Tekneyle mi? Tekneyle dersen konum önündeki denize alınır.","Balıklar’da arama kutusu en üstte, yazınca yalnız sonuçlar görünür. Demir alarmında düğmeler hep ekranın altında. iPhone’da pencere açıkken arkadaki sayfa kaymaz."]},{v:"0.74.06",u:["iPhone’da Alt Çubuk Yerinde Duruyor"],notes:["iPhone’da klavye kapandıktan sonra alttaki çubuk bazen ekranın ortasına çıkıyor, üstteki başlık kayboluyordu. Artık ekrana ilk dokunuşunda ikisi de yerine döner."]},{v:"0.74.05",u:["Uygulama Daha Çabuk Açılıyor"],notes:["Uygulamayı ilk kez açan boş ekrana bakmaz: karşılama görüntüsü bir iki saniyede gelir, gerisi arkadan iner. Bağlantı yavaşsa ekranda yazar.","Sonraki açılışlar da kısaldı. Koyu temada açılırken ekran bir an açık renge dönmez, konumunun adı hemen yazar.","Güncelleme yarım inerse uygulama telefondaki sürümle açılır; o da yoksa yeniden dener ve sorar.","Sürüm notlarında son 30 sürüm durur; daha eskiler listenin sonundaki düğmeyle gelir."]},{v:"0.74.04",u:["Daha Hızlı Açılış, Seyirde Daha Az Pil"],notes:["Yavaş telefonlarda uygulama yaklaşık iki kat hızlı açılır. Sekmeler dokununca daha çabuk gelir, bir ayar değişince ekran beklemez.","Seyirde pil daha yavaş biter, telefon daha az ısınır: harita yalnız tekne yer değiştirince çizilir. Harita açıkken altta kalan sayfanın hareketli çizimleri de durur.","Rota Üstte açıkken harita küçük yön oynamalarında titremez; tekne dönünce harita yine döner.","Daha az internet: değişmeyen sayfa her açılışta yeniden inmez, güncelleme yalnız değişen dosyaları indirir. İnternet yavaşsa uygulama beklemez, telefondaki sürümle açılır."]},{v:"0.74.03",u:["Kalkışta Gün Işığı, Yasak Türlerin Tam Listesi"],notes:["Kalkış kontrolüne gün ışığı satırı geldi: varış gün batımından sonraya kalıyorsa söyler, aynı gün dönüş için en geç saati yazar. Gözle geçilecek bölüm karanlığa denk geliyorsa ayrıca uyarır.","Harita: derinlik ve tehlike verisi inmezse kırmızı bir şerit çıkar, boş deniz güvenli gibi görünmez. Rota gemi demir yerinden geçiyorsa not yazar. Rota aramasında marinalar ve barınaklar da çıkar.","Bakım: yeni motorun ilk 20 saat servisi, dizel içten takma motorda şanzıman yağı ve triger kayışı eklendi. Motor saati sürütmede de sayılır, karada araçla giderken sayılmaz. Tarih değişince takvimde eski kayıt kalmaz.","Genel Kurallar’da avı bütün yıl yasak türlerin tam listesi ve kartı olmayan türlerin en küçük boyu var. Av kaydederken yasak tür, yasak dönem ya da küçük boy varsa söyler; ağırlık akla yatmıyorsa sorar.","Yarım kalan form kaybolmaz: kaydetmeden çıkarsan yazdıkların bir dahaki açılışta geri gelir. Daha sayfasında Yedekle düğmesi var; kayıtlarını dosyaya alıp geri yükleyebilirsin.","Sekme adları ve küçük yazılar güneşte daha okunur, gece haritasında onay penceresi de kırmızı düzende. Sözlük başlıkları seçtiğin dilde. Uzak bir yerin güneş ve ay saatleri o yerin saatiyle. Ekran okuyucu pencereleri ve alarmları söyler."]},{v:"0.74.02",u:["Tekne Masrafları, Kendi Teknen ve Günlük Bildirim"],notes:["Araçlar’da Tekne Masrafları: bağlama, sigorta, bakım, yakıt ve öteki giderleri yaz, teknenin yılda, ayda, haftada, günde, motor saatinde ve deniz milinde ne tuttuğunu gör. Kiraya vermeyi düşünüyorsan başabaş kirayı, önerilen kirayı ve kâr zarar noktasını da çıkarır.","Aynı sayfada Bölüş: çıkışta kim ne ödedi yaz, kimin kime ne vereceği çıksın. Yakıtı litre fiyatından, teknenin payını masraflarından hesaplar; sonucu arkadaşlarına gönderebilirsin.","Teknem: kendi teknenin markasını, modelini, ölçülerini, motorunu ve depolarını yazabilirsin. Yazdığın kadarıyla menzil, süre, en uzak mera, gövde hızı ve bağlama alanı çıkar. Yarım yol ve tam yol ayrı satırda; rota işaretli satırla hesaplanır.","Her gün tek bildirim: en iyi balık saati, ortalama sıcaklık, yağmur ya da kar ve varsa hava uyarısı. Fırtına, gök gürültülü fırtına, dolu, çok kuvvetli yağış ya da kaba deniz geliyorsa ayrıca uyarır. Daha › Bildirimler’den açılır; her gün kendiliğinden gelmesi için mağaza uygulaması gerekir.","Balık Nerede artık en iyi üç yerine beş yeri gösterir; dördüncü ve beşinci haritada daha küçük balıkla işaretli.","Gizlilik metni güncellendi: konumun, bildirimlerin ve bilgilerin kime gittiği daha açık yazıyor. Paketlerin fiyatı yalnız mağazadan gösterilir.","Güvenlik: seyirde rotanın dışına çıkınca ses ve titreşimle de uyarır. Demir alarmı telefon uykudan dönünce boşuna çalmaz. Yeri yanlış 39 barınak haritadan kaldırıldı. Kayıt yazılamazsa ya da açılamazsa uygulama bunu söyler ve yedekten geri getirir."]},{v:"0.74.01",u:["Balıklar, Araçlar, Bakım ve Senin Sekmen"],notes:["Türler sayfasının yerine Balıklar geldi: şu an bu sularda çıkan balıklar, yasal boyu, yasak dönemi, sevdiği su ve takımı tek kartta. Tanımadığın balığın fotoğrafını çek, çizimlerle yan yana karşılaştır.","Takvim, Bugün sayfasının içine 15 Gün düğmesi olarak taşındı. Alt çubukta boşalan yer senin: en çok kullandığın aracı ya da kendi kurduğun sayfayı koy, değiştirmek için sekmeye basılı tut.","Daha sayfasında Araçlar: Pusula, Demir Alarmı, Akü ve Enerji, Bakım, Birim Çevirici, Sürüklenme ve Kurşun, Düğüm Kütüphanesi ve Sözlük tek yerde, büyük düğmelerle.","Bakım kendi sayfasında: motor yağından can salına 14 hazır madde, kalan gün ve motor saati, geçmiş, masraf ve fatura fotoğrafı. Göstergedeki saati bir kez yaz; seyirde geçen süre kendiliğinden eklenir.","Avlarım yenilendi: yılın özeti, aylara göre av sayısı, türlerin rekorları ve avlarından çıkan en iyi saat, rüzgâr, derinlik. Balık gelmeyen çıkışı da yazabilirsin; öneriler ondan da öğrenir.","Teknem: hazır teknelerde motorunu seçince yakıt tüketimi kendiliğinden yazılır, istersen kendi değerini girersin.","Yapay zekâya bir şey gitmeden önce neyin, kime gittiği yazar ve iznin bir kez sorulur; Ayarlar’dan geri alabilirsin. Yapay zekâ cevaplarının altında Bildir var.","Küçük yazılar büyüdü, küçük düğmelerin dokunma alanı genişledi."]},{v:"0.73.10",u:["Yeni Başlıklar, Teknem ve Daha Temkinli Rota"],notes:["Sayfa başlıkları yenilendi: ad, her sayfada aynı yerde ve fotoğrafın üstünde durur; tarih, zemin, koordinat ve konum üstte alt alta yazar. Navigator’da Demir, Pusula, Harita, Seyir ve Marina düğmeleri tek sırada.","Fishing’de ısırma puanı ve av puanı tek kartta toplandı: en iyi av saati, nedenleri ve yağmur uyarısı birlikte görünür.","Rüzgâr ve hamle uygulamanın her yerinde seçtiğin birimle yazar, yanında ikinci birim durur. Harita teması Otomatik’te gündüz açık, gün batınca gece olur.","Cam görünüm tek anahtarla açılıp kapanır. Telefon uygulamasında pil tasarrufu açılınca kendiliğinden kapanır, bitince geri gelir.","Teknem: Alya 8 ve Alyssa Sky/Fly 11 ölçüleriyle hazır gelir, kendi tekneni artı düğmesiyle eklersin. Onaylayınca bütün değerler kilitlenir ve kart kısa bir özete iner. Tekne ve kaptan fotoğrafı üç küçük çubukla yerine oturur.","Akü ve Enerji’de kahve makinesi ya da tuvalet gibi kısa çalışan cihazlar günde kaç kullanım olduğuyla girilir; hazır sayılar teknedeki kişi sayısına göre gelir. Cihaz ancak Tamam’a basınca eklenir.","Rota daha temkinli: teknenden alçak bir köprünün altından geçen rota geçersiz sayılır, gereken veri inmediyse kartta kırmızı yazar, kaba derinlik ondalıksız gösterilir.","Seyirde doğruluğu kötü konum sayılmaz, rotadan ayrılınca uyarı daha erken gelir, konum kesilince üstte kırmızı yazar. Demir alarmı kendiliğinden susmaz; konum uzun süre gelmezse yine çalar.","İçe aldığın GPX rotası denetlenir: karadan, sığdan ya da yasak alandan geçen bölümü haritada kırmızı olur.","Gece haritasında kara ile deniz ayrıldı. Ayın doğuş ve batış saati dakikası dakikasına hesaplanır. Telefonunun saati konumun saatinden farklıysa üstte konumun saati yazar.","Haritada basılı tuttuğun noktanın denizde mi karada mı olduğu önce kendi kıyı verimizden okunur. Google haritası yalnız seçtiğin açılışta kalır; harita yeniden açılınca kendi haritamız gelir."]},{v:"0.73.09",u:["Solunar Kartı Fishing Sayfasında"],notes:["Solunar kartı, uygulamayı daha önce kullananlarda da Fishing sayfasına, ısırma puanının altına taşındı. Yerini istersen Düzenle’den değiştirirsin.","Uygulama ilk kez açılırken karşılama ekranından önce boş sayfa görünmüyor; dilin Türkçe değilse açılışta Türkçe yazı belirmiyor."]},{v:"0.73.08",u:["Yeni Solunar Kartı","Daha Sade Bir Harita"],notes:["Fishing sayfasında, ısırma puanının altında yeni Solunar kartı: günün 24 saati, güneşin ve ayın gökyüzündeki yolu, major ve minor dönemler, ayın o günkü hâli ve en iyi pencere tek resimde. Ay en yüksekte ya da en alçaktayken major, ufku keserken minor olur; küçük tekne şu anki saati gösterir.","Harita: dokunmak yalnız açık pencereyi kapatır; nokta seçmek için parmağını basılı tut. Tek pencerede derinlik, dip türü, kıyıya uzaklık ve 100 metre içindeki fener ya da batık var, Konumu Kaydet en altta. Kayıtlı konumu taşımak için işaretini basılı tutup sürükle. Artı imlecin bulut düğmesi o noktanın önümüzdeki saatlerdeki havasını gösterir.","Üstteki konum adı artık düğme: dokununca Konumlar açılır, tarih ve güncelleme saati altında. Saatlik tabloda UV sıcaklığın altında renkli bant oldu, boş satırlar artık gizlenmiyor, Düzenle doğrudan tablonun düzenini açıyor. Konumun karadaysa tablo bunu söyler.","Android uygulamasında üstteki başlık çubuğu kalktı, klavye yazı kutusunu örtmüyor ve Google hesabınla girebiliyorsun.","Düzeltildi: bağlantı zayıfken ayrıntılı derinlik bir kez inmeyince uygulama kapanana dek kaba derinlik görünüyordu; artık kendiliğinden yeniden deniyor, rota da eksik veriyle hesaplandıysa bunu söylüyor."]},{v:"0.73.07",u:["Noktaların Yalnız Sende"],notes:["Kaydettiğin noktalar ve rotalar yalnız sende: telefonunda, hesabınla girdiysen öteki cihazlarında da durur. Nokta kaydederken çıkan Sadece ben kutusu ile rota ayrıntısındaki Görünürlük seçimi kalktı. Daha önce herkese açık diye işaretlediklerin de özel oldu; hiçbiri paylaşılmamıştı. Bir noktayı ya da rotayı Paylaş düğmesiyle istediğin kişiye göndermek eskisi gibi."]},{v:"0.73.06",u:["Yeni Giriş Ekranı"],notes:["Giriş artık ayrı ve sade bir ekranda: Apple, Google ya da e-posta ile devam et. Hesabın yoksa ilk girişte açılır; e-postayla yeni hesap açarken şifre iki kez yazılır, ad isteğe bağlıdır. Giriş bitince ana sayfa açılır. Hem telefonda hem hesapta veri varsa hangisinin kalacağı aynı ekranda sorulur. Apple düğmesi yerinde, yakında çalışacak. Girişsiz başlamak eskisi gibi. Herkese açık kaydedilen POI’nin tam yeriyle göründüğü kayıt ekranında açıkça yazıyor. Gizlilik politikasına bu ve hesap açarken yazılan ad eklendi; bu yüzden koşullar bir kez yeniden onaylanır."]},{v:"0.73.05",u:["Yunan Adalarının Marinaları"],notes:["Navigator › Marinalar listesine yakın Yunan adalarının marinaları eklendi: Kos, Leros (Leros Marina ve Lakki Marina), Samos, Midilli ve Rodos. Her birinde VHF kanalı ve çağrı adı, telefon, yer sayısı, su çekimi, girerken dikkat edilecekler, hizmetler ve giriş limanı bilgisi var; kaynakların çeliştiği yerde küçük değeri yazdım ve altta belirttim. Haritadaki rozete dokununca da açılıyor. İzmit Körfezi, Güney Marmara ve Osmangazi Köprüsü’nde on fenerin ışık yazısı güncellendi."]}]
+const CL_ESKI={f:{de:"surumler-de.95d404773b.json",en:"surumler-en.08bcb6e19c.json",es:"surumler-es.bea8309773.json",fr:"surumler-fr.a9cf55aa4b.json",it:"surumler-it.f445a0f599.json",tr:"surumler.7757be44ec.json"},n:57}
 document.documentElement.lang="tr"
 const verGt=(a,b)=>{const pa=String(a).split(".").map(Number),pb=String(b).split(".").map(Number)
 for(let i=0;i<3;i++){if((pa[i]||0)!==(pb[i]||0))return(pa[i]||0)>(pb[i]||0)}return false}
@@ -133,7 +133,7 @@ const I18N_PAT_FR=[],I18N_PAT_ES=[],I18N_PAT_DE=[],I18N_PAT_IT=[]
 const I18N_XD={fr:[I18N_FR,I18N_PAT_FR],es:[I18N_ES,I18N_PAT_ES],de:[I18N_DE,I18N_PAT_DE],it:[I18N_IT,I18N_PAT_IT]}
 const I18N_SP={}
 const I18N_LEGAL={}
-const I18N_XSRC={de:"i18n-de.js?v=dca2607330",es:"i18n-es.js?v=723fbbb7d0",fr:"i18n-fr.js?v=ecb1fc0e7e",it:"i18n-it.js?v=ab3d63682e"}
+const I18N_XSRC={de:"i18n-de.js?v=2cc21c66d3",es:"i18n-es.js?v=c3af9dea64",fr:"i18n-fr.js?v=cae39fc7fe",it:"i18n-it.js?v=1ff0935db9"}
 const langAvail=l=>l==="tr"||l==="en"||!!I18N_XD[l]&&(I18N_XSRC?!!I18N_XSRC[l]:Object.keys(I18N_XD[l][0]).length>0)
 function lang(){let l=""
 try{l=S&&S.settings&&S.settings.lang||""}catch(e){}if(l==="tr"||l==="en")return l
@@ -141,7 +141,7 @@ if(l&&langAvail(l))return l
 if(I18N.nav==null){let n=""
 try{n=String(navigator.language||(navigator.languages||[])[0]||"")}catch(e){}const x=n.slice(0,2).toLowerCase()
 I18N.nav=/^tr/i.test(n)?"tr":x!=="en"&&I18N_XD[x]&&langAvail(x)?x:"en"}return I18N.nav}const isEN=()=>lang()!=="tr"
-const I18N_ENSRC="i18n-en.js?v=4c468fefc5"
+const I18N_ENSRC="i18n-en.js?v=a208cfcc70"
 async function i18nLoad(){if(!isEN())return
 const xs=lang()!=="en"&&I18N_XSRC?I18N_XSRC[lang()]:null
 const xp=xs&&!I18N.xOk?(async()=>{for(let i=0;i<2;i++){try{const r=await fetch(xs)
@@ -825,7 +825,8 @@ PAGE_SCENES.bakim=["f592_ek_marina"]
 PAGE_SCENES.masraf=["f592_captain_6"]
 PAGE_SCENES.izkaydi=["f592_g007"]
 PAGE_SCENES.teknem=["f592_g081","f592_g104"]
-PAGE_SCENES.katman=["f592_zipkin_3"];[["boat","g081"],["paddle","g047"],["shore","g037"],["wave","g074"],["kite","g051"],["surf","g052"],["sail","g064"],["ski","g065"],["bike","g014"],["moon","g028"],["pin","g010"],["mount","g029"]].forEach((([k,id])=>{PAGE_SCENES[k]=["f592_"+id]}))}const f592Ensure=()=>{if(!F592.ok)f592Apply()}
+PAGE_SCENES.katman=["f592_zipkin_3"]
+PAGE_SCENES.bgyer=PAGE_SCENES.biggame;[["boat","g081"],["paddle","g047"],["shore","g037"],["wave","g074"],["kite","g051"],["surf","g052"],["sail","g064"],["ski","g065"],["bike","g014"],["moon","g028"],["pin","g010"],["mount","g029"]].forEach((([k,id])=>{PAGE_SCENES[k]=["f592_"+id]}))}const f592Ensure=()=>{if(!F592.ok)f592Apply()}
 function f592Refresh(){f592Apply()
 const el=$("pageBg")
 if(el)el.dataset.k=""
@@ -1856,7 +1857,7 @@ if(m[1]==="tamam"){SAT.oid=(satSiparis()||{}).oid||""
 SAT.adim="bekle"
 satCiz()
 satBak(false)}else if(m[1]==="olmadi"){SAT.adim="olmadi"
-satCiz()}else satAc(m[1])}const VD={at:"2026-12-29 09:53",app:"0.74.07",s:{hrows:[["saat",1],["gunes",1],["uv",1],["sicaklik",1],["nem",1],["hava",1],["yagis",1],["yagismm",1],["bulut",1],["balik",1],["balikgrafik",1],["su",1],["basinc",1],["ruzgar",1],["r_icon",0],["r_ecmwf",0],["r_gfs",0],["hamle",1],["h_icon",0],["h_gfs",0],["h_ecmwf",0],["yon",1],["dalga",1],["periyot",1],["uyum",0],["akinti",0],["suruklenme",0],["kiyiya",1],["gorus",1],["polen",1],["ayrac",1],["swell",1],["rdalga",1],["kite",1],["sorf",1],["kano",1],["windsurf",1],["bisiklet",1],["ski",1],["kar",1],["donma",1],["simsek",1]],cards:null,calrows:null,calsecs:[["ozet",0],["gunler",0],["grafik",0],["tablo",0],["solunar",0],["pencere",0],["balik",0],["yontem",0]],fcards:[["fpick",1],["fbite",1],["fsol",1],["fseason",1],["avrapor",1],["frec",1],["fplan",1],["fbait",1],["fdrift",1]],hcustom:[],pages:[{id:"bugun",name:"Bugün",icon:"sun",cards:[["saatlik",1],["bagla",1],["gelgit",1],["kiyas",1],["olaylar",1],["spor",1],["istasyon",1],["gecenyil",1],["anlik",1]]},{id:"takvim",name:"15 Gün",icon:"calendar",cards:[["cal-head",1],["cal-ozet",1],["cal-gunler",1],["cal-grafik",1],["cal-tablo",1],["cal-solunar",1],["cal-pencere",1],["cal-balik",1],["cal-isi",1]]}],pagesSeen:["saatlik","upw","bagla","kiyas","gelgit","anlik","olaylar","spor","istasyon","gecenyil","uyarilar","cal-head","cal-ozet","cal-gunler","cal-grafik","cal-tablo","cal-isi","cal-solunar","cal-pencere","cal-balik","cal-yontem","fsol","frec","fplan","fbait","fdrift","avrapor","nerede","cpc-back","cpc-trip","cpc-go","cpc-sea","cpc-yol","cpc-drift","cpc-start","cpc-crew","cpc-plan","cpc-sos","bgc-legal","bgc-sp","bgc-kb","bgc-kg","bgc-lb","bgc-tk","bgc-sst","bgc-ner","bgc-rel","bgc-set","blc-tani","blc-hep","zpc-gun","zpc-elb","zpc-kur","zpc-tur","zpc-guv","egc-gun","egc-sec","egc-tur","drc-ucus","drc-kur","drc-yem","fpick","fbite","fseason","blc-zarar","blc-ktm","blc-sofra","bgc-olt","bgc-acik","bgc-kar","bgc-yem","bgc-yay","bgc-kay","bgc-vur","bgc-haz","bgc-buz"],fishCards:[["fsol",1],["nerede",1],["avrapor",1],["fplan",1],["fbait",1],["upw",1]],blCards:[["blc-tani",1],["blc-zarar",1],["blc-ktm",1],["blc-sofra",1],["blc-hep",1]],capCards:[["cpc-back",1],["cpc-trip",1],["cpc-go",1],["cpc-sea",1],["cpc-yol",1],["cpc-drift",1],["cpc-start",1],["cpc-crew",1],["cpc-plan",1],["uyarilar",1],["cpc-sos",1]],bgCards:[["bgc-sp",1],["bgc-olt",1],["bgc-acik",1],["bgc-kar",1],["bgc-kb",1],["bgc-yem",1],["bgc-yay",1],["bgc-kg",1],["bgc-lb",1],["bgc-legal",1],["bgc-sst",1],["bgc-kay",1],["bgc-ner",1],["bgc-rel",1],["bgc-vur",1],["bgc-set",1],["bgc-tk",1],["bgc-haz",1],["bgc-buz",1]],zpCards:[["zpc-gun",1],["zpc-elb",1],["zpc-tur",1],["zpc-kur",1],["zpc-guv",1]],egCards:[["egc-gun",1],["egc-sec",1],["egc-tur",1]],drCards:[["drc-ucus",1],["drc-yem",1],["drc-kur",1]],glassCard:"cam",windUnit:"ms",tempUnit:"c",pressUnit:"hpa",windNames:"yerel",model:"karma",hFull:false,coord:"dd",zoom:0,scheme:"light",preset:"lacivert",brand:"",accent:"",bft:null,h2:{base:"dh",fill:"depth",egri:true,kabartma:true,sdb:false,ppoi:true,yerler:true,ks:true,locs:true,catches:true,grup:true,drift:false,nerede:true,dondur:false,fills:["depth","sst"]},nvu:{yon:"kuzey",easy:false,sig:5,golge:10,golgeAc:true,egri:0,yog:"tumu",kablo:true,tad:true,av:null,avMin:null,avMax:null,avCiz:[50,100],avbNm:2,kati:false,v2:1,katiEl:true,sigSon:5,avb:[{ad:"",a:50,b:60,r:"kirmizi",on:true},{ad:"",a:60,b:70,r:"turuncu",on:true},{ad:"",a:70,b:80,r:"turkuaz",on:true},{ad:"",a:80,b:90,r:"lacivert",on:true},{ad:"",a:90,b:100,r:"mor",on:true},{ad:"",a:100,b:110,r:"pembe",on:true},{ad:"110-derin",a:115,b:300,r:"siyah",on:true}]},navTema:"koyu",tabsOff:[],ffold:{frec:1,anlik:1,fdrift:1,avrapor:1},calFold:{ozet:0,gunler:1,grafik:0,tablo:0,solunar:0,balik:1,yontem:0,pencere:0,isi:1},hNoBadge:true,hShowEmpty:true,modelAuto:0,bgnKm:30,nrKm:25,map:{seamark:true,depth:true,contours:true,habitat:true,substrate:true,locs:true,catches:true,grup:true,drift:true,base:"esri",sst:false,chl:true,slope:false},mapAll:1,hirsizPos:"ust",hookUnit:"durum",lineU:"",tier:"envanter",anchor:"surukle",leeway:"orta",rods:"3",tripH:"8",fmode:"tekne"},foto:{a:{},h:[],d:[]}}
+satCiz()}else satAc(m[1])}const VD={at:"2026-12-29 09:53",app:"0.74.07",s:{hrows:[["saat",1],["gunes",1],["uv",1],["sicaklik",1],["nem",1],["hava",1],["yagis",1],["yagismm",1],["bulut",1],["balik",1],["balikgrafik",1],["su",1],["basinc",1],["ruzgar",1],["r_icon",0],["r_ecmwf",0],["r_gfs",0],["hamle",1],["h_icon",0],["h_gfs",0],["h_ecmwf",0],["yon",1],["dalga",1],["periyot",1],["uyum",0],["akinti",0],["suruklenme",0],["kiyiya",1],["gorus",1],["polen",1],["ayrac",1],["swell",1],["rdalga",1],["kite",1],["sorf",1],["kano",1],["windsurf",1],["bisiklet",1],["ski",1],["kar",1],["donma",1],["simsek",1]],cards:null,calrows:null,calsecs:[["ozet",0],["gunler",0],["grafik",0],["tablo",0],["solunar",0],["pencere",0],["balik",0],["yontem",0]],fcards:[["fpick",1],["fbite",1],["fsol",1],["fseason",1],["avrapor",1],["frec",1],["fplan",1],["fbait",1],["fdrift",1]],hcustom:[],pages:[{id:"bugun",name:"Bugün",icon:"sun",cards:[["saatlik",1],["bagla",1],["gelgit",1],["kiyas",1],["olaylar",1],["spor",1],["istasyon",1],["gecenyil",1],["anlik",1]]},{id:"takvim",name:"15 Gün",icon:"calendar",cards:[["cal-head",1],["cal-ozet",1],["cal-gunler",1],["cal-grafik",1],["cal-tablo",1],["cal-solunar",1],["cal-pencere",1],["cal-balik",1],["cal-isi",1]]}],pagesSeen:["saatlik","upw","bagla","kiyas","gelgit","anlik","olaylar","spor","istasyon","gecenyil","uyarilar","cal-head","cal-ozet","cal-gunler","cal-grafik","cal-tablo","cal-isi","cal-solunar","cal-pencere","cal-balik","cal-yontem","fsol","frec","fplan","fbait","fdrift","avrapor","nerede","cpc-back","cpc-trip","cpc-go","cpc-sea","cpc-yol","cpc-drift","cpc-start","cpc-crew","cpc-plan","cpc-sos","bgc-legal","bgc-sp","bgc-kb","bgc-kg","bgc-lb","bgc-tk","bgc-yer","bgc-rel","bgc-set","blc-tani","blc-hep","zpc-gun","zpc-elb","zpc-kur","zpc-tur","zpc-guv","egc-gun","egc-sec","egc-tur","drc-ucus","drc-kur","drc-yem","fpick","fbite","fseason","blc-zarar","blc-ktm","blc-sofra","bgc-olt","bgc-acik","bgc-kar","bgc-yem","bgc-yay","bgc-kay","bgc-vur","bgc-haz","bgc-buz"],fishCards:[["fsol",1],["nerede",1],["avrapor",1],["fplan",1],["fbait",1],["upw",1]],blCards:[["blc-tani",1],["blc-zarar",1],["blc-ktm",1],["blc-sofra",1],["blc-hep",1]],capCards:[["cpc-back",1],["cpc-trip",1],["cpc-go",1],["cpc-sea",1],["cpc-yol",1],["cpc-drift",1],["cpc-start",1],["cpc-crew",1],["cpc-plan",1],["uyarilar",1],["cpc-sos",1]],bgCards:[["bgc-sp",1],["bgc-olt",1],["bgc-acik",1],["bgc-kar",1],["bgc-kb",1],["bgc-yem",1],["bgc-yay",1],["bgc-kg",1],["bgc-lb",1],["bgc-legal",1],["bgc-yer",1],["bgc-kay",1],["bgc-rel",1],["bgc-vur",1],["bgc-set",1],["bgc-tk",1],["bgc-haz",1],["bgc-buz",1]],zpCards:[["zpc-gun",1],["zpc-elb",1],["zpc-tur",1],["zpc-kur",1],["zpc-guv",1]],egCards:[["egc-gun",1],["egc-sec",1],["egc-tur",1]],drCards:[["drc-ucus",1],["drc-yem",1],["drc-kur",1]],glassCard:"cam",windUnit:"ms",tempUnit:"c",pressUnit:"hpa",windNames:"yerel",model:"karma",hFull:false,coord:"dd",zoom:0,scheme:"light",preset:"lacivert",brand:"",accent:"",bft:null,h2:{base:"dh",fill:"depth",egri:true,kabartma:true,sdb:false,ppoi:true,yerler:true,ks:true,locs:true,catches:true,grup:true,drift:false,nerede:true,dondur:false,fills:["depth","sst"]},nvu:{yon:"kuzey",easy:false,sig:5,golge:10,golgeAc:true,egri:0,yog:"tumu",kablo:true,tad:true,av:null,avMin:null,avMax:null,avCiz:[50,100],avbNm:2,kati:false,v2:1,katiEl:true,sigSon:5,avb:[{ad:"",a:50,b:60,r:"kirmizi",on:true},{ad:"",a:60,b:70,r:"turuncu",on:true},{ad:"",a:70,b:80,r:"turkuaz",on:true},{ad:"",a:80,b:90,r:"lacivert",on:true},{ad:"",a:90,b:100,r:"mor",on:true},{ad:"",a:100,b:110,r:"pembe",on:true},{ad:"110-derin",a:115,b:300,r:"siyah",on:true}]},navTema:"koyu",tabsOff:[],ffold:{frec:1,anlik:1,fdrift:1,avrapor:1},calFold:{ozet:0,gunler:1,grafik:0,tablo:0,solunar:0,balik:1,yontem:0,pencere:0,isi:1},hNoBadge:true,hShowEmpty:true,modelAuto:0,bgnKm:30,nrKm:25,map:{seamark:true,depth:true,contours:true,habitat:true,substrate:true,locs:true,catches:true,grup:true,drift:true,base:"esri",sst:false,chl:true,slope:false},mapAll:1,hirsizPos:"ust",hookUnit:"durum",lineU:"",tier:"envanter",anchor:"surukle",leeway:"orta",rods:"3",tripH:"8",fmode:"tekne"},foto:{a:{},h:[],d:[]}}
 const vdAyar=()=>VD&&VD.s?JSON.parse(JSON.stringify(VD.s)):{}
 const vdVar=k=>!!(VD&&VD.s&&VD.s[k]!=null)
 const BOTTOM=[["","Bilmiyorum"],["kum","Kum"],["kum-kayalik","Kum–kayalık"],["kayalik","Kayalık"],["saf-kayalik","Saf kayalık"],["karma","Karma"],["camur","Çamur"]]
@@ -1870,13 +1871,14 @@ const defDuzen=()=>JSON.parse(JSON.stringify(Object.assign({},DEF_DUZEN,vdAyar()
 const CAM_KAPALI={glassCard:"renk",glassBar:"renk",cardGlow:"sade",glassT:65}
 const CAM_ACIK={glassCard:"cam",glassBar:"cam",cardGlow:"parlak",glassT:65}
 function newState(kayitli){const st=newState0(),vd=kayitli?{}:vdAyar()
-Object.assign(st.settings,kayitli?JSON.parse(JSON.stringify(DEF_DUZEN)):defDuzen(),{fsol73:1,cam73:1,blk74:1,kisayol:typeof vd.kisayol==="string"?vd.kisayol:""},vd.glassCard==="cam"?CAM_ACIK:CAM_KAPALI)
+Object.assign(st.settings,kayitli?JSON.parse(JSON.stringify(DEF_DUZEN)):defDuzen(),{fsol73:1,cam73:1,blk74:1,bgy76:1,kisayol:typeof vd.kisayol==="string"?vd.kisayol:""},vd.glassCard==="cam"?CAM_ACIK:CAM_KAPALI)
 return st}let S_YENI=false
 function newState0(){return{v:2,created:(new Date).toISOString(),seenVersion:APP_VERSION,onboarded:false,mode:"tekne",profile:{name:"",baits:[]},settings:{glassCard:"renk",glassBar:"renk",scheme:"light",preset:"gece",brand:"",accent:"",zoom:0,bft:null,coord:"dd",tier:"envanter",anchor:"surukle",leeway:"orta",model:"karma",modelAuto:1,oto2:1,hAdim:1,windUnit:"bft",pressUnit:"hpa",windNames:"yerel",hrows:null,cards:null,calrows:null,map:null,mapView:null,gkey:"",alert:null,safety:null,bkSnooze:null,hookUnit:"durum",tempUnit:"c",hFull:false,hNoBadge:true,hrv:17,ftarget:""},inv:{items:{},qty:{},status:{},unit:{},v:2,pick:{},brands:{},hide:{}},systems:{},locations:{},active:null,wx:null,targets:[],gordum:{},shopX:{},fb:{},rigOv:{},rigPhotos:{},kits:[],rigKit:{},prepLog:[],advice:[],pkg:{unlocked:false,version:null,need:false,locs:[]},backup:{repo:"",name:"",auto:true,photosOn:true,lastAt:null,sha:null,photos:{},salt:null,err:null}}}function normalizeState(st){const n=newState(1)
 const hrv0=st.settings&&st.settings.hrv||0
 const camTasi=!!st.settings&&st.settings.cam73===undefined
 const kisYok=!!st.settings&&st.settings.kisayol===undefined
 const blkTasi=!!st.settings&&st.settings.blk74===undefined
+const bgyTasi=!!st.settings&&st.settings.bgy76===undefined
 if(st.settings&&st.settings.oto2===undefined){if(st.settings.modelAuto)st.settings.model="karma"
 st.settings.oto2=1}const solTasi=!!st.settings&&st.settings.fsol73===undefined
 try{if(st.mode==="kiyi"&&!(st.settings&&st.settings.avkMig)&&st.active&&st.locations&&st.locations[st.active]){const L0=st.locations[st.active]
@@ -1887,6 +1889,7 @@ if(camTasi){const on=st.settings.glassCard!=="renk"
 Object.assign(st.settings,on?CAM_ACIK:CAM_KAPALI)}delete st.settings.hideCoords
 delete st.settings.windUnit2
 if(blkTasi)delete st.settings.blk74
+if(bgyTasi)delete st.settings.bgy76
 if(kisYok)delete st.settings.kisayol
 if(solTasi)delete st.settings.fsol73
 if(!st.locations[st.active])st.active=Object.keys(st.locations)[0]||null
@@ -4197,7 +4200,7 @@ G.forEach(((g,i)=>{if(Math.abs(g.g)>Math.abs(G[b].g))b=i}))
 const y=Math.sign(G[b].g),K=G.filter(((g,i)=>Math.abs(i-b)<=1&&Math.sign(g.g)===y)),d=K.reduce(((q,g)=>q+g.d),0)
 if(Math.abs(G[b].g)<.5||Math.abs(d)<1)return null
 const w=K.reduce(((q,g)=>q+Math.abs(g.g)),0)
-return{z:K.reduce(((q,g)=>q+Math.abs(g.g)*g.z),0)/w,yon:y,d:Math.abs(d),g:Math.abs(G[b].g)}}function ktmGun(L,gun,dip){const T=L?dzTile(L):null,B=T&&T.temp
+return{z:K.reduce(((q,g)=>q+Math.abs(g.g)*g.z),0)/w,yon:y,d:Math.abs(d),g:Math.abs(G[b].g)}}function ktmGun(L,gun,dip){const T=L?dzTile(L)||mrHafVar(L):null,B=T&&T.temp
 if(!B)return null
 const n=nowLoc(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+gun,12),i=B.dt>=864e5?dzDayI(B,dateKey(d)):Math.round((d-B.t0)/B.dt)
 if(i<0||i>=B.nt)return null
@@ -4289,7 +4292,7 @@ bant="M"+I.map((i=>px(i)+" "+(py(D[i],i)-kal(i)).toFixed(1))).join("L")+"L"+I.sl
 fy=dy-11}fy=Math.max(21,Math.min(82,fy))
 const sy=S0?yz(S0.z):-99,YY=mrYazYeri(fy,dy,S0&&sy<88?sy:-1,ac,ac?[Math.max(19,yz(B[0])+3),Math.min(82,yz(B[1])-3,dy-8)]:[19,dy-9]),yk=YY.k,fx=derin?38.1:mrBalikX(D,c,YY.fy,yz),dar=d=>{const y=yz(d)
 return Math.abs(y-YY.fy)<9||Math.abs(y-YY.by)<7?' class="kb'+(fx>41?" kh":"")+'"':""},ak=akS.map((([d,q])=>"<li"+dar(d)+' style="top:'+yz(d).toFixed(1)+'%">'+(q.kn>=.05?'<i style="transform:rotate('+Math.round(q.dir)+'deg)">'+KTM_OK+"</i><b>"+fmtNum(q.kn,1)+"</b>":"<small>"+esc(TX("durgun"))+"</small>")+"</li>")).join(""),uid="mk"+ ++F_UID,wy=sy*3,dal=S0&&sy<88?"M0 "+wy.toFixed(1)+Array.from({length:8},((_,i)=>"q12.500 "+(i%2?5:-5)+" 25 0t25 0")).join(""):""
-return'<div class="ktm-c mr-ks" role="img" aria-label="'+esc(TX("{0}: suyun kesiti. {1}",z.ad,ktmSu(G).join(". ")))+'"><div class="ktm-w" style="background:'+su+'"></div><div class="ktm-is" aria-hidden="true"></div><svg class="mr-kv" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+uid+'k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBA872"/><stop offset=".45" stop-color="#9A774A"/><stop offset="1" stop-color="#5F4630"/></linearGradient><linearGradient id="'+uid+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B" stop-opacity="'+(ac?".34":".05")+'"/><stop offset="1" stop-color="#FFD66B" stop-opacity="'+(ac?".34":".95")+'"/></linearGradient></defs>'+(ac?'<path class="bn" d="'+bant+'" fill="url(#'+uid+'b)"/>':"")+(dal?'<path class="sn" d="'+dal+'"/>':"")+(derin?"":'<path d="M0 300L'+dip.join("L")+'L400 300Z" fill="url(#'+uid+'k)"/>')+(ac?"":'<path d="'+bant+'" fill="url(#'+uid+'b)"/>')+(derin?"":'<path class="dc" d="M'+dip.join("L")+'"/>')+"</svg>"+'<svg class="ktm-dl" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V11c-17 5-33 5-50 0s-33-5-50 0-33 5-50 0-33-5-50 0-33 5-50 0-33-5-50 0-33 5-50 0-33-5-50 0z"/></svg>'+'<div class="ktm-bl" style="left:'+fx.toFixed(1)+"%;top:"+YY.fy.toFixed(1)+'%">'+(FA[X.id]?'<svg viewBox="0 6 244 120" aria-hidden="true">'+FA[X.id]("kt"+ ++F_UID)+"</svg>":"")+'</div><em class="mr-bn" style="left:'+fx.toFixed(1)+"%;top:"+YY.by.toFixed(1)+'%">'+esc(mrBant(z))+" m</em>"+(S0&&sy<88?'<span class="mr-sn'+yk+(S0.yon>0?" ilik":"")+'" style="top:'+sy.toFixed(1)+'%"><b>'+esc(S0.yon<0?TX("Soğuk su sınırı"):TX("Ilık su sınırı"))+" "+ktmDer(S0.z)+"</b><small>"+esc(TX("termoklin"))+"</small></span>":S0?"":'<span class="mr-sn yok"><b>'+esc(TX("Su karışık, sınır yok"))+"</b></span>")+'<div class="ktm-bs">'+(ak?"<span>"+esc(TX("Akıntı"))+", kn</span>":"")+"<span>"+esc(TX("Sıcaklık"))+'</span></div><ul class="ktm-sl">'+satH+'</ul><ul class="ktm-ak">'+ak+'</ul><span class="mr-ky a">'+esc(kr>=0?TXC("kesit","kıyı"):TX("sığ taraf"))+"</span>"+(D[n-1]>0?'<span class="mr-ky b">'+esc(kr>=0?TXC("kesit","açık"):TX("derin taraf"))+"</span>":"")+(derin||!ac?"":'<span class="ktm-dp">'+esc(TX("dip {0} m",Math.round(z.z)))+"</span>")+"</div>"}function mrGunler(L,id,sec){const X0=mrAra(L,id,0),H=[]
+return'<div class="ktm-c mr-ks" role="img" aria-label="'+esc(TX("{0}: suyun kesiti. {1}",z.ad,ktmSu(G).join(". ")))+'"><div class="ktm-w" style="background:'+su+'"></div><div class="ktm-is" aria-hidden="true"></div><svg class="mr-kv" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+uid+'k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBA872"/><stop offset=".45" stop-color="#9A774A"/><stop offset="1" stop-color="#5F4630"/></linearGradient><linearGradient id="'+uid+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD66B" stop-opacity="'+(ac?".34":".05")+'"/><stop offset="1" stop-color="#FFD66B" stop-opacity="'+(ac?".34":".95")+'"/></linearGradient></defs>'+(ac?'<path class="bn" d="'+bant+'" fill="url(#'+uid+'b)"/>':"")+(dal?'<path class="sn" d="'+dal+'"/>':"")+(derin?"":'<path d="M0 300L'+dip.join("L")+'L400 300Z" fill="url(#'+uid+'k)"/>')+(ac?"":'<path d="'+bant+'" fill="url(#'+uid+'b)"/>')+(derin?"":'<path class="dc" d="M'+dip.join("L")+'"/>')+"</svg>"+'<svg class="ktm-dl" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400V11c-17 5-33 5-50 0s-33-5-50 0-33 5-50 0-33-5-50 0-33 5-50 0-33-5-50 0-33 5-50 0-33-5-50 0z"/></svg>'+'<div class="ktm-bl" style="left:'+fx.toFixed(1)+"%;top:"+YY.fy.toFixed(1)+'%">'+(X.bg?bgnCizim(X.id):FA[X.id]?'<svg viewBox="0 6 244 120" aria-hidden="true">'+FA[X.id]("kt"+ ++F_UID)+"</svg>":"")+'</div><em class="mr-bn" style="left:'+fx.toFixed(1)+"%;top:"+YY.by.toFixed(1)+'%">'+esc(mrBant(z))+" m</em>"+(S0&&sy<88?'<span class="mr-sn'+yk+(S0.yon>0?" ilik":"")+'" style="top:'+sy.toFixed(1)+'%"><b>'+esc(S0.yon<0?TX("Soğuk su sınırı"):TX("Ilık su sınırı"))+" "+ktmDer(S0.z)+"</b><small>"+esc(TX("termoklin"))+"</small></span>":S0?"":'<span class="mr-sn yok"><b>'+esc(TX("Su karışık, sınır yok"))+"</b></span>")+'<div class="ktm-bs">'+(ak?"<span>"+esc(TX("Akıntı"))+", kn</span>":"")+"<span>"+esc(TX("Sıcaklık"))+'</span></div><ul class="ktm-sl">'+satH+'</ul><ul class="ktm-ak">'+ak+'</ul><span class="mr-ky a">'+esc(kr>=0?TXC("kesit","kıyı"):TX("sığ taraf"))+"</span>"+(D[n-1]>0?'<span class="mr-ky b">'+esc(kr>=0?TXC("kesit","açık"):TX("derin taraf"))+"</span>":"")+(derin||!ac?"":'<span class="ktm-dp">'+esc(TX("dip {0} m",Math.round(z.z)))+"</span>")+"</div>"}function mrGunler(L,id,sec){const X0=mrAra(L,id,0),H=[]
 for(let g=0;g<7;g++){const X=mrAra(L,id,g)
 if(!X)continue
 const z=X.Y[0]
@@ -13625,7 +13628,7 @@ renderAll()
 loadWeather(true)
 $("bkNote").textContent="Yedek yüklendi"+(j.catches?" · "+j.catches.length+" av":"")+"."}catch(e){$("bkNote").textContent="Bu dosya "+APP_SHORT+" yedeği değil."}}const DUZEN_KEYS=["hrows","cards","calrows","calsecs","fcards","hcustom","pages","pagesSeen","fishCards","blCards","capCards","bgCards","zpCards","egCards","drCards","kisayol","cardCopies","cardNames","glassCard","windUnit","tempUnit","pressUnit","windNames","model","hAdim","hFull","coord","zoom","scheme","preset","brand","accent","bft","h2","nvu","navTema","tabsOff","ffold","calFold","hNoBadge","hShowEmpty","cmpOff","xmodels","modelAuto","grpDef","bgnKm","nrKm","map","mapAll","hirsizPos","hookUnit","lineU","tier","anchor","leeway","rods","tripH","fmode"]
 const DUZEN_RE=/(?:BARBOSSA|ALYSSA)-DUZEN:([A-Za-z0-9+/=]+)/
-const DUZEN_KISISEL=["ktmBalik","f2","demir","notif","lang","region","ilk","tur","ftarget","calLocs","calNone","offOzel","spFollow","nvuSon","h2Hedef","h2View","mapView","aiOk","turIzin","bolgeOner","safety","pusFark","bkSnooze","nvuOnay","nvuOnayAt","offEskiSor","ppoiEngel","syncHintOff","blk74","bal74","conv","fsol73","durumOnly","ilgiKiyi","ilgiVd","eskiHarita","navBeta","silAday","glassT","gkey","glassBar","cardGlow","hrv","cam73","avkMig","gnbGoc"]
+const DUZEN_KISISEL=["ktmBalik","f2","demir","notif","lang","region","ilk","tur","ftarget","calLocs","calNone","offOzel","spFollow","nvuSon","h2Hedef","h2View","mapView","aiOk","turIzin","bolgeOner","safety","pusFark","bkSnooze","nvuOnay","nvuOnayAt","offEskiSor","ppoiEngel","syncHintOff","blk74","bal74","bgy76","conv","fsol73","durumOnly","ilgiKiyi","ilgiVd","eskiHarita","navBeta","silAday","glassT","gkey","glassBar","cardGlow","hrv","cam73","avkMig","gnbGoc"]
 function duzenTam(o){const ek={}
 Object.keys(S.settings).forEach((k=>{const v=S.settings[k]
 if(DUZEN_KEYS.includes(k)||DUZEN_KISISEL.includes(k)||/^hrows\d+$/.test(k)||v==null)return
@@ -13696,6 +13699,7 @@ f592Save()
 n++}catch(e){}}if(!n)throw new Error(TX("Kodda ayar yok"))
 if("pages"in o){delete S.settings.blk74
 if(!("kisayol"in o))delete S.settings.kisayol}if(Array.isArray(o.blCards)&&o.blCards.some((e=>e&&(e[0]==="blc-su"||e[0]==="blc-kural"))))delete S.settings.bal74
+if(/"bgc-(sst|ner)"/.test(JSON.stringify([o.bgCards,o.pages,o.fishCards])))delete S.settings.bgy76
 if(S.wx)WX=buildWx()
 PAGES_SIG=""
 persist()
@@ -13927,7 +13931,7 @@ if(!b||!v||v.hidden||!S)return
 const h='<div class="arc-l">'+arcL().map((([id,ad,ac])=>{const d=arcDurum(id)
 return'<button type="button" class="arc-k" data-arc="'+id+'">'+arcIk(id)+'<span class="arc-tx"><b>'+esc(TX(ad))+"</b><small>"+esc(TX(ac))+"</small></span>"+(d?'<em class="arc-dr '+d[0]+'">'+esc(d[1])+"</em>":"")+arcOk+"</button>"})).join("")+"</div>"
 if(b._x!==h.replace(/k\d+/g,"")){b.innerHTML=h
-b._x=h.replace(/k\d+/g,"")}}const ARC_SAYFA={avlar:"avlUst",bakim:"bkmUst",masraf:"msrUst",izkaydi:"izkUst",teknem:"tknUst",katman:"ktmUst"},ARC_EV={avlar:"fishing",bakim:"araclar",masraf:"araclar",izkaydi:"captain",teknem:"captain",katman:"fishing"}
+b._x=h.replace(/k\d+/g,"")}}const ARC_SAYFA={avlar:"avlUst",bakim:"bkmUst",masraf:"msrUst",izkaydi:"izkUst",teknem:"tknUst",katman:"ktmUst",bgyer:"bgyUst"},ARC_EV={avlar:"fishing",bakim:"araclar",masraf:"araclar",izkaydi:"captain",teknem:"captain",katman:"fishing",bgyer:"biggame"}
 const ARC_SHEET={cevir:"cevir",dugum:"dugumler",sozluk:"sozluk",danisman:"danisman",konum:"konumlar",indir:"offbolge"}
 function arcAc(id){const v=ui.view||"bugun"
 if(id==="araclar"){altAc("araclar")
@@ -13965,7 +13969,7 @@ if(el)cardStash().appendChild(el)
 renderPagesLayout()
 try{if(/^cpc-/.test(c))renderCaptain()}catch(e){}}NAV_RE.arac=a=>arcSayfa(a,true)
 NAV_RE.demir=()=>demirAc()
-const ALT={n:0,yut:0,pop:0},ALT_V=["avlar","araclar","bakim","masraf","takvim","izkaydi","teknem","katman"]
+const ALT={n:0,yut:0,pop:0},ALT_V=["avlar","araclar","bakim","masraf","takvim","izkaydi","teknem","katman","bgyer"]
 const altUst=v=>ARC_SAYFA[v]?ui[ARC_SAYFA[v]]||ARC_EV[v]:v==="takvim"?"bugun":"daha"
 function altIt(st){try{history.pushState(st,"","#"+st.view)
 ALT.n++}catch(e){}}function altAc(v){altIt({view:v})
@@ -14864,25 +14868,7 @@ const sc=c.g/c.thr-km/maxKm*.5
 if(!best||sc>best.sc)best=Object.assign({km,sc},c)}))
 if(best){const nb=cells.filter((c=>Math.abs(c.lat-best.lat)<=dla*1.5&&Math.abs(c.lon-best.lon)<=dlo*1.5)).map((c=>c.t))
 best.t0=Math.min(...nb)
-best.t1=Math.max(...nb)}return{cells,dla,dlo,lo,hi,best,ks,sat:cells.some((c=>c.thr)),t0:dzTile(L).frs&&dzTile(L).frs.t0}}function bgSst(sp){const L=loc(),b=bgSt(),maxKm=Math.max(10,Math.min(60,(+b.dist||15)*1.852*1.3)),D=L?bgSstData(L,maxKm):null
-if(!D)return{svg:bgSstDemo(),real:false}
-const la0=Math.min(...D.cells.map((c=>c.lat)))-D.dla/2,la1=Math.max(...D.cells.map((c=>c.lat)))+D.dla/2
-const lo0=Math.min(...D.cells.map((c=>c.lon)))-D.dlo/2,lo1=Math.max(...D.cells.map((c=>c.lon)))+D.dlo/2
-const kx=Math.cos(L.lat*Math.PI/180),W=320,H=Math.round(Math.max(150,Math.min(300,W*(la1-la0)/((lo1-lo0)*kx))))
-const X=lon=>(lon-lo0)/(lo1-lo0)*W,Y=lat=>(la1-lat)/(la1-la0)*H,cw=D.dlo/(lo1-lo0)*W+.6,ch=D.dla/(la1-la0)*H+.6
-const span=Math.max(.5,D.hi-D.lo)
-let s='<svg viewBox="0 0 '+W+" "+H+'" class="bg-sst bg-sstgo" data-bb="'+[la0,la1,lo0,lo1].map((v=>v.toFixed(5))).join(",")+'" role="button" aria-label="Yüzey sıcaklığı haritası; dokun: haritada aç"><rect width="'+W+'" height="'+H+'" fill="#26323F"/>'
-s+=D.cells.map((c=>'<rect x="'+(X(c.lon)-cw/2).toFixed(1)+'" y="'+(Y(c.lat)-ch/2).toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" fill="'+sstCol((c.t-D.lo)/span)+'"/>')).join("")
-s+=D.cells.filter((c=>c.fr)).map((c=>'<circle cx="'+X(c.lon).toFixed(1)+'" cy="'+Y(c.lat).toFixed(1)+'" r="1.6" fill="#fff" fill-opacity=".85"/>')).join("")
-if(D.ks&&D.ks.n&&typeof ksSvg==="function")s+=ksSvg(D.cells,X,Y,cw,ch,(c=>[Math.round((c.lon-lo0)/D.dlo),Math.round((la1-c.lat)/D.dla)]))
-const rpx=maxKm/((lo1-lo0)*kx*111.2)*W
-s+='<circle cx="'+X(L.lon).toFixed(1)+'" cy="'+Y(L.lat).toFixed(1)+'" r="'+rpx.toFixed(1)+'" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 4"/>'+'<circle cx="'+X(L.lon).toFixed(1)+'" cy="'+Y(L.lat).toFixed(1)+'" r="4.5" fill="#0A1726" stroke="#fff" stroke-width="2"/>'
-if(D.best){const bx=X(D.best.lon),by=Y(D.best.lat)
-s+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="11" fill="#0A1726" stroke="#F1D58A" stroke-width="2"/><path transform="translate('+(bx-232).toFixed(1)+" "+(by-88).toFixed(1)+')" d="M232 81l2 4.5 5 .5-3.8 3.3 1.1 4.9-4.3-2.6-4.3 2.6 1.1-4.9-3.8-3.3 5-.5z" fill="#F1D58A"/>'
-const tx=Math.max(56,Math.min(W-56,bx)),ty=by>H-34?by-30:by+16
-s+='<rect x="'+(tx-54)+'" y="'+ty+'" width="108" height="19" rx="9.5" fill="#0A1726" fill-opacity=".85"/><text x="'+tx+'" y="'+(ty+13)+'" font-size="9.5" text-anchor="middle" fill="#fff">'+fmtNum(D.best.t0,1)+" → "+fmtNum(D.best.t1,1)+" °C · "+Math.round(D.best.km/1.852)+" nm</text>"}s+="</svg>"
-const c=sp&&sp[8]&&(typeof calOf==="function"?calOf(sp[8]):KB.CAL[sp[8]]),id=c&&c[1]&&c[1][1]!=null?[c[1][1],c[1][2]]:null
-return{svg:s,real:true,lo:D.lo,hi:D.hi,best:D.best,sat:D.sat,ideal:id,km:maxKm,ks:!!(D.ks&&D.ks.n)}}function bgSstDemo(){return'<svg viewBox="0 0 320 170" class="bg-sst" aria-hidden="true"><defs><linearGradient id="sst" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2B4FB0"/><stop offset=".3" stop-color="#1FA2C2"/><stop offset=".5" stop-color="#3FC48B"/><stop offset=".68" stop-color="#C9D84A"/><stop offset=".85" stop-color="#F2A93B"/><stop offset="1" stop-color="#E8642E"/></linearGradient></defs>'+'<rect width="320" height="170" rx="12" fill="url(#sst)"/><path d="M0 0h120c-14 18-40 26-62 30C34 34 14 44 0 52z" fill="#26323F"/><text x="12" y="20" font-size="10" fill="#C9D6E2">Kara</text>'+[60,100,140].map(((r,i)=>'<path d="M'+(120+r)+" 170A"+(r+60)+" "+(r+60)+" 0 0 0 "+(40+r*.4)+" "+(40+r*.2)+'" stroke="#fff" stroke-opacity=".45" stroke-width="1" fill="none"/><rect x="'+(125+r*.6)+'" y="'+(50+i*26)+'" width="29" height="11" rx="5.5" fill="#0A1726" fill-opacity=".8"/><text x="'+(128+r*.6)+'" y="'+(58+i*26)+'" font-size="8" fill="#fff">'+[100,200,500][i]+" m</text>")).join("")+'<path d="M268 0C262 40 250 70 222 100s-48 50-58 70" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" fill="none"/>'+[[86,62],[100,62],[93,72]].map((([x,y])=>'<rect x="'+x+'" y="'+y+'" width="8" height="8" rx="1.5" fill="none" stroke="#9FE7F5" stroke-width="1.4"/>')).join("")+'<rect x="77" y="84" width="45" height="11" rx="5.5" fill="#0A1726" fill-opacity=".8"/><text x="80" y="92" font-size="8" fill="#E6F6FA">Çiftlikler</text>'+'<circle cx="232" cy="88" r="11" fill="#0A1726" stroke="#F1D58A" stroke-width="2"/><path d="M232 81l2 4.5 5 .5-3.8 3.3 1.1 4.9-4.3-2.6-4.3 2.6 1.1-4.9-3.8-3.3 5-.5z" fill="#F1D58A"/>'+'<rect x="188" y="128" width="104" height="20" rx="10" fill="#0A1726" fill-opacity=".85"/><text x="240" y="142" font-size="9.5" text-anchor="middle" fill="#fff">21,8 → 23,4 °C kırılma</text></svg>'}const BG_BOATS=[["alya8","Alya 8"],["sky11","Alyssa Sky/Fly 11"]]
+best.t1=Math.max(...nb)}return{cells,dla,dlo,lo,hi,best,ks,sat:cells.some((c=>c.thr)),t0:dzTile(L).frs&&dzTile(L).frs.t0}}const BG_BOATS=[["alya8","Alya 8"],["sky11","Alyssa Sky/Fly 11"]]
 const BG_HAZIR={alya8:{sabit:{boat:"7.9",draft:.6},dolu:{ht:30,yol:"t",tank:110}},sky11:{sabit:{boat:"11.5",lwl:10,draft:.75,keel:"hayir"},dolu:{ht:25.5,yol:"t",tank:200,pay:1,yuk:2.9,anchorMin:5,sailPref:"orta",limW:1.5,limK:18}}}
 const BG_MOTOR={alya8:[["s250","Suzuki DF250 APX",null,55,30],["s200","Suzuki DF200 V6",null,50,30]],sky11:[["o150x2","2 × 150 HP Tohatsu",25,70],["n270","Nanni 270 HP",12,35],["n370","Nanni 370 HP",17,55],["f400","Fiat FPT 400 HP",35,85],["f450","Fiat FPT 450 HP",40,95]]}
 const bgMotor=b=>(BG_MOTOR[b.boatp]||[]).find((x=>x[0]===b.motor))||null
@@ -15013,7 +14999,7 @@ if(r&&r[4]==="tam")return'<div class="bg-legal no">'+icRaw("shield")+"<span><b>"
 if(!r)return'<div class="bg-legal unk">'+icRaw("info")+"<span><b>Kural kaydı yok</b> Bu tür için uygulamada kayıtlı kural yok. Koruma altındaki türlerin amatör avı yasak; gitmeden güncel tebliğe bak. "+src+"</span></div>"
 const body=[r[0]?"en az "+r[0]:"",r[1]?"en çok "+r[1]+" adet":"",!ban&&r[2]?"yasak "+r[2].map(banTxt).join(", "):"",r[3]||""].filter(Boolean).join(" · ")
 return'<div class="bg-legal '+(ban?"no":"ok")+'">'+icRaw(ban?"shield":"check")+"<span><b>"+(ban?"Şu an yasak: "+banTxt(ban):"Av dönemi açık")+"</b> "+esc(body)+"."+(ban?" Aşağıdakiler bilgi amaçlı.":"")+" "+src+"</span></div>"}const bgProOk=()=>true
-const BGCARDS=[{id:"bgc-legal",t:"Yasal durum"},{id:"bgc-sp",t:"Tür"},{id:"bgc-kb",t:"Sezon, derinlik ve yem"},{id:"bgc-kg",t:"Hedef ağırlık"},{id:"bgc-lb",t:"İp sınıfı ve fren"},{id:"bgc-tk",t:"Takım sınıfı kartı"},{id:"bgc-sst",t:"Nerede? Yüzey sıcaklığı"},{id:"bgc-ner",t:"Nerede? Büyük balık için en iyi bölgeler"},{id:"bgc-rel",t:"Bırakma ölçümü"},{id:"bgc-set",t:"Av ayarları"},{id:"bgc-olt",t:"Balık Oltada",after:"bgc-sp"},{id:"bgc-acik",t:"Şu An Kim Açık?",after:"bgc-olt"},{id:"bgc-kar",t:"Al mı, Bırak mı?",after:"bgc-acik"},{id:"bgc-yem",t:"Yem Derinliği",after:"bgc-kb"},{id:"bgc-yay",t:"Sırtı Düzeni",after:"bgc-yem"},{id:"bgc-haz",t:"Çıkmadan Önce",after:"bgc-tk"},{id:"bgc-buz",t:"Buz ve Et",after:"bgc-haz"},{id:"bgc-kay",t:"Kırılmaya Güven",after:"bgc-sst"},{id:"bgc-vur",t:"Vuruş Defteri",after:"bgc-rel"}]
+const BGCARDS=[{id:"bgc-legal",t:"Yasal durum"},{id:"bgc-sp",t:"Tür"},{id:"bgc-kb",t:"Sezon, derinlik ve yem"},{id:"bgc-kg",t:"Hedef ağırlık"},{id:"bgc-lb",t:"İp sınıfı ve fren"},{id:"bgc-tk",t:"Takım sınıfı kartı"},{id:"bgc-yer",t:"Büyük Balık Nerede?"},{id:"bgc-rel",t:"Bırakma ölçümü"},{id:"bgc-set",t:"Av ayarları"},{id:"bgc-olt",t:"Balık Oltada",after:"bgc-sp"},{id:"bgc-acik",t:"Şu An Kim Açık?",after:"bgc-olt"},{id:"bgc-kar",t:"Al mı, Bırak mı?",after:"bgc-acik"},{id:"bgc-yem",t:"Yem Derinliği",after:"bgc-kb"},{id:"bgc-yay",t:"Sırtı Düzeni",after:"bgc-yem"},{id:"bgc-haz",t:"Çıkmadan Önce",after:"bgc-tk"},{id:"bgc-buz",t:"Buz ve Et",after:"bgc-haz"},{id:"bgc-kay",t:"Kırılmaya Güven",after:"bgc-yer"},{id:"bgc-vur",t:"Vuruş Defteri",after:"bgc-rel"}]
 const ODAK_K=["cpf","cpc","cpt","bgf","bgl","bglt","enf"]
 let YZ_SON=null
 document.addEventListener("change",(e=>{YZ_SON=e.target
@@ -15059,13 +15045,12 @@ b9("bgc-haz",(()=>b9HazCard(sp,r)))
 b9("bgc-buz",(()=>b9BuzCard(sp,r)))
 b9("bgc-kay",(()=>b9KayCard(sp)))
 b9("bgc-vur",(()=>b9VurCard(sp)))
-K["bgc-sst"]=bgSstCard(sp)
-K["bgc-ner"]=typeof bgNeredeCard==="function"?bgNeredeCard(sp):""
 K["bgc-rel"]='<div class="bg-card"><div class="bg-cap">BIRAKMA ÖLÇÜMÜ</div><div class="bg-rel"><label><small>ÇATAL BOY</small><span><input id="bgFl" inputmode="decimal" value="'+esc(girSayi(b.fl||""))+'" placeholder="205"><em>cm</em></span></label><b class="arr">→</b>'+'<div><small>TAHMİNİ AĞIRLIK</small><span class="gold" id="bgFlW">'+bgFlW(b,lw)+"</span></div></div>"+'<p class="bg-foot">'+(lw?"Balık sudan çıkarılmadan ölçülür. Etiket numarası av kaydına yazılır.":"Bu türün yayımlanmış boy–ağırlık formülü yok; kilo yazılmaz.")+"</p></div>"
 K["bgc-set"]='<div class="bg-card"><button type="button" class="bg-setb" data-bgk="set" aria-expanded="'+!!b.setOpen+'"><span class="bg-cap">AV AYARLARI</span><small>'+esc([(BG_EXP.find((x=>x[0]===b.exp))||[])[1],(BG_TECH.find((t=>t[0]===b.tech))||[0,"teknik seçilmedi"])[1],b.crew+" kişi",b.boat?fmtNum(+girSayi(b.boat)||0,1)+" m tekne":""].filter(Boolean).join(" · "))+"</small>"+icRaw("up")+"</button>"+(b.setOpen?'<div class="cp-gv" data-ac="bgset" data-acy="'+esc('[data-bgk="set"]')+'"><div class="bg-lbl">Teknik</div><div class="bg-chips">'+BG_TECH.map((([vv,t,i])=>'<button type="button" class="bg-chip'+(sp&&!sp[6].includes(vv)?" dim":"")+'" data-bgk="tech" data-bgv="'+vv+'" aria-pressed="'+(b.tech===vv)+'">'+icRaw(i)+esc(t)+"</button>")).join("")+"</div>"+'<div class="bg-lbl">Seviye</div><div class="bg-lvl">'+BG_EXP.map((([vv,t,s2])=>'<button type="button" data-bgk="exp" data-bgv="'+vv+'" aria-pressed="'+(b.exp===vv)+'"><b>'+t+"</b><small>"+s2+"</small></button>")).join("")+"</div>"+'<div class="bg-lbl">Teknede kaç kişi?</div><div class="bg-seg">'+[1,2,3,4].map((n=>'<button type="button" data-bgk="crew" data-bgv="'+n+'" aria-pressed="'+(+b.crew===n)+'">'+(n===4?"4+":n)+"</button>")).join("")+"</div>"+'<div class="bg-lbl">Tekne</div>'+(b.boatOk?'<p class="bg-foot">'+esc((bgTekneAd(b)||cpSt().bname||TX("Kendi teknem"))+" · "+TX("onaylı"))+"</p>":bgTekneCip(b))+'<div class="bg-boat">'+[["bgBoat","boat","m boy"],["bgSpeed","speed","kn hız"],["bgDist","dist","nm meraya"],["bgDep","dep","çıkış saati"]].map((([id,k,u])=>'<span class="bg-in'+(bgKilitli(k)?" lk":"")+'"><input id="'+id+'" data-bgf="'+k+'" inputmode="decimal" value="'+esc(girSayi(b[k]))+'" placeholder="'+{speed:"22",dist:"15",dep:"6",boat:"—"}[k]+'" aria-label="'+u+'"'+(bgKilitli(k)?' readonly aria-readonly="true" tabindex="-1"':"")+"><em>"+u+"</em></span>")).join("")+"</div>"+bgLuxChk(b.chair,"chair","Dövüş sandalyesi var","Giant için")+"</div>":"")+"</div>"
 const banSp=sp&&sp[3]==="med"&&typeof legalFull==="function"&&legalFull(sp[8]||sp[0])
 if(banSp)Object.keys(K).forEach((k=>{if(!["bgc-legal","bgc-sp","bgc-kb","bgc-acik"].includes(k))K[k]=""}))
-BGCARDS.forEach((c=>xPut(c.id,K[c.id]||"")))}const BG_MON=()=>MON3.map((m=>m.charAt(0)))
+BGCARDS.forEach((c=>{if(c.id!=="bgc-yer")xPut(c.id,K[c.id]||"")}))
+try{bgnKart()}catch(e){console.warn("bgc-yer",e)}}const BG_MON=()=>MON3.map((m=>m.charAt(0)))
 function bgKbCard(sp){const id=sp&&sp[8],k=id&&KB.SPECIES.find((x=>x.id===id))
 if(!k)return""
 const c=KB.CAL[id],mo=(new Date).getMonth()
@@ -15146,16 +15131,6 @@ document.addEventListener("change",(e=>{if(e.target&&(e.target.dataset&&e.target
 renderBigGame()
 window.scrollTo(0,y)}}))
 const CP_WHEEL='<svg class="cpw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2v4.2M12 17.8V22M2 12h4.2M17.8 12H22M4.9 4.9l3 3M16.1 16.1l3 3M19.1 4.9l-3 3M7.9 16.1l-3 3"/></svg>'
-function bgSstCard(sp){const M=bgSst(sp)
-if(!M.real)return'<div class="bg-card"><div class="bg-cap">NEREDE? · YÜZEY SICAKLIĞI <small>örnek görünüm</small></div>'+M.svg+'<div class="bg-sstleg"><span>19</span><i></i><span>25 °C</span><em>★ öneri: kırılma hattı</em></div><p class="bg-foot">'+(loc()?"Bu nokta için deniz sıcaklığı verisi henüz yok (Türkiye denizleri ve ABD kıyısı). Örnek görünüm.":"Haritayı görmek için üstten bir deniz noktası seç.")+"</p></div>"
-const fx=n=>fmtNum(n,1)
-return'<div class="bg-card"><div class="bg-cap">NEREDE? · YÜZEY SICAKLIĞI <small>bugün · Copernicus</small></div>'+M.svg+'<div class="bg-sstleg"><span>'+fx(M.lo)+"</span><i></i><span>"+fx(M.hi)+" °C</span><em>"+(M.best?"★ en güçlü kırılma":M.sat?"kırılma yok":"uydu cephesi yok")+"</em></div>"+'<p class="bg-foot">'+esc(M.best?TX("Kırılma hattı (beyaz noktalar): sıcaklığın kısa mesafede değiştiği yer; yem ve av burada toplanır. ★ {0} nm uzakta, kesikli halka meraya mesafen.",Math.round(M.best.km/1.852)):TX("Menzilinde belirgin bir sıcaklık kırılması yok; su düz."))+" "+(M.ideal?esc(TX("Türün sevdiği su {0}–{1} °C.",M.ideal[0],M.ideal[1])):"")+(M.ks?" "+esc(TX("Koyu ve kesikli çizgili alan Yunan adalarının karasuyu (6 mil, yaklaşık); ★ oraya konmaz. Kesin sınır için resmî seyir haritasına bak.")):"")+"</p></div>"}document.addEventListener("click",(e=>{const sv=e.target&&e.target.closest&&e.target.closest("svg.bg-sstgo")
-if(!sv||!sv.dataset.bb)return
-const[la0,la1,lo0,lo1]=sv.dataset.bb.split(",").map(Number),r=sv.getBoundingClientRect()
-if(!r.width||!r.height)return
-const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height
-const lat=la1-fy*(la1-la0),lon=lo0+fx*(lo1-lo0)
-if(typeof gotoShared==="function")gotoShared(lat.toFixed(5)+", "+lon.toFixed(5))}))
 const fGoz2=(x,y,r,renk,line)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+renk+'"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+line+'" stroke-opacity=".55"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.57).toFixed(1)+'" fill="#0d171c"/><circle cx="'+(x-r*.24).toFixed(1)+'" cy="'+(y-r*.24).toFixed(1)+'" r="'+(r*.2).toFixed(1)+'" fill="#fff" fill-opacity=".9"/>'
 const fCizgi=(d,renk,w,op,ek)=>'<path d="'+d+'" fill="none" stroke="'+renk+'" stroke-width="'+w+'" stroke-opacity="'+(op==null?1:op)+'" stroke-linecap="round" stroke-linejoin="round"'+(ek||"")+"/>"
 function fKat(u,body,o){return'<path d="'+body+'" fill="url(#'+u+'-g)"/>'+(o.so===0?"":'<path d="'+body+'" fill="url(#'+u+'-s)"/>')+'<g clip-path="url(#'+u+'-c)">'+(o.isik?fCizgi(o.isik,"#fff",6,.24):"")+(o.marks||"")+"</g>"+'<path d="'+body+'" fill="none" stroke="'+(o.line||"#14262f")+'" stroke-opacity=".62" stroke-width="1.3" stroke-linejoin="round"/>'}function fDiken(x0,y0,x1,y1,n,h,renk,line,op){let d="M"+x0+" "+y0,r=""
@@ -17185,9 +17160,8 @@ setTimeout((()=>{if(typeof window!=="undefined"&&window.ALYSSA_QA)window.ALYSSA_
 const CP_IMG_SKY11="gomulu/f3255a6849a0.jpg"
 const CP_MASCOT="gomulu/ef0f14cc3953.webp"
 const NR_KM=25,NR_FRONT=.1,NR_SAY=5
-const NR_RENK=["#E5533D","#F29C38","#F2C94C","#DCE5EE","#DCE5EE"]
 const NR_KMS=[5,10,15,25],nrKm=()=>NR_KMS.includes(S.settings.nrKm)?S.settings.nrKm:15
-const MR={A:null,su:new Map,R:new Map,bf:{},bfP:{},bfB:"",th:{},tad:0,ad:null,adP:null,yer:0,io:null,dv:null,kara:new Map}
+const MR={A:null,B:null,haf:{},hafP:{},dp:{},dpP:{},su:new Map,R:new Map,bf:{},bfP:{},bfB:"",th:{},tad:0,ad:null,adP:null,yer:0,io:null,dv:null,kara:new Map}
 const mrEnsig=dr=>dr?Math.min(1.5,Math.max(.4,dr[1]*.6)):1.5
 const MR_KN=16
 const MR_AGIR={dip:{tf:.25,df:.3,yp:.24,fs:.04,pl:0,yk:.17},acik:{tf:.27,df:.2,yp:.07,fs:.18,pl:.12,yk:.16}}
@@ -17213,20 +17187,23 @@ if(z<dr[0]||z>dr[1])return nrDerinlik(z,dr)*.8
 const g=dr[1]-dr[0],a=(z-dr[0])/g,b=(dr[1]-z)/g
 return.8+.2*Math.min(1,a/.22,b/.18)}
 const mrK=v=>v<0?0:v>1?1:v
-function mrAlan(L,km){const al=sbAlan(L)
-if(!al||!al.K[4])return null
-const bz=!al.K[4].bati
+function mrAlan(L,km,bg){const al=bg?mrBlok(L,km):sbAlan(L)
+if(!al||!al.K[al.orta||4])return null
+const T4=al.K[al.orta||4],bz=!bg&&!T4.bati
 if(bz&&!mrBfHazir(L,km))return null
-const key=al.key+"|"+L.lat.toFixed(4)+","+L.lon.toFixed(4)+"|"+km
-if(MR.A&&MR.A.key===key)return MR.A
-const G=240,N=SB_W*2,kx=Math.cos(L.lat*Math.PI/180)*111.32,ky=110.57,pay=5,y0=Math.max(0,Math.floor((L.lat-km/ky-al.la0)*G)-pay),y1=Math.min(N-1,Math.ceil((L.lat+km/ky-al.la0)*G)+pay),x0=Math.max(0,Math.floor((L.lon-km/kx-al.lo0)*G)-pay),x1=Math.min(N-1,Math.ceil((L.lon+km/kx-al.lo0)*G)+pay)
+const key=al.key+"|"+L.lat.toFixed(4)+","+L.lon.toFixed(4)+"|"+km,MA=bg?MR.B:MR.A
+if(MA&&MA.key===key)return MA
+const G=al.G||240,kn=al.kn||3,hn=G/2,N=hn*kn,kx=Math.cos(L.lat*Math.PI/180)*111.32,ky=110.57,pay=5,y0=Math.max(0,Math.floor((L.lat-km/ky-al.la0)*G)-pay),y1=Math.min(N-1,Math.ceil((L.lat+km/ky-al.la0)*G)+pay),x0=Math.max(0,Math.floor((L.lon-km/kx-al.lo0)*G)-pay),x1=Math.min(N-1,Math.ceil((L.lon+km/kx-al.lo0)*G)+pay)
 const w=x1-x0+1,h=y1-y0+1
 if(w<12||h<12)return null
 const Z=new Float32Array(w*h),Q=new Float32Array(w*h),E=new Float32Array(w*h),T=new Float32Array(w*h),U=new Float32Array(w*h),la0=al.la0+y0/G,lo0=al.lo0+x0/G
 let n=0
-for(let y=0;y<h;y++)for(let x=0;x<w;x++){const la=la0+(y+.5)/G,lo=lo0+(x+.5)/G,i=y*w+x,K=al.K[((y+y0)/120|0)*3+((x+x0)/120|0)],B=K&&K.bati
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){const la=la0+(y+.5)/G,lo=lo0+(x+.5)/G,i=y*w+x,K=al.K[((y+y0)/hn|0)*kn+((x+x0)/hn|0)],B=K&&K.bati
 U[i]=Math.hypot((la-L.lat)*ky,(lo-L.lon)*kx)
-if(!B){if(bz&&U[i]<=km+1){const v=mrZ(la,lo)
+if(!B){if(bg){if(K&&U[i]<=km+1){const v=mrDpZ(K,la,lo)
+if(v[0]>.5){Z[i]=v[0]
+Q[i]=v[1]
+if(U[i]<=km)n++}}}else if(bz&&U[i]<=km+1){const v=mrZ(la,lo)
 if(v>.5){Z[i]=v
 let e=0
 for(const[j,k]of[[1,0],[0,1],[-1,0],[0,-1]]){const u=mrZ(la+j*.00105,lo+k*.00105*ky/kx)
@@ -17238,8 +17215,11 @@ if(z===-32768||Math.abs(z)<=.5)continue
 Z[i]=Math.abs(z)
 const s=B.sa[by*B.nx+bx]
 Q[i]=s===-32768?0:Math.abs(s)*.1
-if(U[i]<=km)n++}if(n<6)return null
-const D8=[[3,0],[2,2],[0,3],[-2,2],[-3,0],[-2,-2],[0,-3],[2,-2]]
+if(G<240)for(const[j,k]of[[0,-1],[-1,0],[-1,-1]]){const c=(by+j)*B.nx+bx+k
+if(by+j<0||bx+k<0||B.za[c]===-32768||B.sa[c]===-32768)continue
+Q[i]=Math.max(Q[i],Math.abs(B.sa[c])*.1)
+if(Math.abs(B.za[c])>.5)Z[i]=Math.min(Z[i],Math.abs(B.za[c]))}if(U[i]<=km)n++}if(n<6)return null
+const D8=G<240?[[2,0],[1,1],[0,2],[-1,1],[-2,0],[-1,-1],[0,-2],[1,-1]]:[[3,0],[2,2],[0,3],[-2,2],[-3,0],[-2,-2],[0,-3],[2,-2]]
 for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x
 if(!Z[i]||U[i]>km+1)continue
 let e=0
@@ -17257,7 +17237,89 @@ for(let y=ya;y<=yb;y++)for(let x=xa;x<=xb;x++)if(mrIcinde(lo0+(x+.5)/G,la0+(y+.5
 if(typeof ksMark==="function"&&typeof h2KsF==="function"){const c=[]
 for(let y=4;y<h;y+=8)for(let x=4;x<w;x+=8)if(Z[y*w+x])c.push({lat:la0+(y+.5)/G,lon:lo0+(x+.5)/G})
 let k=null
-try{k=ksMark(L,c)}catch(e){}if(k&&k.n)KS=mrKsIzgara(la0,lo0,w,h,G)}return MR.A={key,al,L:{lat:L.lat,lon:L.lon},km,G,y0,x0,w,h,la0,lo0,la1:la0+h/G,lo1:lo0+w/G,Z,E,T,U,KS,DS,kx,ky,bz}}const mrIcinde=(x,y,H)=>{let c=false
+try{k=ksMark(L,c)}catch(e){}if(k&&k.n)KS=mrKsIzgara(la0,lo0,w,h,G)}const A={key,al,L:{lat:L.lat,lon:L.lon},km,G,kn,hn,T0:T4,y0,x0,w,h,la0,lo0,la1:la0+h/G,lo1:lo0+w/G,Z,E,T,U,KS,DS,kx,ky,bz}
+if(bg){A.bg=1
+return MR.B=A}return MR.A=A}const mrDos=(A,la,lo)=>{const y=Math.floor((la-A.al.la0)*2+1e-6),x=Math.floor((lo-A.al.lo0)*2+1e-6),kn=A.kn
+return y>=0&&x>=0&&y<A.al.K.length/kn&&x<kn?A.al.K[y*kn+x]:null}
+function mrBlok(L,km){if(km<=30){const a=sbAlan(L)
+if(!a)return null
+const e=a.K.filter((T=>T&&!T.bati))
+if(e.length&&!mrDpHazir(e))return null
+return Object.assign({},a,{key:"b"+a.key})}if(!L||typeof dzTile!=="function")return null
+const by=Math.floor(L.lat*2)-2,bx=Math.floor(L.lon*2)-2,kx=Math.cos(L.lat*Math.PI/180)*111.32,K=[],bek=[]
+let say=0
+for(let j=0;j<5;j++)for(let i=0;i<5;i++){const a=(by+j)/2,b=(bx+i)/2,P={lat:a+.25,lon:b+.25},dy=Math.max(0,a-L.lat,L.lat-a-.5)*110.57,dx=Math.max(0,b-L.lon,L.lon-b-.5)*kx,ic=j>0&&j<4&&i>0&&i<4
+let T=null
+if(Math.hypot(dy,dx)<=km&&dzTileName(P)){say++
+T=ic?dzTile(P):mrHafVar(P)
+if(!T&&(ic?!dzFailVar(P):!mrHafBitti(P)))bek.push([Math.hypot(dy,dx),P,ic])}K.push(T&&T.temp?T:null)}const e=K.filter((T=>T&&!T.bati))
+if(e.length&&!mrDpHazir(e))return null
+mrHafIste(bek.filter((q=>!q[2])).sort(((p,q)=>p[0]-q[0])).map((q=>q[1])))
+return{la0:by/2,lo0:bx/2,by,bx,K,kn:5,orta:12,G:120,say,bek:bek.length,key:"B"+by+":"+bx+":"+K.map((T=>T?1:0)).join("")+":"+dateKey(new Date)+":"+(DZ.idx&&DZ.idx.gen||"")}}const dzFailVar=P=>{const n=dzTileName(P)
+return!n||!!(DZ.fail[n]&&Date.now()-DZ.fail[n]<dzFailMs(n))}
+const mrHafVar=P=>{const n=dzTileName(P)
+return n?DZ.tiles[n]||MR.haf[n]||null:null},mrHafBitti=P=>{const n=dzTileName(P)
+return!n||!!DZ.tiles[n]||MR.haf[n]!==undefined}
+async function mrHafOku(P){const n=dzTileName(P)
+if(!n||DZ.tiles[n]||MR.haf[n]!==undefined)return
+if(MR.hafP[n])return MR.hafP[n]
+return MR.hafP[n]=(async()=>{try{const r=await fetchT(DENIZ_BASE+n+".json?g="+encodeURIComponent(DZ.idx&&DZ.idx.gen||""),{},2e4)
+if(!r.ok){MR.haf[n]=null
+return}const j=await r.json(),o={reg:j.reg,lat:j.lat,lon:j.lon,haf:1};["temp","fr","frs","frc","chl"].forEach((k=>{if(j[k]){const B=Object.assign({},j[k])
+B.a=dzI16(B.d)
+delete B.d
+o[k]=B}}))
+if(j.bati){const B=Object.assign({},j.bati)
+B.za=dzI16(B.z)
+B.sa=dzI16(B.sl)
+delete B.z
+delete B.sl
+o.bati=B}MR.haf[n]=o}catch(e){MR.haf[n]=null
+setTimeout((()=>{if(MR.haf[n]===null)delete MR.haf[n]}),5*6e4)}})().finally((()=>{delete MR.hafP[n]}))}function mrHafIste(L){if(!L.length||MR.hafS)return
+MR.hafS=1
+const Q=L.slice(),is=async()=>{while(Q.length)await mrHafOku(Q.shift())}
+Promise.all([is(),is(),is()]).then((()=>{MR.hafS=0
+if(typeof bgnTaze==="function")bgnTaze()}))}const MR_DPR=[[0,650],[10,570],[20,492],[50,408],[100,338],[200,274],[500,210],[1e3,154],[2500,96]]
+function mrDpM(t){if(t>=650)return 1
+for(let i=1;i<MR_DPR.length;i++)if(t>=MR_DPR[i][1]){const[a,p]=MR_DPR[i-1],[b,q]=MR_DPR[i],x0=Math.log10(Math.max(1,a)),x1=Math.log10(b)
+return Math.pow(10,x0+(x1-x0)*(p-t)/(p-q))}return 2500}const mrDpAd=T=>dzKey(Math.floor(T.lat[0]*2+.001)/2,Math.floor(T.lon[0]*2+.001)/2)
+function mrDpHazir(L){const e=L.map(mrDpAd).filter((k=>MR.dp[k]===undefined))
+if(!e.length)return true
+Promise.all(e.map(mrDpOku)).then((()=>{MR.B=null
+if(typeof bgnTaze==="function")bgnTaze()}))
+return false}async function mrDpOku(k){if(MR.dp[k]!==undefined)return
+if(MR.dpP[k])return MR.dpP[k]
+const I=DZ.idx
+if(!I||!(I.regions||[]).some((r=>r.dl&&(r.dl.dp||[]).includes(k)))){MR.dp[k]=null
+return}return MR.dpP[k]=(async()=>{try{const r=await fetchT(DENIZ_BASE+"dp/"+k+".png?g="+encodeURIComponent(I.gen||""),{},12e3)
+if(!r.ok){MR.dp[k]=null
+return}const b=await r.blob()
+let im=null,u=""
+if(window.createImageBitmap)im=await createImageBitmap(b,{colorSpaceConversion:"none",premultiplyAlpha:"none"}).catch((()=>null))
+if(!im){u=URL.createObjectURL(b)
+im=new Image
+im.src=u
+await im.decode()}const W=im.width,H=im.height,cv=sbTuval(W,H),g=cv.getContext("2d",{willReadFrequently:true})
+g.drawImage(im,0,0)
+if(u)URL.revokeObjectURL(u)
+const D=g.getImageData(0,0,W,H).data,O=new Float32Array(14400),n=W/120
+for(let y=0;y<120;y++)for(let x=0;x<120;x++){let m=0,s=0
+for(let j=0;j<n;j++)for(let i=0;i<n;i++){const o=(((119-y)*n+j)*W+x*n+i)*4
+if(D[o+3]<128)continue
+s++
+m=Math.max(m,D[o]+D[o+1]+D[o+2])}const v=s?mrDpM(m):0
+O[y*120+x]=s*2>n*n||v>100?v:s?-1:0}MR.dp[k]=O}catch(e){MR.dp[k]=null}})().finally((()=>{delete MR.dpP[k]}))}const MR_DPN=[0,0]
+function mrDpZ(T,la,lo){const k=T._dp||(T._dp=mrDpAd(T)),D=MR.dp[k],a0=Math.floor(la*2+1e-9)/2,b0=Math.floor(lo*2+1e-9)/2,y=Math.min(119,Math.max(0,(la-a0)*240|0)),x=Math.min(119,Math.max(0,(lo-b0)*240|0)),v=D?D[y*120+x]:0
+if(v<0)return MR_DPN
+if(!v)return mrDerinSu(T,la,lo)?[400,0]:MR_DPN
+let e=0
+for(const[j,i]of[[2,0],[0,2],[-2,0],[0,-2]]){const p=y+j,q=x+i
+if(p<0||q<0||p>119||q>119)continue
+const u=D[p*120+q]
+if(u>0)e=Math.max(e,Math.abs(u-v)/(j?921:921*Math.cos(la*Math.PI/180)))}return[v,Math.atan(e)*57.3]}function mrDerinSu(T,la,lo){const B=T.temp,k=B.z.length-1
+if(B.z[k]<80)return false
+const ny=T.lat.length,nx=T.lon.length,y=Math.max(0,Math.min(ny-1,Math.round((la-T.lat[0])/(T.lat[1]-T.lat[0])))),x=Math.max(0,Math.min(nx-1,Math.round((lo-T.lon[0])/(T.lon[1]-T.lon[0]))))
+return B.a[(k*ny+y)*nx+x]!==-32768}const mrIcinde=(x,y,H)=>{let c=false
 for(let i=0,j=H.length-1;i<H.length;j=i++){const[a,b]=H[i],[p,q]=H[j]
 if(b>y!==q>y&&x<(p-a)*(y-b)/(q-b)+a)c=!c}return c}
 function mrKsIzgara(la0,lo0,w,h,G){const nw=Math.ceil(w/4)+2,nh=Math.ceil(h/4)+2,F=new Float32Array(nw*nh),K=new Uint8Array(w*h)
@@ -17268,10 +17330,10 @@ if(MR.su.has(key))return MR.su.get(key)
 if(MR.su.size>30)MR.su.clear()
 const koy=v=>{MR.su.set(key,v)
 return v}
-const T0=A.al.K[4],B0=T0.temp,n0=nowLoc(),gk=dateKey(new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()+gun,12)),gi=B=>B.dt>=864e5?dzDayI(B,gk):Math.round((Date.parse(gk+"T09:00:00Z")-B.t0)/B.dt),nz=B0.z.length
+const T0=A.T0,B0=T0.temp,n0=nowLoc(),gk=dateKey(new Date(n0.getFullYear(),n0.getMonth(),n0.getDate()+gun,12)),gi=B=>B.dt>=864e5?dzDayI(B,gk):Math.round((Date.parse(gk+"T09:00:00Z")-B.t0)/B.dt),nz=B0.z.length
 {const i=gi(B0)
 if(i<0||i>=B0.nt)return koy(null)}const sd=T0.lat.length>40?2:1,da=(T0.lat[1]-T0.lat[0])*sd,dl=(T0.lon[1]-T0.lon[0])*sd,j0=Math.floor((A.la0-T0.lat[0])/da)-1,j1=Math.ceil((A.la1-T0.lat[0])/da)+1,i0=Math.floor((A.lo0-T0.lon[0])/dl)-1,i1=Math.ceil((A.lo1-T0.lon[0])/dl)+1,W=i1-i0+1,H=j1-j0+1,V=Array.from({length:nz},(()=>new Float32Array(W*H).fill(NaN)))
-for(let j=0;j<H;j++)for(let i=0;i<W;i++){const la=T0.lat[0]+(j0+j)*da,lo=T0.lon[0]+(i0+i)*dl,ty=Math.floor((la-A.al.la0)*2+1e-6),tx=Math.floor((lo-A.al.lo0)*2+1e-6),T=ty>=0&&tx>=0&&ty<3&&tx<3?A.al.K[ty*3+tx]:null,B=T&&T.temp
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const la=T0.lat[0]+(j0+j)*da,lo=T0.lon[0]+(i0+i)*dl,T=mrDos(A,la,lo),B=T&&T.temp
 if(!B)continue
 const ti=gi(B)
 if(ti<0||ti>=B.nt)continue
@@ -17305,40 +17367,44 @@ let en=-1,t=NaN,d=a
 for(let i=0;i<=N;i++){const s=a+(b-a)*i/N,v=mrT(q,la,lo,s),f=env?tempFit(v,env)||0:.6
 if(f>en+.02){en=f
 t=v
-d=s}}return{f:Math.max(0,en),t,d}}function mrPuan(A,q,id,Zi,kiyi){const env=(calOf(id)||[])[1]||null,dr=spDepth(id,nowLoc().getMonth()+1)||(spById(id)||{}).depth||null,ac=mrAcik(id),dz=mrDuz(id),W=MR_AGIR[ac?"acik":"dip"],{w,h,U,E,T,KS,DS,km,G}=A,Z=Zi||A.Z,P=new Float32Array(w*h),g0=nowLoc(),t=new Date(g0.getFullYear(),g0.getMonth(),g0.getDate()+q.gun,12).getTime()
+d=s}}return{f:Math.max(0,en),t,d}}const mrTur=id=>{const ac=mrAcik(id)
+return{env:(calOf(id)||[])[1]||null,dr:spDepth(id,nowLoc().getMonth()+1)||(spById(id)||{}).depth||null,ac,dz:mrDuz(id),W:MR_AGIR[ac?"acik":"dip"],b:null}}
+function mrPuan(A,q,id,Zi,kiyi){const O=A.bg?bgnTur(id,A.km):mrTur(id),{env,dr,ac,dz,W,b}=O,{w,h,U,E,T,KS,DS,km,G}=A,Z=Zi||A.Z,P=new Float32Array(w*h),g0=nowLoc(),t=new Date(g0.getFullYear(),g0.getMonth(),g0.getDate()+q.gun,12).getTime()
 let mx=0,n=0
-const KY=kiyi?mrKiyi(A):null,es=mrEnsig(dr)
+const KY=kiyi?mrKiyi(A):null,es=b?b.es:mrEnsig(dr),red={n:0,t:0,d:0,ts:0}
 const chl=K=>K.chl&&Math.abs(t-K.chl.t0)<5.5*864e5?K.chl:null
 let cm=0,cn=0
 if(W.pl)for(let y=2;y<h;y+=5)for(let x=2;x<w;x+=5){if(!Z[y*w+x])continue
 const v=mrOku(A,chl,y,x)
 if(v!=null){cm+=v
 cn++}}cm=cn>5?cm/cn:null
-const fr=K=>K.frs&&t-K.frs.t0<4.5*864e5?K.frs:null
+const fr=K=>K.frs&&t-K.frs.t0<4.5*864e5?K.frs:null,B=b?bgnKenar(A,t,Z):null
 for(let y=0;y<h;y++){const la=A.la0+(y+.5)/G
 for(let x=0;x<w;x++){const i=y*w+x,z=Z[i]
 if(!(z>=es)||U[i]>km||KS&&KS[i]||DS&&DS[i]||KY&&!KY[i])continue
 if(Zi&&dr&&!ac&&(z<dr[0]-.5||z>dr[1]+Math.max(1,dr[1]*.06)))continue
-const df=mrDerin(z,dr,ac)
-if(df<.25)continue
-const lo=A.lo0+(x+.5)/G
+const df=b?b.df(z):mrDerin(z,dr,ac),lo=A.lo0+(x+.5)/G
+if(b){red.n++
+if(df<.1){red.d++
+continue}}else if(df<.25)continue
 let tf
 if(ac)tf=dr?mrKat(q,la,lo,z,dr,env).f:.6
 else{const v=mrT(q,la,lo,z)
 if(v!==v)continue
-tf=env?tempFit(v,env):.6}if(env&&tf<.2)continue
-const kn=mrK((E[i]-1.5)/6),tp=mrK(T[i]/(.22*z+3)),yp=dz?1-mrK((E[i]-.6)/4):Math.max(.78*kn,tp),g=mrOku(A,fr,y,x),fs=g?Math.min(1,g/NR_FRONT):0
+tf=env?tempFit(v,env):.6}if(env&&tf<.2){if(b){red.t++
+red.ts+=mrT(q,la,lo,Math.min(z,(dr[0]+dr[1])/2))}continue}const kn=mrK((E[i]-1.5)/6),tp=mrK(T[i]/(.22*z+3)),yp=dz?1-mrK((E[i]-.6)/4):Math.max(.78*kn,tp),g=mrOku(A,fr,y,x),fs=g?Math.min(1,g/NR_FRONT):b?B.fs(y,x):0
 let pl=.5
 if(W.pl&&cm!=null){const v=mrOku(A,chl,y,x)
-if(v!=null)pl=mrK(.5+(v-cm)*1.4)}const p=W.tf*tf+W.df*df+W.yp*yp+W.fs*fs+W.pl*pl+W.yk*(1-U[i]/km)
+if(v!=null)pl=mrK(.5+(v-cm)*1.4)}let p=W.tf*tf+W.df*df+W.yp*yp+W.fs*fs+W.pl*pl+W.yk*(1-U[i]/km)
+if(b)p+=W.cs*B.cs(y,x)+W.ke*b.ke(E[i],z)
 P[i]=p
 n++
-if(p>mx)mx=p}}return{P,mx,n,env,dr,ac,dz,cm}}function mrKiyi(A){if(A.KY)return A.KY
+if(p>mx)mx=p}}return{P,mx,n,env,dr,ac,dz,cm,W,b,B,red}}function mrKiyi(A){if(A.KY)return A.KY
 const{w,h,Z}=A,K=new Uint8Array(w*h)
 for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x
 if(!Z[i])continue
 for(let a=-1;a<=1&&!K[i];a++)for(let b=-1;b<=1;b++)if(!Z[i+a*w+b]){K[i]=1
-break}}return A.KY=K}function mrOku(A,al,y,x){const K=A.al.K[((y+A.y0)/120|0)*3+((x+A.x0)/120|0)],B=K&&al(K)
+break}}return A.KY=K}function mrOku(A,al,y,x){const K=A.al.K[((y+A.y0)/A.hn|0)*A.kn+((x+A.x0)/A.hn|0)],B=K&&al(K)
 if(!B)return null
 const r=Math.round((A.la0+(y+.5)/A.G-B.lat0)/B.dlat),c=Math.round((A.lo0+(x+.5)/A.G-B.lon0)/B.dlon)
 if(r<0||c<0||r>=B.ny||c>=B.nx)return null
@@ -17348,18 +17414,21 @@ for(let i=0;i<M.length;i++)M[i]=R.P[i]>0?1:0
 const a=sbBulan(R.P,1,1,w,h),m=sbBulan(M,1,1,w,h),S1=new Float32Array(w*h),ix=[]
 for(let i=0;i<M.length;i++)if(M[i]){S1[i]=.55*R.P[i]+.45*a[i]/m[i]-(m[i]<.5?.04:0)
 ix.push(i)}ix.sort(((p,r)=>S1[r]-S1[p]))
-const Y=[],ara=Math.max(1.4,km*.28),alt=ix.length?Math.max(.42,S1[ix[0]]*.72):1
+const Y=[],ara=A.bg?Math.max(3.5,km*.24):Math.max(1.4,km*.28),alt=ix.length?Math.max(.42,S1[ix[0]]*.72):1
 for(const i of ix){if(S1[i]<alt||Y.length>=say)break
 const y=i/w|0,x=i%w,c={lat:A.la0+(y+.5)/G,lon:A.lo0+(x+.5)/G}
-if(Y.some((o=>distKm(o,c)<ara)))continue
+if(Y.some((o=>distKm(o,c)<ara))||A.bg&&A.KS&&h2KsF(c.lat,c.lon)<0)continue
 Y.push(mrBilgi(A,q,R,id,c,i,S1[i]))}return Y}function mrBilgi(A,q,R,id,c,i,s){const w=A.w,y=i/w|0,x=i%w,z=A.Z[i],o={lat:c.lat,lon:c.lon,s,z,km:distKm(A.L,c),kenar:A.E[i],tepe:A.T[i]>.12*z+2?A.T[i]:0,duz:A.E[i]<1.2,ts:mrT(q,c.lat,c.lon,0)}
 const t0=nowLoc(),t=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+q.gun,12).getTime(),g=mrOku(A,(K=>K.frs&&t-K.frs.t0<4.5*864e5?K.frs:null),y,x),v=R.cm==null?null:mrOku(A,(K=>K.chl&&Math.abs(t-K.chl.t0)<5.5*864e5?K.chl:null),y,x)
 o.g=g||0
 o.yem=v==null?0:v-R.cm
-if(R.ac){const B=mrAcikBant(q,o,R,id)
+if(R.b){o.egim=A.E[i]
+o.fs=g?Math.min(1,g/NR_FRONT):R.B.fs(y,x)
+o.cs=R.B.cs(y,x)}if(R.ac){const B=mrAcikBant(q,o,R,id)
 o.bant=B.D
 o.t=B.t
-o.tf=B.f}else{const D=[]
+o.tf=B.f
+o.tam=B.tam}else{const D=[]
 for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){const a=y+j,b=x+k
 if(a<0||b<0||a>=A.h||b>=w||j*j+k*k>5)continue
 const n=a*w+b
@@ -17374,7 +17443,8 @@ if(dr){a=Math.max(a,Math.min(dr[0],z))
 b=Math.min(b,Math.max(dr[1],z))}const en=Math.max(4,z*.12)
 if(b-a<en){const o=Math.max(en/2,Math.min(z,(a+b)/2))
 a=Math.max(0,o-en/2)
-b=o+en/2}return[a,b]}function mrAcikBant(q,o,R,id){const dr=R.dr||[0,30],a=Math.min(dr[0],Math.max(0,o.z-2)),b=Math.max(a+2,Math.min(dr[1],o.z,Math.max(110,dr[0]+10))),N=40,F=[]
+b=o+en/2}return[a,b]}function mrAcikBant(q,o,R,id){if(R.b){const B=R.b.bant(q,o,R)
+if(B)return B}const dr=R.dr||[0,30],a=Math.min(dr[0],Math.max(0,o.z-2)),b=Math.max(a+2,Math.min(dr[1],o.z,Math.max(110,dr[0]+10))),N=40,F=[]
 let mx=0
 for(let i=0;i<=N;i++){const s=a+(b-a)*i/N,t=mrT(q,o.lat,o.lon,s),f=R.env?tempFit(t,R.env)||0:1
 F.push([s,f,t])
@@ -17387,15 +17457,16 @@ let[p,r]=en||[a,b]
 if(r-p<5){p=Math.max(a,p-2.5)
 r=Math.min(b,r+2.5)}const S0=r-p>16?ktmSinir(mrProfil(q,o.lat,o.lon)):null
 if(S0&&S0.yon<0&&S0.z>p+4&&S0.z<r+12){p=Math.max(p,S0.z-15)
-r=Math.min(r,Math.max(S0.z+4,p+6))}return{D:[p,r],f:R.env?mx:.6,t:mrT(q,o.lat,o.lon,(p+r)/2)}}function mrAra(L,id,gun,km){if(!L||!id||!spById(id))return null
-if(typeof TAD!=="undefined"&&!TAD.v&&!MR.tad&&L.lat>39.7&&L.lat<41.6&&L.lon>25.8&&L.lon<30.2){MR.tad=1
+r=Math.min(r,Math.max(S0.z+4,p+6))}return{D:[p,r],f:R.env?mx:.6,t:mrT(q,o.lat,o.lon,(p+r)/2)}}function mrAra(L,id,gun,km,bg){if(!L||!id||!(bg?bgSp(id):spById(id)))return null
+const tp=bg?km/80:0
+if(typeof TAD!=="undefined"&&!TAD.v&&!MR.tad&&L.lat>39.7-tp&&L.lat<41.6+tp&&L.lon>25.8-tp&&L.lon<30.2+tp){MR.tad=1
 tadYukle().then((v=>{if(!v){MR.tad=0
-return}MR.A=null
+return}MR.A=MR.B=null
 MR.R.clear()
 MR.su.clear()
-mrYenile()}))}const A=mrAlan(L,km||nrKm())
+mrYenile()}))}const A=mrAlan(L,km||nrKm(),bg)
 if(!A)return null
-const ky=modeNow()==="kiyi"?1:0,key=A.key+"|"+id+"|"+(gun||0)+"|"+ky
+const ky=!bg&&modeNow()==="kiyi"?1:0,key=A.key+"|"+id+"|"+(gun||0)+"|"+ky
 let X=MR.R.get(key)
 if(X)return X
 const q=mrSu(A,gun||0)
@@ -17403,7 +17474,8 @@ if(!q)return null
 if(MR.R.size>26)MR.R.clear()
 const R=mrPuan(A,q,id,null,ky),Y=mrYerler(A,q,R,id,NR_SAY+3)
 X={key,id,ky,gun:gun||0,A,q,R,Y:Y.slice(0,NR_SAY),ek:Y.slice(NR_SAY),ince:0}
-MR.R.set(key,X)
+if(bg){X.bg=1
+X.ad=bgnAd(id)}MR.R.set(key,X)
 return X}function mrBfHazir(L,km){const ky=110.57,kx=Math.cos(L.lat*Math.PI/180)*111.32,ks=[]
 for(let a=Math.floor((L.lat-km/ky)*10+1e-6);a<=Math.floor((L.lat+km/ky)*10);a++)for(let b=Math.floor((L.lon-km/kx)*10+1e-6);b<=Math.floor((L.lon+km/kx)*10);b++){const k=dzKey(a/10,b/10)
 if(!INC.t[k]&&!BF.t[k]&&MR.bf[k]===undefined)ks.push(k)}if(!ks.length)return true
@@ -17471,7 +17543,7 @@ D[j*n+i]=v
 if(v>0)su++}const TH=mrCevre(z).map((k=>MR.th[k])).filter(Boolean)
 if(su<30){if(TH.length&&mrEngel(z.lat,z.lon,TH,A.kx))return-1
 z.kesit=mrKesitDuz(z)
-return 0}const W=MR_AGIR[R.ac?"acik":"dip"],ks=A.KS&&typeof h2KsF==="function",es=mrEnsig(R.dr)
+return 0}const W=R.W,b=R.b,ks=A.KS&&typeof h2KsF==="function",es=b?b.es:mrEnsig(R.dr)
 let en=-1,ei=-1
 const egim=i=>{const y=i/n|0,x=i%n
 let e=0
@@ -17489,8 +17561,8 @@ for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const v=y+a>=0&&y+a<n&&x+b>=0&&x+b<
 if(v>0&&Math.abs(v-D[i])>30)return true}return false}
 for(let i=0;i<D.length;i++){const v=D[i]
 if(!(v>=es)||ucurum(i))continue
-const df=mrDerin(v,R.dr,R.ac)
-if(df<.25||R.dr&&!R.ac&&(v<R.dr[0]||v>R.dr[1]))continue
+const df=b?b.df(v):mrDerin(v,R.dr,R.ac)
+if(df<(b?.1:.25)||R.dr&&!R.ac&&(v<R.dr[0]||v>R.dr[1]))continue
 const r=Math.hypot((i/n|0)-N,i%n-N)*st
 if(r>860||X.ky&&!kiyida(i))continue
 if(TH.length&&mrEngel(z.lat+((i/n|0)-N)*st*my,z.lon+(i%n-N)*st*mx,TH,A.kx))continue
@@ -17498,8 +17570,9 @@ let tf=z.tf
 if(!R.ac&&R.env)tf=tempFit(mrT(q,z.lat,z.lon,v),R.env)
 const e=egim(i),t=tepe(i),yp=R.dz?1-mrK((e-.6)/5):Math.max(.78*mrK((e-2)/9),mrK(t/(.15*v+2)))
 P[i]=W.tf*tf+W.df*df+W.yp*1.15*yp+.1*(1-r/900)
+if(b)P[i]+=W.ke*b.ke(e,v)
 if(P[i]>en){en=P[i]
-ei=i}}if(ei<0)return-1
+ei=i}}if(ei<0||b&&b.df(D[ei])<.3)return-1
 let bi=ei,bp=-1
 for(let i=0;i<P.length;i++){if(P[i]<en-.06)continue
 const y=i/n|0,x=i%n
@@ -17520,7 +17593,8 @@ z.duz=z.kenar<1.5
 if(R.ac){const B=mrAcikBant(q,z,R,X.id)
 z.bant=B.D
 z.t=B.t
-z.tf=B.f}else{const B=[]
+z.tf=B.f
+z.tam=B.tam}else{const B=[]
 for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const a=Y2+j,b=X2+i
 if(a<0||b<0||a>=n||b>=n||j*j+i*i>36)continue
 const u=a*n+b
@@ -17545,8 +17619,12 @@ const kx=Math.cos(P.lat*Math.PI/180)*111.32,o=[]
 for(const a of MR.ad){const dy=(a[1]-P.lat)*110.57
 if(dy>km||dy<-km)continue
 const d=Math.hypot(dy,(a[0]-P.lon)*kx)
-if(d<=km)o.push({ad:a[3].split(";")[0].replace(/ *\(.*\)$/,""),t:a[2],d,s:d*(MR_AD_K[a[2]]||2),lat:a[1],lon:a[0]})}return o.sort(((a,b)=>a.s-b.s))}function mrAdla(L,Y,ky){const var0=new Set
-Y.forEach((z=>{const O=mrAdlar(z,6.5),en=O[0],q=O.find((o=>!var0.has(o.ad)&&(o===en||o.s<=Math.max(2.2,en.s*1.7))))||en
+if(d<=km)o.push({ad:a[3].split(";")[0].replace(/ *\(.*\)$/,""),t:a[2],d,s:d*(MR_AD_K[a[2]]||2),lat:a[1],lon:a[0]})}return o.sort(((a,b)=>a.s-b.s))}const mrYunan=o=>typeof h2KsD==="function"&&ksIn(o)&&h2KsD("gr",o.lat,o.lon,14)<h2KsD("tr",o.lat,o.lon,14)
+function mrAdla(L,Y,ky,uz){const var0=new Set
+Y.forEach((z=>{let O=mrAdlar(z,uz||6.5)
+if(uz){const T=O.filter((o=>!mrYunan(o)))
+if(T.length)O=T}z.adsiz=0
+const en=O[0],q=O.find((o=>!var0.has(o.ad)&&(o===en||o.s<=Math.max(2.2,en.s*1.7))))||en
 z.uzak=nrNm(z.km)+" nm "+dir8(nrBear(L,z))
 if(!q){z.ad=TX("{0} yönünde {1} nm",mrYonAd(nrBear(L,z)),nrNm(z.km))
 z.adsiz=1
@@ -17556,7 +17634,7 @@ z.ad=ky?TX("{0} kıyısı",q.ad):/k[öo]rfez|bo[gğ]az|gulf|strait|channel/i.tes
 if(!tek){const y=mrYonAd(nrBear(q,z))
 z.ad+=", "+(lang()==="de"?y:y.toLocaleLowerCase(UPL()))}}))
 return Y}const MR_YON=["Kuzey","Kuzeydoğu","Doğu","Güneydoğu","Güney","Güneybatı","Batı","Kuzeybatı"],mrYonAd=d=>TX(MR_YON[Math.round(d/45)%8])
-const mrBant=z=>ktmAra(z.bant)
+const mrBant=z=>z.tam?Math.round(z.bant[0])+"–⁠"+Math.round(z.bant[1]):ktmAra(z.bant)
 const MR_SU=[[0,[18,52,104]],[.35,[27,100,166]],[.7,[42,158,198]],[1,[128,220,210]]]
 const mrLut=(()=>{const L=new Uint8Array(256*3)
 for(let i=0;i<256;i++){const t=i/255
@@ -17578,12 +17656,12 @@ let lo=S0[Math.floor(S0.length*.02)],hi=S0[Math.ceil(S0.length*.98)-1]
 const lo0=lo,hi0=hi
 if(hi-lo<.4){const o=(hi+lo)/2
 lo=o-.2
-hi=o+.2}return X.isi={lo,hi,lo0,hi0}}async function mrKara(K,nx,ny){const key=[K.la0,K.lo0,K.la1,K.lo1].map((v=>v.toFixed(4))).join()+"|"+nx
+hi=o+.2}return X.isi={lo,hi,lo0,hi0}}async function mrKara(K,nx,ny,yarim){const key=[K.la0,K.lo0,K.la1,K.lo1].map((v=>v.toFixed(4))).join()+"|"+nx
 if(MR.kara.has(key))return MR.kara.get(key)
 if(typeof dhVeri!=="function")return null
 MR.dv=MR.dv||dhVeri(DENIZ_BASE)
 let G=null
-try{G=await MR.dv.izgara(K.la0,K.lo0,K.la1,K.lo1,nx,ny,64)}catch(e){}if(G){if(MR.kara.size>5)MR.kara.delete(MR.kara.keys().next().value)
+try{G=await MR.dv.izgara(K.la0,K.lo0,K.la1,K.lo1,nx,ny,64,yarim)}catch(e){}if(G){if(MR.kara.size>5)MR.kara.delete(MR.kara.keys().next().value)
 MR.kara.set(key,G)}return G}function mrCiz(cv,X,kara){const W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(2.5,window.devicePixelRatio||1)
 if(!W||!H)return
 if(cv.width!==Math.round(W*dp)||cv.height!==Math.round(H*dp)){cv.width=Math.round(W*dp)
@@ -17597,7 +17675,8 @@ const res=(w,h,f)=>{const c=sbTuval(w,h),g=c.getContext("2d"),I=g.createImageDat
 f(I.data)
 g.putImageData(I,0,0)
 return c},al=A.al
-if(isi){const w=Math.ceil(W/4),h=Math.ceil(H/4),sp=isi.hi-isi.lo
+if(X.kat)bgnZemin(x,X,K,W,H,res)
+else if(isi){const w=Math.ceil(W/4),h=Math.ceil(H/4),sp=isi.hi-isi.lo
 x.drawImage(res(w,h,(d=>{for(let j=0,o=0;j<h;j++){const la=K.la1-(j+.5)/h*(K.la1-K.la0)
 for(let i=0;i<w;i++,o+=4){const lo=K.lo0+(i+.5)/w*(K.lo1-K.lo0),v=mrT(q,la,lo,0)
 if(v!==v)continue
@@ -17613,7 +17692,7 @@ x.rect(0,0,W,H)
 x.arc(cx,cy,r,0,6.2832,true)
 x.fill("evenodd")
 const P=X.boya||R.P,amp=mrK(.35+(R.mx-.5)/.3),t1=R.mx-.03,t0=Math.max(.42,R.mx-.26)
-if(R.mx>0){const F=new Float32Array(A.w*A.h)
+if(R.mx>0&&!X.kat){const F=new Float32Array(A.w*A.h)
 for(let i=0;i<F.length;i++)F[i]=P[i]>t0?sbYum((P[i]-t0)/(t1-t0)):0
 const B=sbBulan(F,1,1,A.w,A.h)
 x.drawImage(res(A.w,A.h,(d=>{for(let j=0;j<A.h;j++)for(let i=0;i<A.w;i++){const v=B[j*A.w+i]
@@ -17632,7 +17711,7 @@ const nx=kara?kara.nx:A.w,ny=kara?kara.ny:A.h,M=new Float32Array(nx*ny)
 if(kara)for(let i=0;i<M.length;i++){let v=kara.G[i]
 if(v===3){const la=K.la1-((i/nx|0)+.5)/ny*(K.la1-K.la0),lo=K.lo0+(i%nx+.5)/nx*(K.lo1-K.lo0)
 v=(A.bz?mrZ(la,lo)>=0:mrTaban(A,la,lo))?0:1}M[i]=v?1:0}else for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)M[(ny-1-j)*nx+i]=A.Z[j*nx+i]?0:1
-const B=sbBulan(M,1,1,nx,ny),c=res(nx,ny,(d=>{for(let i=0,o=0;i<B.length;i++,o+=4){const v=B[i]
+const B=sbBulan(M,X.bg&&A.km>30?2:1,1,nx,ny),c=res(nx,ny,(d=>{for(let i=0,o=0;i<B.length;i++,o+=4){const v=B[i]
 if(v<.22)continue
 const a=mrK((v-.22)/.4),ky=v<.86?1-Math.abs(v-.56)/.34:0,s=mrK(ky)*.85,g=(i/nx|0)/ny
 d[o]=30-8*g+s*126
@@ -17656,8 +17735,8 @@ x.fill()
 x.beginPath()
 x.arc(cx,cy,4,0,6.2832)
 x.fillStyle="#fff"
-x.fill()}function mrTaban(A,la,lo){const y=Math.floor((la-A.al.la0)*2),x=Math.floor((lo-A.al.lo0)*2),T=y>=0&&x>=0&&y<3&&x<3?A.al.K[y*3+x]:null,B=T&&T.bati
-if(!B)return true
+x.fill()}function mrTaban(A,la,lo){const y=Math.floor((la-A.al.la0)*2),x=Math.floor((lo-A.al.lo0)*2),kn=A.kn,T=y>=0&&x>=0&&y<A.al.K.length/kn&&x<kn?A.al.K[y*kn+x]:null,B=T&&T.bati
+if(!B)return A.bg&&T?mrDpZ(T,la,lo)[0]>0:true
 const r=Math.round((la-B.lat0)/B.d),c=Math.round((lo-B.lon0)/B.d)
 return!(r>=0&&c>=0&&r<B.ny&&c<B.nx)||B.za[r*B.nx+c]!==-32768}function mrAdYaz(x,X,K){if(!MR.ad)return
 const D=X.kut||[],O=mrAdlar(X.A.L,X.A.km*1.25).map((o=>Object.assign(o,{o:{s:0,t:1,a:2,b:3,k:4,c:6,v:5,y:3,g:9,m:9}[o.t]+o.d/X.A.km}))).sort(((a,b)=>a.o-b.o)),K0=D.slice(),boy=K.W<420?10.5:12
@@ -17680,8 +17759,8 @@ const h=N.map((n=>{const t=mrBant(n.z)+" m",w=t.length*7.3+17,bh=11.5,A=[["sag",
 if(s)kut.push(s.slice(1))
 return'<button type="button" class="mr-n n'+(n.i+1)+(n.i===sec?" on":"")+(s?" "+s[0]:" yok")+'" style="left:'+(n.x/W*100).toFixed(2)+"%;top:"+(n.y/H*100).toFixed(2)+'%" data-mr="yer" data-v="'+n.i+'" aria-pressed="'+(n.i===sec)+'" aria-label="'+esc(n.i+1+": "+capFirst(n.z.ad)+", "+t)+'"><i>'+(n.i+1)+"</i><b>"+esc(t)+"</b></button>"})).join("")
 X.kut=kut
-return h}function mrHaritaHtml(X,sec,sinif){const isi=mrAralik(X),nm=X.A.km<=5?1:X.A.km<=10?2:5
-return'<div class="mr-h'+(sinif?" "+sinif:"")+'" data-mr="harita"><canvas class="mr-cv" role="img" aria-label="'+esc(TX("Mera haritası: altın renkli su {0} için uygun, numaralar en iyi yerler",blrAd(X.id)))+'"></canvas><div class="mr-ns" data-sec="'+sec+'"></div><span class="mr-kz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l5.500 15L12 15l-5.500 3z"/></svg>'+HEM()[0]+"</span>"+'<span class="mr-ol" data-nm="'+nm+'"><i></i>'+nm+" nm</span>"+(isi?'<span class="mr-is'+(isi.hi0-isi.lo0<.15?" tek":"")+'" title="'+esc(TX("Yüzey suyu"))+'"><small>'+esc(tempTxt(isi.lo0,1).replace(/ .*$/,""))+"°</small>"+(isi.hi0-isi.lo0<.15?"":"<i></i><small>"+esc(tempTxt(isi.hi0,1).replace(/ .*$/,""))+"°</small>")+"</span>":"")+"</div>"}function mrHaritaKur(kok,X){const h=kok&&kok.querySelector(".mr-h"),cv=h&&h.querySelector(".mr-cv")
+return h}function mrHaritaHtml(X,sec,sinif){const isi=mrAralik(X),nm=X.A.km<=5?1:X.A.km<=10?2:X.A.km<=30?5:10
+return'<div class="mr-h'+(sinif?" "+sinif:"")+'" data-mr="harita"><canvas class="mr-cv" role="img" aria-label="'+esc(TX("Mera haritası: altın renkli su {0} için uygun, numaralar en iyi yerler",X.ad||blrAd(X.id)))+'"></canvas><div class="mr-ns" data-sec="'+sec+'"></div><span class="mr-kz" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l5.500 15L12 15l-5.500 3z"/></svg>'+HEM()[0]+"</span>"+'<span class="mr-ol" data-nm="'+nm+'"><i></i>'+nm+" nm</span>"+(X.kat==="chl"?bgnOlcek(X):isi?'<span class="mr-is'+(isi.hi0-isi.lo0<.15?" tek":"")+(X.kat?" "+X.kat:"")+'" title="'+esc(TX("Yüzey suyu"))+'"><small>'+esc(tempTxt(isi.lo0,1).replace(/ .*$/,""))+"°</small>"+(isi.hi0-isi.lo0<.15?"":"<i></i><small>"+esc(tempTxt(isi.hi0,1).replace(/ .*$/,""))+"°</small>")+"</span>":"")+"</div>"}function mrHaritaKur(kok,X){const h=kok&&kok.querySelector(".mr-h"),cv=h&&h.querySelector(".mr-cv")
 if(!cv||!X)return
 const W=h.clientWidth,H=h.clientHeight
 if(!W)return
@@ -17689,14 +17768,14 @@ const ns=h.querySelector(".mr-ns"),sec=+ns.dataset.sec
 ns.innerHTML=mrNumara(X,W,H,sec)
 const ol=h.querySelector(".mr-ol"),K=mrKutu(X.A.L,X.A.km,W,H)
 if(ol)ol.firstElementChild.style.width=(+ol.dataset.nm*1.852*K.px).toFixed(1)+"px"
-const nx=Math.min(900,Math.round(W*1.7)),ny=Math.round(nx*H/W),key=X.key+"|"+X.ince+"|"+W+"x"+H
+const nx=Math.min(900,Math.round(W*1.7)),ny=Math.round(nx*H/W),key=X.key+"|"+X.ince+"|"+W+"x"+H+(X.kat?"|"+X.kat:"")
 h._x=key
 const ciz=G=>{if(h._x===key&&cv.isConnected)mrCiz(cv,X,G?{G,nx,ny}:null)},on=[K.la0,K.lo0,K.la1,K.lo1].map((v=>v.toFixed(4))).join()+"|"+nx,hz=MR.kara.get(on)
 if(hz){ciz(hz)
-if(!MR.ad)mrAdYukle().then((a=>{if(a){mrAdla(X.A.L,X.Y,X.ky)
+if(!MR.ad)mrAdYukle().then((a=>{if(a){mrAdla(X.A.L,X.Y,X.ky,X.bg&&BGN_AD)
 ciz(hz)}}))
 return}ciz(null)
-Promise.all([mrKara(K,nx,ny),mrAdYukle()]).then((([G])=>ciz(G)))}function mrDerinlikler(A){const{w,h,G}=A,Z=Float32Array.from(A.Z),ka=Math.floor(A.la0*10+1e-6),kb=Math.floor(A.la1*10-1e-6),kc=Math.floor(A.lo0*10+1e-6),kd=Math.floor(A.lo1*10-1e-6),KN=kd-kc+1,KI=[],KB=[]
+Promise.all([mrKara(K,nx,ny,!!X.bg),mrAdYukle()]).then((([G])=>ciz(G)))}function mrDerinlikler(A){const{w,h,G}=A,Z=Float32Array.from(A.Z),ka=Math.floor(A.la0*10+1e-6),kb=Math.floor(A.la1*10-1e-6),kc=Math.floor(A.lo0*10+1e-6),kd=Math.floor(A.lo1*10-1e-6),KN=kd-kc+1,KI=[],KB=[]
 let karo=0
 for(let a=ka;a<=kb;a++)for(let b=kc;b<=kd;b++){const k=dzKey(a/10,b/10),i=INC.t[k]||null,f=BF.t[k]||MR.bf[k]||null
 KI.push(i)
@@ -17712,7 +17791,7 @@ if(u!==INC_NA)v=u>0?u/10:-1}if(!v&&F){const u=F[Math.min(95,fy*96|0)*96+Math.min
 v=u===-32768?-1:u/10}if(v>.5)Z[i]=v
 else if(v<0)Z[i]=0}}return{Z,karo}}function mrBoyaTaze(X){const D=mrDerinlikler(X.A)
 if(D.karo&&X.boyaN!==D.karo){X.boya=mrPuan(X.A,X.q,X.id,D.Z,X.ky).P
-X.boyaN=D.karo}return X.boya||X.R.P}function mrCumle(X,z){const ad=blrAd(X.id),g=X.gun,b="",d=new Date(nowLoc().getTime()+g*864e5),t=g===0?TX("{0} bugün: {1}, {2} m",ad,z.ad,b):g===1?TX("{0} yarın: {1}, {2} m",ad,z.ad,b):TX("{0}, {1}: {2}, {3} m",ad,TX(DOWL[d.getDay()]),z.ad,b)
+X.boyaN=D.karo}return X.boya||X.R.P}function mrCumle(X,z){const ad=X.ad||blrAd(X.id),g=X.gun,b="",d=new Date(nowLoc().getTime()+g*864e5),t=X.R.b&&X.R.b.gece?TX("{0} bu gece: {1}, {2} m",ad,z.ad,b):g===0?TX("{0} bugün: {1}, {2} m",ad,z.ad,b):g===1?TX("{0} yarın: {1}, {2} m",ad,z.ad,b):TX("{0}, {1}: {2}, {3} m",ad,TX(DOWL[d.getDay()]),z.ad,b)
 return esc(t).replace(new RegExp(b+"(\\s*)m"),(()=>"<em>"+esc(mrBant(z))+" m</em>"))}function mrNeden(X,z){const R=X.R,e=R.env,t=tempTxt(z.t,1),L=[]
 if(z.t===z.t&&z.t!=null){const u=!e?"{0}":z.tf>=.99?"{0}, tam sevdiği sıcaklık":z.tf>=.55?"{0}, sevdiği sıcaklığa yakın":z.t<e[1]?"{0}, onun için serin":"{0}, onun için sıcak"
 L.push(TX(R.ac?"O derinlikte su {0}.":"Dipte su {0}.",TX(u,t)))}if(z.tepe)L.push(TX("Dipte bir tepe var, çevresinden {0} m sığ.",Math.round(z.tepe)))
@@ -17765,13 +17844,15 @@ return}MR.io=new IntersectionObserver((E=>{if(!E.some((e=>e.isIntersecting)))ret
 MR.io.disconnect()
 MR.io=null
 kur()}),{rootMargin:"500px 0px"})
-MR.io.observe(hr)}function mrYenile(){if(ui.view==="katman"){KTM._im=""
+MR.io.observe(hr)}function mrYenile(){if(typeof bgnTaze==="function")bgnTaze()
+if(ui.view==="katman"){KTM._im=""
 renderKatman()}else if(cizGerek(ui.view||"bugun").has("rapor"))renderNerede()
 else KIRLI.add("rapor")
 if(typeof H2!=="undefined"&&H2.map&&H2.open&&h2Cfg().nerede)h2NeredeCiz()}document.addEventListener("click",(e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-mr]")
 if(!t||!S)return
 const k=t.dataset.mr,v=t.dataset.v,sayfa=!!t.closest("#v-katman")
-if(k==="balik"){mrSec(v)
+if(t.closest("[data-byrk]")){bgnTik(t,k,v)
+return}if(k==="balik"){mrSec(v)
 mrYenile()}else if(k==="km"){mrKmSec(v)
 mrYenile()}else if(k==="yer"){if(sayfa){MR.yer=+v
 renderKatman()}else{ktmAc(ui.nrSp)
@@ -17821,100 +17902,236 @@ if(v===undefined){const g=ksDist(N.gr,c.lat,c.lon)
 v=g<=KS_NM+KS_PAD&&g<ksDist(N.tr,c.lat,c.lon)+KS_PAD
 KS_C.set(k,v)}c.gr=v
 if(v)n++}))
-return{n}}function ksSvg(cells,X,Y,cw,ch,idx){const G=cells.filter((c=>c.gr))
-if(!G.length)return""
-const on=new Map(cells.map((c=>[idx(c).join(":"),!!c.gr])))
-let s=G.map((c=>'<rect x="'+(X(c.lon)-cw/2).toFixed(1)+'" y="'+(Y(c.lat)-ch/2).toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" fill="#0A1726" fill-opacity=".4"/>')).join(""),p=""
-G.forEach((c=>{const[i,j]=idx(c),x0=X(c.lon)-cw/2,y0=Y(c.lat)-ch/2
-if(on.get(i+":"+(j-1))===false)p+="M"+x0.toFixed(1)+" "+y0.toFixed(1)+"h"+cw.toFixed(1)
-if(on.get(i+":"+(j+1))===false)p+="M"+x0.toFixed(1)+" "+(y0+ch).toFixed(1)+"h"+cw.toFixed(1)
-if(on.get(i-1+":"+j)===false)p+="M"+x0.toFixed(1)+" "+y0.toFixed(1)+"v"+ch.toFixed(1)
-if(on.get(i+1+":"+j)===false)p+="M"+(x0+cw).toFixed(1)+" "+y0.toFixed(1)+"v"+ch.toFixed(1)}))
-return s+(p?'<path d="'+p+'" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.5" fill="none"/>':"")}const BGN_PREF={orkinos:[15,27,80,1500,1],kilic:[14,30,300,2500,1],sarikuyruk:[18,26,20,120,0],akya:[17,26,3,60,0],lambuka:[21,29,100,2e3,1],beyazorkinos:[15,21,150,2e3,1],yazili:[20,27,20,400,1],mizrak:[16,30,150,2e3,1],mako:[17,22,100,2e3,1],giantbluefin:[10,22,40,1500,1],yellowfin:[20,28,100,2500,1],swordfish:[14,30,300,2500,1],bluemarlin:[22,30,200,3e3,1],sailfish:[21,28,30,300,1],mahi:[21,29,100,2e3,1],wahoo:[21,28,80,1500,1],kingfish:[20,28,10,80,0],cobia:[20,28,5,80,0],thresher:[14,20,80,1e3,1],tiger:[22,30,10,300,0]}
+return{n}}const BGN_PREF={orkinos:[15,27,80,1500,1],kilic:[14,30,300,2500,1],sarikuyruk:[18,26,20,120,0],akya:[17,26,3,60,0],lambuka:[21,29,100,2e3,1],beyazorkinos:[15,21,150,2e3,1],yazili:[20,27,20,400,1],mizrak:[16,30,150,2e3,1],mako:[17,22,100,2e3,1],giantbluefin:[10,22,40,1500,1],yellowfin:[20,28,100,2500,1],swordfish:[14,30,300,2500,1],bluemarlin:[22,30,200,3e3,1],sailfish:[21,28,30,300,1],mahi:[21,29,100,2e3,1],wahoo:[21,28,80,1500,1],kingfish:[20,28,10,80,0],cobia:[20,28,5,80,0],thresher:[14,20,80,1e3,1],tiger:[22,30,10,300,0]}
+const BGN_AGIR={acik:{tf:.22,df:.16,yp:0,fs:.2,cs:.11,ke:.13,pl:.06,yk:.12},yapi:{tf:.22,df:.2,yp:.26,fs:.07,cs:.03,ke:.07,pl:.03,yk:.12}},BGN_YK={15:.12,30:.08,50:.05,80:.03}
 const BGN_KMS=[15,30,50,80],bgnKm=()=>BGN_KMS.includes(S.settings.bgnKm)?S.settings.bgnKm:30
-const BGN_EDGE=4
-let BGN_TEST=null
+const BGN_EDGE=4,BGN_CHL=.04,BGN_MOD=.06,BGN_AD=14
+const BGN={X:null,k:"",k0:"",at:0,bos:0,yer:0,kat:"",ana:"",t:0,sira:0,io:null,kay:0}
 function bgnPref(id){const p=BGN_PREF[id]
 if(p)return p
 const sp=bgSp(id),c=sp&&sp[8]&&typeof calOf==="function"?calOf(sp[8]):null,e=c&&c[1]
-return e&&e[1]!=null?[e[1],e[2],30,1e3,1]:[17,25,50,1500,1]}function bgnChlFront(c){if(c.tc!=null)return c.tc
-try{const T=dzTile(c),B=T&&T.frc
-if(!B||Date.now()-B.t0>4.5*864e5)return null
-const y=Math.round((c.lat-B.lat0)/B.dlat),x=Math.round((c.lon-B.lon0)/B.dlon)
-if(y<0||x<0||y>=B.ny||x>=B.nx)return null
-const v=B.a[y*B.nx+x]
-return v===-32768?null:v*B.s}catch(e){return null}}function bgnZones(L,id,D){const[t0,t1,d0,d1,off]=bgnPref(id),R=bgnKm(),mid=(t0+t1)/2
-const tfit=t=>t>=t0&&t<=t1?1:Math.max(0,1-Math.min(Math.abs(t-t0),Math.abs(t-t1))/3)
-const sc=D.cells.map((c=>{const km=distKm(L,c)
-if(km>R||c.gr)return null
-let dep=c.td!=null?c.td:null,edge=c.te||0
-if(c.td==null)try{const b=denizBati(c)
-if(b&&Math.abs(b.z)>.5){dep=Math.abs(b.z)
-edge=b.edge||0}}catch(e){}if(dep!=null&&dep<3)return null
-const tf=tfit(c.t),fs=c.g?Math.min(1,c.g/NR_FRONT):0,cg=bgnChlFront(c),cs=cg?Math.min(1,cg/.04):0
-const df=dep==null?.4:dep>=d0&&dep<=d1?1:Math.max(0,1-Math.min(Math.abs(dep-d0),Math.abs(dep-d1))/Math.max(30,d0))
-const es=Math.min(1,edge/BGN_EDGE)*(off?1:.7)
-return Object.assign({},c,{km,tf,fs,cg,cs,dep,edge,df,es,s:.28*tf+.24*fs+.14*cs+.16*df+.12*es+.06*(1-km/R)})})).filter(Boolean).filter((c=>c.tf>0&&!(c.dep!=null&&c.df<.1))).sort(((a,b)=>b.s-a.s))
-const out=[],gap=Math.max(5,R/6)
-for(const c of sc){if(out.some((o=>distKm(o,c)<gap)))continue
-out.push(c)
-if(out.length===NR_SAY)break}out.forEach((z=>{try{const cu=denizCurAt(z,0)
-if(cu)z.cur=cu}catch(e){}}))
-return{zones:out,pref:[t0,t1,d0,d1,off],mid}}function bgnWhy(z,P){const[t0,t1,d0,d1]=P
-return[TX("su {0}",tempTxt(z.t,true))+(z.tf>=.99?TX(" (türün aralığında)"):z.tf>=.5?TX(" (aralığa yakın)"):TX(" (aralık dışı)")),z.fs>=1?TX("belirgin sıcaklık kırılması ({0} °C/km)",fmtNum(z.g,2)):z.fs>=.5?TX("hafif sıcaklık kırılması"):"",z.cs>=.5?TX("klorofil kenarı (verimli suyla berrak suyun sınırı)"):"",z.dep!=null?TX("derinlik ≈ {0} m",Math.round(z.dep))+(z.df>=.99?TX(" (türün sevdiği derinlik)"):TX(" (tür {0}–{1} m sever)",d0,d1)):"",z.edge>=BGN_EDGE?TX("şelf kenarı ya da kanyon duvarı (eğim {0}°)",Math.round(z.edge)):"",z.cur&&z.cur.kn>=.3?TX("akıntı {0} kn",fmtNum(z.cur.kn,1)):""].filter(Boolean).join(" · ")}function bgnSvg(L,D,zones){const R=bgnKm(),kx=Math.cos(L.lat*Math.PI/180),rLa=(R+8)/111.32,rLo=rLa/kx
-const la0=L.lat-rLa,la1=L.lat+rLa,lo0=L.lon-rLo,lo1=L.lon+rLo
-const cells=D.cells.filter((c=>c.lat>la0-D.dla&&c.lat<la1+D.dla&&c.lon>lo0-D.dlo&&c.lon<lo1+D.dlo))
-const W=340,H=Math.round(Math.max(190,Math.min(340,W*(la1-la0)/((lo1-lo0)*kx))))
-const X=lon=>(lon-lo0)/(lo1-lo0)*W,Y=lat=>(la1-lat)/(la1-la0)*H,cw=D.dlo/(lo1-lo0)*W,ch=D.dla/(la1-la0)*H
-const span=Math.max(.5,D.hi-D.lo),key=c=>Math.round((c.lon-lo0)/D.dlo)+":"+Math.round((la1-c.lat)/D.dla),has=new Set(cells.map(key))
-const nx=Math.round((lo1-lo0)/D.dlo),ny=Math.round((la1-la0)/D.dla)
-let s='<svg viewBox="0 0 '+W+" "+H+'" class="nr-map bgn-map bg-sstgo" data-bb="'+[la0,la1,lo0,lo1].map((v=>v.toFixed(5))).join(",")+'" role="button" aria-label="'+esc(TX("Büyük balık haritası; dokun: haritada aç"))+'"><rect width="'+W+'" height="'+H+'" fill="#CDBE95"/>'
-s+=cells.map((c=>'<rect x="'+(X(c.lon)-cw/2-.3).toFixed(1)+'" y="'+(Y(c.lat)-ch/2-.3).toFixed(1)+'" width="'+(cw+.6).toFixed(1)+'" height="'+(ch+.6).toFixed(1)+'" fill="'+sstCol((c.t-D.lo)/span)+'"/>')).join("")
-let coast=""
-cells.forEach((c=>{const[i,j]=key(c).split(":").map(Number),x0=X(c.lon)-cw/2,y0=Y(c.lat)-ch/2
-if(j>0&&!has.has(i+":"+(j-1)))coast+="M"+x0.toFixed(1)+" "+y0.toFixed(1)+"h"+cw.toFixed(1)
-if(j<ny-1&&!has.has(i+":"+(j+1)))coast+="M"+x0.toFixed(1)+" "+(y0+ch).toFixed(1)+"h"+cw.toFixed(1)
-if(i>0&&!has.has(i-1+":"+j))coast+="M"+x0.toFixed(1)+" "+y0.toFixed(1)+"v"+ch.toFixed(1)
-if(i<nx-1&&!has.has(i+1+":"+j))coast+="M"+(x0+cw).toFixed(1)+" "+y0.toFixed(1)+"v"+ch.toFixed(1)}))
-if(coast)s+='<path d="'+coast+'" stroke="#5B4E2E" stroke-width="1.2" fill="none"/>'
-if(D.ks&&D.ks.n&&typeof ksSvg==="function")s+=ksSvg(cells,X,Y,cw+.6,ch+.6,(c=>key(c).split(":").map(Number)))
-cells.forEach((c=>{let e=c.te||0
-if(c.td==null)try{const b=denizBati(c)
-e=b&&Math.abs(b.z)>20?b.edge||0:0}catch(x){}if(e>=BGN_EDGE)s+='<rect x="'+(X(c.lon)-1.6).toFixed(1)+'" y="'+(Y(c.lat)-1.6).toFixed(1)+'" width="3.2" height="3.2" fill="#13407A" fill-opacity=".75"/>'}))
-cells.forEach((c=>{const g=bgnChlFront(c)
-if(g&&g>=.04)s+='<circle cx="'+(X(c.lon)+1.5).toFixed(1)+'" cy="'+(Y(c.lat)+1.5).toFixed(1)+'" r="1.5" fill="#2ECC71" fill-opacity=".9"/>'}))
-s+=cells.filter((c=>c.g>=NR_FRONT)).map((c=>'<circle cx="'+X(c.lon).toFixed(1)+'" cy="'+Y(c.lat).toFixed(1)+'" r="1.4" fill="#fff" fill-opacity=".85"/>')).join("")
-const px=X(L.lon),py=Y(L.lat),rpx=R/((lo1-lo0)*111.32*kx)*W
-s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="'+rpx.toFixed(1)+'" fill="none" stroke="#fff" stroke-opacity=".6" stroke-dasharray="4 4"/>'+'<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="4.5" fill="#fff" stroke="#0A1726" stroke-width="2"/>'
-zones.map(((z,i)=>[z,i])).reverse().forEach((([z,i])=>{const zx=X(z.lon),zy=Y(z.lat)
-s+='<g><circle cx="'+zx.toFixed(1)+'" cy="'+zy.toFixed(1)+'" r="'+(i<3?11:8.5)+'" fill="'+NR_RENK[i]+'" stroke="'+(i<3?"#fff":"#0A1726")+'" stroke-width="'+(i<3?2:1.2)+'"/><text x="'+zx.toFixed(1)+'" y="'+(zy+(i<3?4:3.4)).toFixed(1)+'" text-anchor="middle" font-size="'+(i<3?11.5:10)+'" font-weight="800" fill="#0A1726">'+(i+1)+"</text></g>"}))
-s+='<g transform="translate('+(W-20)+',22)"><path d="M0 -12L6 6L0 2L-6 6z" fill="#0A1726" stroke="#fff" stroke-width="1"/><text y="18" text-anchor="middle" font-size="9" font-weight="700" fill="#0A1726">'+HEM()[0]+"</text></g>"
-const nmPx=18.52/((lo1-lo0)*111.32*kx)*W
-s+='<g transform="translate(10,'+(H-12)+')"><rect x="-4" y="-12" width="'+(nmPx+8).toFixed(1)+'" height="18" rx="4" fill="#0A1726" fill-opacity=".7"/><path d="M0 0h'+nmPx.toFixed(1)+"M0 -4v4M"+nmPx.toFixed(1)+' -4v4" stroke="#fff" stroke-width="1.5"/><text x="'+(nmPx/2).toFixed(1)+'" y="-3" text-anchor="middle" font-size="8.5" fill="#fff">10 nm</text></g>'
-return s+"</svg>"}function bgNeredeCard(sp){const L=loc()
-if(!L||locKind(L)==="kara")return""
-const g=sp?sp[3]:"med",opts=BG_SP.filter((s=>s[3]===g))
-if(!ui.bgnSp||!opts.some((s=>s[0]===ui.bgnSp)))ui.bgnSp=sp?sp[0]:opts[0][0]
-const cur=bgSp(ui.bgnSp),id=ui.bgnSp
-const cap='<div class="bg-cap">'+esc(TX("NEREDE? · BÜYÜK BALIK"))+" <small>"+esc(TX("sıcaklık · klorofil · derinlik · bugün"))+"</small></div>"
-const chips='<div class="bgn-sps bgn-spr">'+opts.map((s=>'<button type="button" class="bg-chip" data-bgnsp="'+esc(s[0])+'" aria-pressed="'+(s[0]===id)+'">'+esc(s[1])+"</button>")).join("")+"</div>"+'<div class="bgn-sps bgn-km"><span>'+esc(TX("En uzak"))+"</span>"+BGN_KMS.map((k=>'<button type="button" class="bg-chip" data-bgnkm="'+k+'" aria-pressed="'+(k===bgnKm())+'">'+k+" km</button>")).join("")+"</div>"
-const D=BGN_TEST||(typeof bgSstData==="function"?bgSstData(L,bgnKm()):null)
-if(!D)return'<div class="bg-card bgn">'+cap+chips+'<p class="bg-foot">'+esc(TX("Bu nokta için deniz verisi henüz yok ya da yükleniyor (Türkiye denizleri ve ABD kıyısı)."))+"</p></div>"
-const{zones,pref}=bgnZones(L,id,D),R=bgnKm()
-const fz=D.cells.filter((c=>c.g>=NR_FRONT&&!c.gr&&distKm(L,c)<=R)).sort(((a,b)=>b.g-a.g))[0]
-const sum=(fz?TX("En güçlü sıcaklık kırılması {0} nm {1} yönünde ({2} °C/km).",nrNm(distKm(L,fz)),dir8(nrBear(L,fz)),fmtNum(fz.g,2)):TX("Menzilde belirgin sıcaklık kırılması yok; su {0} – {1}.",tempTxt(D.lo,true),tempTxt(D.hi,true)))+" "+TX("{0} {1}–{2} °C su ve {3}–{4} m derinlik sever.",cur?TX(cur[1]):"",pref[0],pref[1],pref[2],pref[3])
-const list=zones.map(((z,i)=>'<button type="button" class="nr-z bgn-z" data-nrgo="'+z.lat.toFixed(5)+","+z.lon.toFixed(5)+'"><i class="n'+(i+1)+'">'+(i+1)+"</i><span><b>"+nrNm(z.km)+" nm "+dir8(nrBear(L,z))+"</b><small>"+esc(bgnWhy(z,pref))+"</small></span>"+icRaw("map")+"</button>")).join("")
-return'<div class="bg-card bgn">'+cap+chips+'<p class="bgn-sum">'+esc(sum)+"</p>"+bgnSvg(L,D,zones)+'<div class="nr-leg bgn-leg"><span>'+tempTxt(D.lo,true)+"</span><i></i><span>"+tempTxt(D.hi,true)+'</span><em><b style="color:#fff">•</b> '+esc(TX("sıcaklık kırılması"))+' · <b style="color:#2ECC71">•</b> '+esc(TX("klorofil kenarı"))+' · <b style="color:#5B8FD6">▪</b> '+esc(TX("şelf kenarı"))+" · ◌ "+R+" km</em></div>"+(zones.length?'<div class="nr-zs bgn-zs">'+list+"</div>":'<p class="bg-foot">'+esc(TX("{0} km içinde uygun bölge yok; menzili büyütebilirsin.",R))+"</p>")+'<p class="bg-foot">'+esc(TX("Bugünkü su sıcaklığı, uydu sıcaklık ve klorofil cepheleri, derinlik ve şelf kenarına göre olasılık bölgesi; kesin nokta değil. Büyük balık yemi izler: yem sıcaklık ve klorofil kenarında, şelf kenarında toplanır. Bir bölgeye dokun: haritada açılır."))+"</p></div>"}document.addEventListener("click",(e=>{const t=e.target
-if(!t||!t.closest)return
-const s=t.closest("[data-bgnsp]")
-if(s){ui.bgnSp=s.dataset.bgnsp
-renderBigGame()
-return}const k=t.closest("[data-bgnkm]")
-if(k){S.settings.bgnKm=+k.dataset.bgnkm
-persist()
-renderBigGame()}}))
-document.addEventListener("click",(e=>{const g=e.target&&e.target.closest&&e.target.closest("[data-nrgo]")
-if(g)gotoShared(g.dataset.nrgo.replace(",",", "))}))
+return e&&e[1]!=null?[e[1],e[2],30,1e3,1]:[17,25,50,1500,1]}function bgnAgir(ac,km){const W=Object.assign({},BGN_AGIR[ac?"acik":"yapi"]),f=W.yk-(BGN_YK[km]||.08)
+W.yk-=f
+W[ac?"fs":"yp"]+=f*.6
+W.ke+=f*.4
+return W}const bgnAd=id=>{const s=bgSp(id)
+return s?TX(s[1]):id}
+function bgnTur(id,km){const sp=bgSp(id),[t0,t1,d0,d1,ac]=bgnPref(id),M=B9_YEM[id],ay=nowLoc().getMonth()+1,kat=sp&&sp[8]&&spById(sp[8])?spDepth(sp[8],ay)||spById(sp[8]).depth:null,H=M==="gece"?b9YemHesap(sp,{P:[],S:null,bot:3e3}):null
+const dr=H&&H.Y.length?[H.Y[0],H.Y[H.Y.length-1]]:M==="katman"?[5,60]:M==="ust"?id==="mizrak"?[2,30]:[1,15]:kat||[5,60]
+return{env:[t0-3,t0,t1,t1+3],dr,ac:true,dz:false,W:bgnAgir(ac,km),b:{es:3,gece:M==="gece",acik:!!ac,df:z=>z>=d0&&z<=d1?1:Math.max(0,1-Math.min(Math.abs(z-d0),Math.abs(z-d1))/Math.max(30,d0)),ke:(e,z)=>mrK(e/BGN_EDGE)*mrK((z-15)/45),bant:(q,o,R)=>{if(!M||M==="yapi")return null
+const P=mrProfil(q,o.lat,o.lon),Y=b9YemHesap(sp,{P,S:ktmSinir(P),bot:o.z,son:P.length?P[P.length-1][0]:0})
+if(!Y||!Y.Y.length)return null
+let[a,b]=[Y.Y[0],Y.Y[Y.Y.length-1]]
+if(b-a<4)a=Math.max(0,b-5)
+const t=mrT(q,o.lat,o.lon,(a+b)/2)
+return{D:[a,b],t,f:tempFit(t,R.env)||0,tam:1}}}}}function bgnKenar(A,t,Z){const kc=K=>K.frc&&Math.abs(t-K.frc.t0)<5.5*B9_GUN?K.frc:null,su=K=>K.frs&&t-K.frs.t0<4.5*B9_GUN?K.frs:null,gk=dateKey(new Date(t))
+let s=0,n=0,uy=0,top=0
+for(let y=2;y<A.h;y+=5)for(let x=2;x<A.w;x+=5){const i=y*A.w+x
+if(!Z[i]||A.U[i]>A.km)continue
+top++
+const v=mrOku(A,kc,y,x)
+if(v!=null){s+=Math.min(1,v/BGN_CHL)
+n++}if(mrOku(A,su,y,x)!=null)uy++}const ort=n>5?s/n:.5,mod=(y,x)=>{const la=A.la0+(y+.5)/A.G,lo=A.lo0+(x+.5)/A.G,T=mrDos(A,la,lo),B=T&&T.fr,i=B?dzDayI(B,gk):-1
+if(i<0||i>=B.nt)return null
+const ny=T.lat.length,nx=T.lon.length,r=Math.max(0,Math.min(ny-1,Math.round((la-T.lat[0])/(T.lat[1]-T.lat[0])))),c=Math.max(0,Math.min(nx-1,Math.round((lo-T.lon[0])/(T.lon[1]-T.lon[0])))),v=B.a[(i*ny+r)*nx+c]
+return v===-32768?null:v*B.s}
+return{cv:(y,x)=>mrOku(A,kc,y,x),cs:(y,x)=>{const v=mrOku(A,kc,y,x)
+return v==null?ort:Math.min(1,v/BGN_CHL)},mod,fs:(y,x)=>{const v=mod(y,x)
+return v==null?.3:Math.min(1,v/BGN_MOD)},eksik:{uydu:!uy,chl:!n?2:n<top*.6?1:0}}}function bgnListe(sp){const rg=regionOf(loc()),g=rg?/^us-/.test(rg)?"us":"med":sp?sp[3]:"med"
+return BG_SP.filter((s=>s[3]===g&&!(g==="med"&&legalFull(s[8]||s[0]))))}function bgnSecili(sp,F){const a=sp?sp[0]:""
+if(BGN.ana!==a){BGN.ana=a
+ui.bgnSp=null}const v=k=>F.some((s=>s[0]===k))
+return ui.bgnSp&&v(ui.bgnSp)?ui.bgnSp:v(a)?a:F[0][0]}const bgnYasak=sp=>!!sp&&sp[3]==="med"&&legalFull(sp[8]||sp[0])
+const bgnResim=(s,y)=>bgFish(s[7]).replace(/<ellipse cx="1(65|70)" cy="(72|126)"[^>]*\/>/g,"").replace(/(id="|url\(#)/g,"$1"+y),bgnCizim=id=>{const s=bgSp(id)
+return s?bgnResim(s,"bk"):""}
+const bgnKisaAd=s=>lang()==="tr"?esc(s[1].replace(/ (balığı|köpekbalığı)$/,"")):balHece(TX(s[1]))
+const bgnTurler=(F,id,y)=>'<div class="mr-bs byr-t" role="group" aria-label="'+esc(TX("Balık seç"))+'">'+F.map((s=>'<button type="button" data-byr="balik" data-v="'+esc(s[0])+'" aria-pressed="'+(s[0]===id)+'">'+bgnResim(s,y)+"<b>"+bgnKisaAd(s)+"</b></button>")).join("")+"</div>"
+const bgnKmHtml=()=>'<div class="mr-km" role="group" aria-label="'+esc(TX("En uzak"))+'"><span>'+esc(TX("En uzak"))+"</span>"+BGN_KMS.map((k=>'<button type="button" data-byr="km" data-v="'+k+'" aria-pressed="'+(k===bgnKm())+'">'+k+" km</button>")).join("")+"</div>"
+const bgnAra=(a,b)=>tempTxt(a,0).replace(/ .*$/,"")+"–"+tempTxt(b,0)
+function bgnKisa(X,z){const W=X.R.W,b=X.R.b,A=[[W.fs*z.fs,z.fs>=.6,TX("sıcaklık kırılması")],[W.cs*z.cs,z.cv!=null&&z.cs>=.6,TX("klorofil kenarı")],[W.ke*b.ke(z.egim,z.z),b.ke(z.egim,z.z)>=.75,TX("şelf kenarı")],[W.yp*.9,!b.acik&&!!z.tepe,TX("dipte tepe")],[W.yp*.7,!b.acik&&!z.tepe&&z.kenar>=4,TX("dik kenar")],[W.pl,z.yem>=.12,TX("verimli su")]]
+const L=A.filter((a=>a[1]&&a[0]>0)).sort(((p,r)=>r[0]-p[0])).slice(0,3).map((a=>a[2]))
+return L.length?L.join(", "):TX("suyu ve derinliği uygun")}function bgnNeden(X,z){const L=mrNeden(X,z)
+if(z.cv!=null&&z.cs>=.6)L.push(TX("Yeşil suyla berrak suyun sınırı burada; yem bu çizgide toplanır."))
+if(X.R.b.ke(z.egim,z.z)>=.75&&z.kenar<4)L.push(TX("Şelf kenarında: dip derine burada iner."))
+return L}function bgnYok(X){const r=X.R.red,km=X.A.km,[t0,t1,d0,d1]=bgnPref(X.id),by=km<80?" "+TX("Yarıçapı büyüt ya da başka balık seç."):" "+TX("Başka balık seç.")
+if(r.t&&r.t>=X.R.n){const t=r.ts/r.t
+return TX(t<t0?"{0} km içinde su onun için soğuk ({1}): {2} ister.":"{0} km içinde su onun için sıcak ({1}): {2} ister.",km,tempTxt(t,1),bgnAra(t0,t1))+" "+TX("Başka balık seç.")}return(r.d&&!X.R.n?TX("{0} km içinde onun sevdiği derinlik yok: {1}–{2} m ister.",km,d0,d1):TX("{0} km içinde uygun yer yok.",km))+by}function bgnEksik(X){const e=X.R.B.eksik,L=[]
+if(X.bos>.05)L.push(TX("Haritanın bir bölümünde deniz verimiz yok; oraya yer yazılmaz."))
+if(e.uydu)L.push(TX("Uydu bu suları görmüyor: sıcaklık kırılması deniz modelinden."))
+if(e.chl===2)L.push(TX("Klorofil verisi bugün yok; hesaba katılmadı."))
+else if(e.chl)L.push(TX("Klorofil eksik: uydu bulutun altını göremez."))
+if(X.A.al.K.some((T=>T&&!T.bati)))L.push(TX("Açık denizde derinlik ölçümü yok; oraları derin su saydık."))
+return L}const bgnKapali=id=>{const s=bgSp(id),k=s&&b9Kapali(s)
+return k?TX("Av dönemi kapalı, {0} gün sonra açılır. Yerler bilgi içindir.",k.gun):""}
+const bgnAnah=(L,id,km)=>[L.lat.toFixed(4),L.lon.toFixed(4),id,km,dateKey(nowLoc())].join("|"),bgnDolu=()=>Object.keys(DZ.tiles).length+":"+Object.keys(MR.haf).length+":"+Object.keys(MR.dp).length+":"+(typeof TAD!=="undefined"&&TAD.v?1:0)
+function bgnBul(L,id){const km=bgnKm(),k0=bgnAnah(L,id,km),k=k0+"|"+bgnDolu()
+return{X:BGN.k0===k0?BGN.X:null,hazir:BGN.k===k,k0,k,km}}function bgnHesapla(L,id){const B=bgnBul(L,id)
+if(B.hazir)return B.X
+const X=mrAra(L,id,0,B.km,1)
+if(BGN.k0!==B.k0)BGN.yer=0
+BGN.X=X
+BGN.k0=B.k0
+BGN.k=B.k0+"|"+bgnDolu()
+BGN.at=Date.now()
+if(X&&!X.adli){mrAdla(L,X.Y,0,BGN_AD)
+X.adli=MR.ad?1:0}return X}function bgnIste(kok,f){if(BGN.io){BGN.io.disconnect()
+BGN.io=null}clearTimeout(BGN.h)
+const is=()=>{BGN.h=setTimeout((()=>requestAnimationFrame((()=>setTimeout(f,0)))),BGN.X?Math.max(0,1200-(Date.now()-BGN.at))*(BGN.k0===kok._k0?1:0):0)}
+if(!("IntersectionObserver"in window)){is()
+return}BGN.io=new IntersectionObserver((E=>{if(!E.some((e=>e.isIntersecting)))return
+BGN.io.disconnect()
+BGN.io=null
+is()}),{rootMargin:"600px 0px"})
+BGN.io.observe(kok)}function bgnTaze(){clearTimeout(BGN.t)
+BGN.t=setTimeout((()=>{if(ui.view==="bgyer")renderBgyer()
+else if(cizGerek(ui.view||"bugun").has("biggame"))bgnKart()
+else KIRLI.add("biggame")}),200)}async function bgnIncelt(X){if(!X||X.inB)return
+X.inB=1
+const s=++BGN.sira,d=await mrInce(X),a=await mrAdYukle()
+if(d||a&&!X.adli){mrAdla(X.A.L,X.Y,0,BGN_AD)
+X.adli=MR.ad?1:0
+mrBoyaTaze(X)}await bgnBos(X)
+if(s!==BGN.sira||BGN.X!==X)return
+if(ui.view==="bgyer")renderBgyer()
+else if(cizGerek(ui.view||"bugun").has("biggame"))bgnKart()
+else KIRLI.add("biggame")}async function bgnBos(X){if(typeof dhVeri!=="function")return
+MR.dv=MR.dv||dhVeri(DENIZ_BASE)
+try{const I=await MR.dv.index(),A=X.A,a=A.km/A.ky,b=A.km/A.kx
+let n=0,top=0
+for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){if(i*i+j*j>81)continue
+const la=A.L.lat+a*j/9,lo=A.L.lon+b*i/9
+if(MR.dv.durum(I,la,lo)!==1)continue
+top++
+if(!dzTileName({lat:la,lon:lo}))n++}X.bos=top?n/top:0}catch(e){}}const bgnGeliyor=X=>{const n=X.A.al.bek||0
+return n?'<p class="byr-ek gel">'+esc(TX("Uzak suların verisi geliyor: {0} / {1}",X.A.al.say-n,X.A.al.say))+"</p>":""}
+const bgnSatir=(X,z,i,sec)=>'<button type="button" class="mr-z" data-byr="yer" data-v="'+i+'"'+(sec==null?"":' aria-pressed="'+(i===sec)+'"')+'><i class="n'+(i+1)+'">'+(i+1)+"</i><span><b>"+esc(capFirst(z.ad))+"</b><small>"+esc([z.adsiz?"":z.uzak,bgnKisa(X,z)].filter(Boolean).join(", "))+"</small></span><em>"+esc(mrBant(z))+" m</em></button>"
+function bgnYaz(h,html){if(h._x===html)return
+const s=h.querySelector(".byr-t"),sl=s?s.scrollLeft:0,e=h.querySelector(".mr-h"),o=yzTut(h)
+h.innerHTML=html
+h._x=html
+yzKoy(h,o)
+const y=h.querySelector(".byr-t"),n=h.querySelector(".mr-h"),sc=y&&!s&&y.querySelector('[aria-pressed="true"]')
+if(y&&sl)y.scrollLeft=sl
+else if(sc&&y.clientWidth)y.scrollLeft=Math.max(0,sc.offsetLeft-y.offsetLeft-24)
+if(e&&n&&e._x&&n.dataset.k===e.dataset.k&&n.className===e.className&&n.clientWidth===+(e.dataset.w||0)){const a=e.querySelector(".mr-ns"),b=n.querySelector(".mr-ns")
+a.dataset.sec=b.dataset.sec
+a.innerHTML=mrNumara(BGN.X,n.clientWidth,n.clientHeight,+b.dataset.sec)
+n.replaceWith(e)}}const bgnHarita=(X,sec,sinif)=>mrHaritaHtml(X,sec,sinif).replace('data-mr="harita"','data-mr="harita" data-k="'+esc(X.key+"|"+X.ince+"|"+(X.kat||""))+'"')
+function bgnKur(kok,X){const h=kok.querySelector(".mr-h")
+if(!h||!X||!h.clientWidth)return
+const k=X.key+"|"+X.ince+"|"+h.clientWidth+"x"+h.clientHeight+(X.kat?"|"+X.kat:"")
+if(h._x===k)return
+h.dataset.w=h.clientWidth
+mrHaritaKur(kok,X)}function bgnGenis(h){if(h.clientWidth)h.classList.toggle("genis",h.clientWidth>=640)
+if(!h._ro&&"ResizeObserver"in window){h._ro=new ResizeObserver((()=>{if(!h.clientWidth||h.classList.contains("xoff"))return
+h.classList.toggle("genis",h.clientWidth>=640)
+clearTimeout(h._rt)
+h._rt=setTimeout((()=>{if(ui.view!=="bgyer"&&BGN.X&&!BGN.X.kat)bgnKur(h,BGN.X)}),120)}))
+h._ro.observe(h)}}function bgnKart(){const h=xHolder("bgc-yer"),sp=bgSp(bgSt().sp),L=loc(),bos=!L||locKind(L)==="kara"||bgnYasak(sp)
+h.classList.toggle("xoff",bos)
+if(bos){if(h._x){h.innerHTML=""
+h._x=""}return}if(h.hidden||!h.parentElement||h.parentElement.id==="cardStash")return
+const F=bgnListe(sp),id=bgnSecili(sp,F),B=bgnBul(L,id),X=B.X,z=X&&X.Y[0],kp=bgnKapali(id),bek=!X&&!B.hazir
+if(X)X.kat=""
+const bas='<div class="byr-b"><h3>'+esc(TX("Büyük Balık Nerede?"))+"</h3><small>"+esc(TX("{0} çevresi, {1} km",L.name,B.km))+"</small></div>"+bgnTurler(F,id,"by")
+const har=X?bgnHarita(X,0,"krt"):'<div class="mr-h krt bek" data-mr="harita"><span>'+esc(bek?TX("Hesaplanıyor…"):mrVeriYok(L))+"</span></div>"
+const lis=X&&X.Y.length?'<div class="mr-l">'+X.Y.map(((q,i)=>bgnSatir(X,q,i))).join("")+"</div>":X?"":'<div class="mr-l bek" aria-hidden="true">'+"<i></i>".repeat(5)+"</div>"
+bgnYaz(h,'<div class="bg-card byr" data-byrk="kart">'+bas+'<div class="byr-i"><div class="byr-h"><p class="mr-c'+(z?"":" yok")+'">'+(z?mrCumle(X,z):X?esc(bgnYok(X)):esc(TX(bek?"Su, kırılma ve derinlik okunuyor.":"Harita veri gelince çizilir.")))+"</p>"+har+bgnKmHtml()+'</div><div class="byr-l">'+lis+(X?bgnGeliyor(X):"")+'<button type="button" class="mr-git" data-byr="ac"><span><b>'+esc(TX("Kesit ve Nedenler"))+"</b><small>"+esc(TX("Sıcaklık ve klorofil haritası, suyun kesiti"))+"</small></span>"+arcOk+'</button><p class="byr-n">'+(kp?"<b>"+esc(kp)+"</b> ":"")+esc(TX("Tahmindir: balığın orada olduğu kesin değildir."))+"</p></div></div></div>")
+bgnGenis(h)
+h._k0=B.k0
+if(X&&ui.view!=="bgyer"){bgnKur(h,X)
+bgnIncelt(X)}if(!B.hazir)bgnIste(h,(()=>{bgnHesapla(L,id)
+bgnKart()}))}const BGN_KAT=[["","Puan"],["isi","Su Sıcaklığı"],["chl","Klorofil"]]
+function bgnAc(yer){BGN.yer=yer||0
+BGN.kay=1
+BGN.kat=""
+arcAc("bgyer")}function bgnNedenHtml(X,z){const b=X.R.b,W=X.R.W,[t0,t1,d0,d1]=bgnPref(X.id),e=X.R.B.eksik,R=[],ek=(w,ad,v,t,m)=>{if(w>0)R.push('<div class="byr-e"><b>'+esc(TX(ad))+"</b><span>"+esc(v)+"</span><i>"+(m>0?'<u style="width:'+Math.round(Math.max(.02,Math.min(1,m))*100)+'%"></u>':"")+"</i><small>"+esc(t)+"</small></div>")}
+ek(W.tf,"Su sıcaklığı",z.t===z.t&&z.t!=null?tempTxt(z.t,1):"–",TX("{0} m’de; {1} sever",mrBant(z),bgnAra(t0,t1)),z.tf)
+ek(W.fs,"Sıcaklık kırılması",z.fs>=.95?TX("belirgin"):z.fs>=.5?TX("hafif"):TX("yok"),e.uydu?TX("deniz modelinden"):TX("{0} °C/km, uydudan",fmtNum(z.g||0,2)),z.fs)
+ek(W.cs,"Klorofil kenarı",z.cv==null?TX("veri yok"):z.cs>=.95?TX("belirgin"):z.cs>=.5?TX("hafif"):TX("yok"),z.cv==null?TX("uydu göremedi (bulut)"):TX("yeşil suyla berrak suyun sınırı"),z.cv==null?0:z.cs)
+ek(W.df,"Dip derinliği","~"+Math.round(z.z)+" m",TX("{0}–{1} m sever",d0,d1),b.df(z.z))
+ek(W.yp,"Dip yapısı",TXC("dip",z.tepe?"tepe":z.kenar>=4?"kenar":"düz"),z.tepe?TX("çevresinden {0} m sığ",Math.round(z.tepe)):TX("eğim {0}°",Math.round(z.kenar)),Math.max(.78*mrK((z.kenar-1.5)/6),mrK(z.tepe/(.2*z.z+3))))
+ek(W.ke,"Şelf kenarı",b.ke(z.egim,z.z)>=.75?TXC("kenar","var"):b.ke(z.egim,z.z)>=.35?TX("hafif"):TX("yok"),TX("1 km içinde eğim {0}°",Math.round(z.egim)),b.ke(z.egim,z.z))
+ek(W.yk,"Uzaklık",nrNm(z.km)+" nm",TX("{0} yönünde",mrYonAd(nrBear(X.A.L,z))),1-z.km/X.A.km)
+return R.join("")}function renderBgyer(){if(cizSira("bgyer"))return
+const el=$("bgyBody"),alt=$("bgyAlt")
+if(!el||!S)return
+const L=loc(),sp=bgSp(bgSt().sp),F=bgnListe(sp),id=bgnSecili(sp,F)
+{const b=document.querySelector("#v-bgyer .pg-tt b")
+if(b){const t=TX("Büyük Balık Nerede?")
+if(b.textContent!==t)b.textContent=t
+b.classList.toggle("uzun2",t.length>22)}}const bos=(t,d)=>{if(alt)alt.textContent=TX("Balığın yeri ve derinliği")
+bgnYaz(el,'<section class="bg-card byr-bos"><p>'+esc(t)+"</p>"+(d?'<button type="button" class="btn primary" data-open="konumlar">'+icRaw("pin")+esc(TX("Konum Seç"))+"</button>":"")+"</section>")}
+if(!L){bos(TX("Bir deniz noktası seç; çevresindeki en iyi yerler burada çizilsin."),1)
+return}if(locKind(L)==="kara"){bos(TX("Seçili nokta karada. Deniz ya da kıyı noktası seç."),1)
+return}const B=bgnBul(L,id),X=B.X,bek=!X&&!B.hazir
+if(alt)alt.textContent=TX("{0} çevresi, {1} km",L.name,B.km)
+if(X)X.kat=BGN.kat
+const no=X?Math.max(0,Math.min(BGN.yer,X.Y.length-1)):0,z=X&&X.Y[no],G=z?ktmGun(z,0,Math.max(z.z,z.bant[1])):null,kp=bgnKapali(id)
+if(G)G.yer=z.z
+const kat='<div class="byr-kt" role="group" aria-label="'+esc(TX("Haritanın katmanı"))+'">'+BGN_KAT.map((([k,ad])=>'<button type="button" data-byr="kat" data-v="'+k+'" aria-pressed="'+(k===BGN.kat)+'">'+esc(TX(ad)).replace("Wassertemp","Wasser&shy;temp")+"</button>")).join("")+"</div>"
+const yaz=z?"<h2>"+mrCumle(X,z)+"</h2><p>"+esc(bgnNeden(X,z).join(" "))+"</p>":"<h2>"+esc(X?TX("Yakında {0} için uygun su yok",X.ad):bek?TX("Hesaplanıyor…"):TX("Deniz verisi"))+"</h2><p>"+esc(X?bgnYok(X):bek?TX("Su, kırılma ve derinlik okunuyor."):mrVeriYok(L))+"</p>"
+const ana='<section class="bg-card byr-a"><div class="mr-y">'+yaz+(kp?'<p class="kp">'+esc(kp)+"</p>":"")+"</div>"+kat+(X?bgnHarita(X,z?no:-1):'<div class="mr-h bek"></div>')+bgnKmHtml()+(X?bgnGeliyor(X):"")+(X&&X.Y.length?'<div class="mr-l">'+X.Y.map(((q,i)=>bgnSatir(X,q,i,no))).join("")+"</div>":"")+"</section>"
+const H=z&&G?b9YemHesap(bgSp(id),Object.assign({},G,{bot:z.z})):null,kes=z?'<section class="bg-card mr-s byr-s"><header><h2><i class="n'+(no+1)+'">'+(no+1)+"</i><span>"+esc(capFirst(z.ad))+'</span></h2><button type="button" class="mr-hb" data-byr="hrt">'+icRaw("map")+"<span>"+esc(TX("Haritada Aç"))+"</span></button></header>"+(G?mrKesitCiz(X,z,G):'<p class="byr-kb">'+esc(TX("Bu yerin su kesiti yükleniyor."))+"</p>")+(H&&H.N.length?'<p class="mr-sc">'+esc(H.N[0])+"</p>":"")+"</section>":""
+const ned=z?'<section class="bg-card byr-nd"><header><h2>'+esc(TX("Neden Burası?"))+"</h2></header>"+bgnNedenHtml(X,z)+"</section>":"",ek=X?bgnEksik(X):[]
+const html=bgnTurler(F,id,"bs")+'<div class="mr-iki" data-byrk="sayfa"><div>'+ana+"</div><div>"+kes+ned+"</div></div>"+(ek.length?'<p class="byr-ek">'+icRaw("info")+"<span>"+esc(ek.join(" "))+"</span></p>":"")+'<p class="bg-foot">'+esc(TX("Tahmindir: balığın orada olduğu kesin değildir. Balığın yüzdüğü derinlikteki su, sıcaklık kırılması, klorofil kenarı, dip derinliği, şelf kenarı ve uzaklık birlikte değerlendirilir."))+(X&&X.A.KS?" "+esc(TX("Yunan karasuyu (6 mil, yaklaşık) koyu gösterilir, oraya yer önerilmez; kesin sınır için resmî seyir haritasına bak.")):"")+'</p><p class="bg-foot">'+esc(TX("Ok suyun gittiği yönü gösterir; yukarısı kuzey. Kaynak: Copernicus Marine, {0}. Derinlik: EMODnet ve deniz haritamız. Yer adları: © OpenStreetMap.",(DZ.idx&&DZ.idx.gen||"").replace("T"," ").replace("Z"," UTC")))+"</p>"
+const im=html.replace(/(kt|bl|mk)\d+/g,"$1")
+if(el._im!==im||!el.firstElementChild){el._im=im
+el._x=null
+bgnYaz(el,html)}const y=el.querySelector(".byr-t")
+if(y&&BGN.kay){const sc=y.querySelector('[aria-pressed="true"]')
+if(sc)y.scrollLeft=Math.max(0,sc.offsetLeft-y.offsetLeft-24)
+BGN.kay=0}if(!el._ro&&"ResizeObserver"in window){el._ro=new ResizeObserver((()=>{clearTimeout(el._rt)
+el._rt=setTimeout((()=>{if(ui.view==="bgyer"&&BGN.X)bgnKur(el,BGN.X)}),120)}))
+el._ro.observe(el)}el._k0=B.k0
+if(X){bgnKur(el,X)
+bgnIncelt(X)}if(!B.hazir)bgnIste(el,(()=>{bgnHesapla(L,id)
+renderBgyer()}))}const BGN_LUT={}
+function bgnLut(k){if(BGN_LUT[k])return BGN_LUT[k]
+const L=new Uint8Array(768)
+for(let i=0;i<256;i++){const q=(k==="isi"?sstCol(i/255):chlCol(-1.6+2.2*i/255)).match(/\d+/g)
+L[i*3]=+q[0]
+L[i*3+1]=+q[1]
+L[i*3+2]=+q[2]}return BGN_LUT[k]=L}function bgnOkuLL(A,al,la,lo){const T=mrDos(A,la,lo),B=T&&al(T)
+if(!B)return null
+const r=Math.round((la-B.lat0)/B.dlat),c=Math.round((lo-B.lon0)/B.dlon)
+if(r<0||c<0||r>=B.ny||c>=B.nx)return null
+const v=B.a[r*B.nx+c]
+return v===-32768?null:v*B.s}function bgnZemin(x,X,K,W,H,res){const{A,q}=X,isi=X.kat==="isi",a=isi?mrAralik(X):null,L=bgnLut(X.kat),w=Math.ceil(W/3),h=Math.ceil(H/3),C=new Float32Array(w*h),kn=isi?T=>T.frs:T=>T.frc,es=isi?NR_FRONT:BGN_CHL
+x.drawImage(res(w,h,(d=>{for(let j=0,o=0;j<h;j++){const la=K.la1-(j+.5)/h*(K.la1-K.la0)
+for(let i=0;i<w;i++,o+=4){const lo=K.lo0+(i+.5)/w*(K.lo1-K.lo0),g=bgnOkuLL(A,kn,la,lo)
+C[j*w+i]=g?mrK((g/es-.7)/.6):0
+let t=null
+if(isi){const v=a?mrT(q,la,lo,0):NaN
+if(v===v)t=(v-a.lo)/(a.hi-a.lo)}else{const v=bgnOkuLL(A,(T=>T.chl),la,lo)
+if(v!=null)t=(v+1.6)/2.2}if(t==null){d[o]=58
+d[o+1]=78
+d[o+2]=96
+d[o+3]=255
+continue}const k=Math.round(mrK(t)*255)*3
+d[o]=L[k]
+d[o+1]=L[k+1]
+d[o+2]=L[k+2]
+d[o+3]=255}}})),0,0,W,H)
+const B=sbBulan(C,1,1,w,h)
+x.drawImage(res(w,h,(d=>{for(let i=0,o=0;i<B.length;i++,o+=4){d[o]=d[o+1]=d[o+2]=255
+d[o+3]=Math.round(mrK(B[i])*170)}})),0,0,W,H)}const bgnOlcek=()=>'<span class="mr-is chl"><small>'+esc(TXC("su","berrak"))+"</small><i></i><small>"+esc(TXC("su","yeşil"))+"</small></span>"
+function bgnTik(t,k,v){const s=t.closest("[data-byrk]").dataset.byrk==="sayfa"
+if(k==="yer"){if(s){BGN.yer=+v
+renderBgyer()}else bgnAc(+v)}else if(k==="harita"&&!s)bgnAc(0)}document.addEventListener("click",(e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-byr]")
+if(!t||!S)return
+const k=t.dataset.byr,v=t.dataset.v,s=ui.view==="bgyer",ciz=()=>s?renderBgyer():bgnKart()
+if(k==="balik"){ui.bgnSp=v
+BGN.yer=0
+ciz()}else if(k==="km"){S.settings.bgnKm=+v
+persistQuiet()
+BGN.yer=0
+ciz()}else if(k==="kat"){BGN.kat=v
+renderBgyer()}else if(k==="yer"){if(s){BGN.yer=+v
+renderBgyer()}else bgnAc(+v)}else if(k==="ac")bgnAc(0)
+else if(k==="hrt"){const z=BGN.X&&BGN.X.Y[Math.min(BGN.yer,BGN.X.Y.length-1)]
+if(z)gotoShared(z.lat.toFixed(5)+", "+z.lon.toFixed(5))}}))
+setTimeout((()=>{if(typeof window!=="undefined"&&window.ALYSSA_QA)window.ALYSSA_QA.byr={BGN,ara:(L,id,km)=>mrAra(L,id,0,km,1),tur:bgnTur,agir:bgnAgir,liste:()=>bgnListe(bgSp(bgSt().sp)).map((s=>s[0])),kart:bgnKart,ac:bgnAc,kisa:bgnKisa,neden:bgnNeden,yok:bgnYok,eksik:bgnEksik,blok:mrBlok,dpZ:mrDpZ,dpM:mrDpM}}),0)
 const DH={taban:"deniz/v1/harita/",font:"vendor/dhfont/",tema:"acik",meta:null,arsiv:{},kaynak:null,hazir:null,proto:false,bagli:new WeakSet}
 const DH_TEMA={acik:{bos:"#A9CBDC",der:["#D6F0F1","#C3E8EE","#AFDDEA","#9AD0E4","#83C1DC","#6DB0D3","#5B9DC7","#4B8BB9","#3F7AAB"],egri:"rgba(18,74,110,.38)",egriK:"rgba(18,74,110,.6)",egriYazi:"#1F5F86",egriHale:"rgba(214,240,241,.85)",kara:"#F2EAD3",karaUzak:"#EFE6CC",kiyi:"#8E7F5A",su:"#BFE2EC",suCizgi:"#8FB9C6",liman:"rgba(35,114,159,.10)",yapi:"#6E6650",yapiDolgu:"#D8CFB6",yazi:"#0A2431",yazi2:"#3C5563",hale:"rgba(250,246,234,.92)",denizYazi:"#175A80",denizHale:"rgba(222,240,246,.8)",tehlike:"#C8323C",tehlikeDolgu:"rgba(200,50,60,.10)",tehlikeHale:"#FFFFFF",ciftlik:"#B5543D",ciftlikDolgu:"rgba(181,84,61,.16)",yasak:"rgba(176,58,140,.6)",yasakDolgu:"rgba(176,58,140,.035)",kablo:"#B03A8C",isikW:"#E0A100",isikR:"#D8343C",isikG:"#1E9B55",isikY:"#E0A100",fener:"#0A2431",marina:"#1B7FB3",liman2:"#3A5C78",barinak:"#2E8A78",demir:"#175A80",rozetYazi:"#FFFFFF",simgeCizgi:"#0A2431",samR:"#D8343C",samG:"#1E9B55",samY:"#E8B800",samB:"#1B1B1B",samW:"#FFFFFF",adacik:"#8E7F5A"},koyu:{bos:"#10283A",der:["#225C76","#1D526C","#194862","#153F58","#12364D","#0F2E43","#0D273A","#0B2032","#091A2B"],egri:"rgba(143,202,230,.22)",egriK:"rgba(143,202,230,.42)",egriYazi:"#8ECAE6",egriHale:"rgba(11,29,46,.85)",kara:"#232B31",karaUzak:"#252D33",kiyi:"#8795A0",su:"#1B4A61",suCizgi:"#2F6A85",liman:"rgba(92,200,224,.10)",yapi:"#AAB6BF",yapiDolgu:"#3A454D",yazi:"#EAF3FA",yazi2:"#A3B8CA",hale:"rgba(11,22,32,.9)",denizYazi:"#8ECAE6",denizHale:"rgba(9,26,43,.8)",tehlike:"#FF776A",tehlikeDolgu:"rgba(255,119,106,.12)",tehlikeHale:"#0B1D2E",ciftlik:"#F2A592",ciftlikDolgu:"rgba(242,165,146,.16)",yasak:"rgba(213,139,224,.6)",yasakDolgu:"rgba(213,139,224,.04)",kablo:"#D58BE0",isikW:"#EDC45E",isikR:"#FF776A",isikG:"#4CD596",isikY:"#EDC45E",fener:"#EAF3FA",marina:"#5CC8E0",liman2:"#8FA6BC",barinak:"#8FD6C6",demir:"#8ECAE6",rozetYazi:"#04212A",simgeCizgi:"#EAF3FA",samR:"#FF776A",samG:"#4CD596",samY:"#EDC45E",samB:"#0B1D2E",samW:"#EAF3FA",adacik:"#AAB6BF"},gece:{bos:"#140403",der:["#3A0C08","#300A07","#270806","#1F0605","#180504","#120403","#0D0302","#090201","#060100"],egri:"rgba(200,60,40,.22)",egriK:"rgba(200,60,40,.40)",egriYazi:"#9C3A2C",egriHale:"rgba(0,0,0,.85)",kara:"#3B170D",karaUzak:"#36150C",kiyi:"#D2603E",kiyiKat:1.6,su:"#120403",suCizgi:"#5A1C14",liman:"rgba(200,60,40,.10)",yapi:"#A8382A",yapiDolgu:"#2A0906",yazi:"#D2503E",yazi2:"#8C3226",hale:"rgba(0,0,0,.9)",denizYazi:"#A8382A",denizHale:"rgba(0,0,0,.8)",tehlike:"#FF5A3C",tehlikeDolgu:"rgba(255,90,60,.14)",tehlikeHale:"#000000",ciftlik:"#E0503A",ciftlikDolgu:"rgba(224,80,58,.16)",yasak:"rgba(184,64,46,.6)",yasakDolgu:"rgba(184,64,46,.04)",kablo:"#8C3226",isikW:"#FF8A5C",isikR:"#FF5A3C",isikG:"#C8482E",isikY:"#FF8A5C",fener:"#D2503E",marina:"#B8402E",liman2:"#8C3226",barinak:"#A8382A",demir:"#A8382A",rozetYazi:"#000000",simgeCizgi:"#D2503E",samR:"#FF5A3C",samG:"#7A2A1E",samY:"#D2503E",samB:"#1A0403",samW:"#D2503E",adacik:"#A8382A"}}
 DH_TEMA.acik.poi={yemek:"#D9731F",otel:"#7556C2",alis:"#2F6FBF",saglik:"#16936B",ulasim:"#56707F",doga:"#3F8A3A",kultur:"#8B5E34",hizmet:"#68788A"}
@@ -18613,11 +18830,11 @@ for(let y=0;y<n;y++){const dy=uz(la,a+y*h,a+(y+1)*h,my)
 if(dy>=en||dy>R)continue
 const w=Math.min(en,R)/mx,x1=Math.max(0,Math.floor((lo-w-b)/h)),x2=Math.min(n-1,Math.floor((lo+w-b)/h))
 for(let x=x1,q=y*n+x1;x<=x2;x++,q++)if(K.v[q]>0!==kara0){const m=Math.hypot(uz(lo,b+x*h,b+(x+1)*h,mx),dy)
-if(m<en)en=m}}}return en<=R?en:Infinity},async izgara(la0,lo0,la1,lo1,nx,ny,enCok){const I=await index(),TS=DH_KM_TS,out=new Uint8Array(nx*ny).fill(3),T=new Map,r0=Math.floor(la0/TS+1e-9),r1=Math.floor(la1/TS-1e-9),c0=Math.floor(lo0/TS+1e-9),c1=Math.floor(lo1/TS-1e-9),is=[]
+if(m<en)en=m}}}return en<=R?en:Infinity},async izgara(la0,lo0,la1,lo1,nx,ny,enCok,yarim){const I=await index(),TS=DH_KM_TS,out=new Uint8Array(nx*ny).fill(3),T=new Map,r0=Math.floor(la0/TS+1e-9),r1=Math.floor(la1/TS-1e-9),c0=Math.floor(lo0/TS+1e-9),c1=Math.floor(lo1/TS-1e-9),is=[]
 for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const a=(r+.5)*TS,b=(c+.5)*TS,d=durum(I,a,b)
 T.set(r+"|"+c,d===1?0:d===2?1:d===0?3:null)
-if(d===3)is.push([r,c,a,b])}if(is.length>(enCok||40))return null
-await Promise.all(is.map((async([r,c,a,b])=>{const k=dhAnahtar(a,b)
+if(d===3)is.push([r,c,a,b])}if(is.length>(enCok||40)){if(!yarim)return null
+is.splice(0).forEach((([r,c])=>T.set(r+"|"+c,3)))}await Promise.all(is.map((async([r,c,a,b])=>{const k=dhAnahtar(a,b)
 try{if(!km.has(k))km.set(k,g(taban+"km/"+k+".bin").then((x=>{if(!x.ok)throw new Error("km "+k)
 return x.arrayBuffer()})).then(dhKmCoz))
 T.set(r+"|"+c,await km.get(k))}catch(e){km.delete(k)
@@ -31829,6 +32046,7 @@ XPAGES.forEach((([,key])=>{if(Array.isArray(S.settings[key]))S.settings[key]=S.s
 if(Array.isArray(S.settings.fishCards))S.settings.fishCards=[["fsol",1]].concat(S.settings.fishCards.filter(ns))
 persist()}if(S.settings&&!S.settings.blk74)blrTasi()
 if(S.settings&&!S.settings.bal74)balTasi()
+if(S.settings&&!S.settings.bgy76)bgnTasi()
 if(S.settings&&S.settings.kisayol===undefined)kisTasi()
 sayfaTemiz()
 const saved=Array.isArray(S.settings.pages)&&S.settings.pages.length?S.settings.pages:null,known=new Set(cardCat().map((c=>c.id)))
@@ -31898,7 +32116,21 @@ st.bal74=1
 if(!Array.isArray(B)||!B.length){persistQuiet()
 return}const kendi=BLCARDS.map((c=>c.id)),eski=["blc-su","blc-kural"],yeni=new Set((st.pagesSeen||[]).concat(B.map((e=>e&&e[0]))))
 st.blCards=kendi.filter((id=>B.some((e=>e&&e[0]===id))||!yeni.has(id))).map((id=>B.find((e=>e&&e[0]===id))||[id,1])).concat(B.filter((e=>e&&!kendi.includes(e[0])&&!eski.includes(e[0]))))
-persist()}function kisTasi(){const st=S.settings,L=Array.isArray(st.pages)?st.pages:[],o=L.find((p=>p&&p.id!=="bugun"&&p.id!=="takvim"))
+persist()}function bgnTasi(){const st=S.settings,E=["bgc-sst","bgc-ner"],esk=id=>E.includes(String(id).split("~")[0])
+st.bgy76=1
+let deg=false
+const L=XPAGES.map((([,k])=>[st,k])).sort(((a,b)=>(b[1]==="bgCards")-(a[1]==="bgCards"))).concat((Array.isArray(st.pages)?st.pages:[]).filter(Boolean).map((p=>[p,"cards"])),[[st,"fishCards"]]).filter((([o,k])=>Array.isArray(o[k])))
+const V=L.flatMap((([o,k])=>o[k].map(((e,i)=>e&&E.includes(e[0])?{o,k,e}:null)).filter(Boolean))),yer=V.find((x=>x.e[1]))||V[0],var1=L.some((([o,k])=>o[k].some((e=>e&&e[0]==="bgc-yer"))))
+if(yer&&!var1){const A=yer.o[yer.k]
+A[A.indexOf(A.find((e=>e&&E.includes(e[0]))))]=["bgc-yer",V.some((x=>x.e[1]))?1:0]
+deg=true}L.forEach((([o,k])=>{const n=o[k].filter((e=>!(e&&esk(e[0]))))
+if(n.length!==o[k].length){o[k]=n
+deg=true}}))
+if(Array.isArray(st.pagesSeen)&&st.pagesSeen.some(esk)){st.pagesSeen=st.pagesSeen.filter((id=>!esk(id)&&id!=="bgc-yer")).concat("bgc-yer")
+deg=true}if(Array.isArray(st.cardCopies))st.cardCopies=st.cardCopies.filter((c=>!(c&&esk(c.of))))
+if(st.cardNames)Object.keys(st.cardNames).forEach((id=>{if(esk(id))delete st.cardNames[id]}))
+if(deg)persist()
+else persistQuiet()}function kisTasi(){const st=S.settings,L=Array.isArray(st.pages)?st.pages:[],o=L.find((p=>p&&p.id!=="bugun"&&p.id!=="takvim"))
 st.kisayol=o?"s:"+o.id:""
 if(L.length&&!L.some((p=>p&&p.id==="takvim"))){const t=defDuzen().pages.find((p=>p.id==="takvim")),var1=new Set(L.concat({cards:st.fishCards||[]},XPAGES.map((([,k])=>({cards:st[k]||[]})))).flatMap((p=>(p&&p.cards||[]).map((e=>e&&e[0])))))
 if(t){t.cards=t.cards.filter((e=>!var1.has(e[0])))
@@ -32030,7 +32262,7 @@ const v=t.dataset.tabtog,s=new Set(tabsOff())
 if(t.checked)s.delete(v)
 else s.add(v)
 tabsSet([...s])}))
-const FIXED_VIEWS=["baliklar","avlar","zipkin","egi","drone","fishing","biggame","captain","rigler","envanter","daha","araclar","bakim","masraf","izkaydi","teknem","katman"]
+const FIXED_VIEWS=["baliklar","avlar","zipkin","egi","drone","fishing","biggame","captain","rigler","envanter","daha","araclar","bakim","masraf","izkaydi","teknem","katman","bgyer"]
 function renderTabbar(P){const bar=document.querySelector(".tabbar")
 if(!bar)return
 if(!bar._fixed)bar._fixed=[...bar.querySelectorAll("button[data-v]")].filter((b=>!["bugun","takvim"].includes(b.dataset.v))).map((b=>[b.dataset.v,b.outerHTML]))
@@ -32044,7 +32276,7 @@ if(isEN())[["rigler","Rigler"],["envanter","Envanter"]].forEach((([v,t])=>{const
 if(n&&n.nodeType===3&&k!==t)n.nodeValue=k}))
 bar.style.gridTemplateColumns="repeat("+bar.children.length+",minmax(0,1fr))"
 tabIsaret(cur)
-if(!TABH)tabhSync()}function tabIsaret(v){const kis=S.settings.kisayol||"",k=kis===v||kis==="s:"+v,tv=v==="takvim"?"bugun":["avlar","zipkin","egi","drone"].includes(v)?"fishing":["araclar","bakim","masraf"].includes(v)?"daha":["izkaydi","teknem","katman"].includes(v)?["araclar","daha"].includes(ui[ARC_SAYFA[v]])?"daha":ARC_EV[v]:v
+if(!TABH)tabhSync()}function tabIsaret(v){const kis=S.settings.kisayol||"",k=kis===v||kis==="s:"+v,tv=v==="takvim"?"bugun":["avlar","zipkin","egi","drone"].includes(v)?"fishing":["araclar","bakim","masraf"].includes(v)?"daha":["izkaydi","teknem","katman","bgyer"].includes(v)?["araclar","daha"].includes(ui[ARC_SAYFA[v]])?"daha":ARC_EV[v]:v
 document.querySelectorAll(".tabbar button").forEach((b=>b.setAttribute("aria-current",(b.classList.contains("kistab")?k&&!!b.dataset.kis:!k&&b.dataset.v===tv)?"page":"false")))}function pagesEditorHtml(){const L=layout(),P=L.P,FC=L.F,X=L.X,used=new Set(P.flatMap((p=>p.cards.map((e=>e[0])))).concat(FC.map((e=>e[0])),Object.values(X).flat().map((e=>e[0]))))
 const rz=id=>PKT_KART[kkIs(id)?kkOf(id):id]?pktRz(PKT_KART[kkIs(id)?kkOf(id):id]):""
 const tag=()=>""
@@ -32299,6 +32531,8 @@ window.addEventListener("load",(()=>{if(window.ALYSSA_QA)ALYSSA_QA.sil={liste:()
 const MS={n:1,ro:null,raf:0,boxes:new Set}
 const MS_FULL=new Set(["saatlik"])
 const MS_ROW=4,MS_GAP=14
+const MS_GENIS=new Set(["bgc-yer"]),msGenis=c=>MS_GENIS.has(c.dataset.card)||MS_GENIS.has(c.dataset.kof||"")
+const MS_ALT={fbite:["fpick",2,9],nerede:["fsol",2,2],fbait:["fbite",3,9],fplan:["fsol",3,9]}
 const msN=()=>{const w=window.innerWidth||document.documentElement.clientWidth,h=window.innerHeight||document.documentElement.clientHeight
 return h<560?1:w>=1150?3:w>=800?2:1}
 const MS_FLAT=new Set(["fCards","pc-fishing","pc-biggame","pc-captain","pc-zipkin","pc-egi","pc-drone"])
@@ -32307,34 +32541,78 @@ const msItems=b=>/^v-/.test(b.id)?[...b.children].flatMap((ch=>MS_FLAT.has(ch.id
 const msIsCard=c=>c.classList.contains("tcard")||c.classList.contains("rig")||c.classList.contains("igrp")||c.classList.contains("f2s")||c.classList.contains("dstep")
 const msFull=c=>!msIsCard(c)||MS_FULL.has(c.dataset.card)||MS_FULL.has(c.dataset.kof||"")
 const msKeyOf=c=>c.dataset.card||c.dataset.fam||c.id||(c.classList.contains("igrp")?"g:"+((c.querySelector(".igh b")||{}).textContent||""):c.className)
-function msSpan(c){const h=c.hidden?0:c.getBoundingClientRect().height,sp=h>0?Math.max(1,Math.ceil((h+MS_GAP)/MS_ROW)):1,v="span "+sp
+function msSpan(c){const h=c.hidden?0:c.getBoundingClientRect().height,sp=h>0?Math.max(1,Math.ceil((h+MS_GAP)/MS_ROW))+(c._msEk||0):1,v="span "+sp
 if(c.style.gridRowEnd!==v)c.style.gridRowEnd=v
-c._msH=h}function msBox(b,n,force){const on=n>1&&!b.querySelector(".calcard:not([hidden])")
+c._msH=h}function msDagit(vis,n,fis){const H=new Array(n).fill(0),K=new Map,YR={}
+let seg=[]
+const kisa=A=>{let k=0
+for(let i=1;i<n;i++)if(A[i]<A[k]-2)k=i
+return k}
+vis.forEach(((c,j)=>{const h=c.getBoundingClientRect().height+MS_GAP
+if(msFull(c)){const m=Math.max(...H)
+K.set(c,"1 / -1")
+H.fill(m+h)
+seg=[]
+return}if(msGenis(c)){const son=seg.slice(-Math.min(seg.length,n>3?5:n>2?7:10)),S0=H.slice(),ard=vis.slice(j+1).filter((x=>!msFull(x)&&!msGenis(x))).slice(0,8).map((x=>x.getBoundingClientRect().height+MS_GAP)),top=Math.pow(n,son.length)
+son.forEach((q=>{S0[q.k]-=q.h}))
+let en=null
+for(let t=0;t<top;t++){const A=S0.slice(),Y=[]
+let u=t,f=0
+for(const q of son){const k=u%n
+u=u/n|0
+A[k]+=q.h
+Y.push(k)
+if(k!==q.k)f++}for(let a=0;a<n-1;a++){const d=Math.abs(A[a]-A[a+1]),E=A.slice()
+E[a]=E[a+1]=Math.max(A[a],A[a+1])+h
+for(const x of ard)E[kisa(E)]+=x
+const m=d*4+Math.max(...E)-Math.min(...E)*.25+f*3
+if(!en||m<en.m)en={m,A,Y,a}}}son.forEach(((q,i)=>{q.k=en.Y[i]
+K.set(q.c,String(q.k+1))}))
+K.set(c,en.a+1+" / span 2")
+const m=Math.max(en.A[en.a],en.A[en.a+1])
+en.A.forEach(((v,i)=>{H[i]=v}))
+H[en.a]=H[en.a+1]=m+h
+seg=[]
+return}const al=fis&&MS_ALT[c.dataset.card],k=al&&n>=al[1]&&n<=al[2]&&YR[al[0]]!=null?YR[al[0]]:kisa(H)
+YR[c.dataset.card]=k
+K.set(c,String(k+1))
+H[k]+=h
+seg.push({c,h,k})}))
+return K}function msDenge(b){const V=msItems(b).filter((c=>c.nodeType===1&&c.tagName!=="SCRIPT"&&c.style.gridColumn)),i=V.findIndex((c=>msGenis(c)&&!c.hidden&&c._msH>0))
+V.forEach((c=>{c._ek0=c._msEk||0
+c._msEk=0}))
+b._msDel=0
+if(i>0){const a=parseInt(V[i].style.gridColumn,10),S={}
+V.slice(0,i).forEach((c=>{if(!(c._msH>0))return
+const g=c.style.gridColumn,sp=Math.ceil((c._msH+MS_GAP)/MS_ROW)
+if(/-1$/.test(g)){Object.keys(S).forEach((k=>delete S[k]))
+return}(S[g]=S[g]||{t:0,L:[]}).t+=sp
+S[g].L.push(c)}))
+const p=S[a],q=S[a+1],f=(p?p.t:0)-(q?q.t:0),kis=f>0?q:p,n=Math.abs(f)
+if(n*MS_ROW>60)b._msDel=n*MS_ROW
+else if(n&&kis)kis.L.forEach(((c,j,L)=>{c._msEk=Math.floor(n*(j+1)/L.length)-Math.floor(n*j/L.length)}))
+else if(n)b._msDel=n*MS_ROW}V.forEach((c=>{if(c._ek0!==c._msEk)msSpan(c)}))}function msBox(b,n,force){const on=n>1&&!b.querySelector(".calcard:not([hidden])")
 const cards=msItems(b).filter((c=>c.nodeType===1&&c.tagName!=="SCRIPT"))
 if(!on){if(b.classList.contains("ms")){b.classList.remove("ms")
 cards.forEach((c=>{c.style.gridColumn=""
 c.style.gridRowEnd=""
+c._msEk=0
 if(MS.ro)MS.ro.unobserve(c)}))
 b._msKey=""
 MS.boxes.delete(b)}return}if(b.offsetParent===null)return
 const fresh=!b.classList.contains("ms")
 if(fresh){b.classList.add("ms")
-cards.forEach((c=>{c.style.gridColumn=msFull(c)?"1 / -1":"1"}))}b.style.setProperty("--msn",n)
+cards.forEach((c=>{c.style.gridColumn=msFull(c)?"1 / -1":msGenis(c)?"1 / span 2":"1"}))}b.style.setProperty("--msn",n)
+const gen=cards.filter((c=>!c.hidden&&msGenis(c)))
+gen.forEach((c=>{if(c.clientWidth)c.classList.toggle("genis",c.clientWidth>=640)}))
 const vis=cards.filter((c=>!c.hidden&&c.getBoundingClientRect().height>0))
 const key=n+"|"+vis.map(msKeyOf).join(",")
-if(force||fresh||b._msKey!==key||vis.some((c=>!c.style.gridColumn))){b._msKey=key
-const H=new Array(n).fill(0)
-vis.forEach((c=>{const h=c.getBoundingClientRect().height+MS_GAP
-if(msFull(c)){const m=Math.max(...H)
-c.style.gridColumn="1 / -1"
-H.fill(m+h)
-return}let k=0
-for(let i=1;i<n;i++)if(H[i]<H[k]-2)k=i
-c.style.gridColumn=String(k+1)
-H[k]+=h}))}cards.forEach((c=>{msSpan(c)
+if(force||fresh||b._msKey!==key||gen.length&&b._msDel>60||vis.some((c=>!c.style.gridColumn))){b._msKey=key
+msDagit(vis,n,b.id==="v-fishing").forEach(((g,c)=>{c.style.gridColumn=g}))}cards.forEach((c=>{msSpan(c)
 if(MS.ro&&!c._msObs){MS.ro.observe(c)
 c._msObs=1}}))
-MS.boxes.add(b)}const msPageOf=b=>{const v=b.closest("section.view")
+if(gen.length||b._msGen){b._msGen=gen.length
+msDenge(b)}MS.boxes.add(b)}const msPageOf=b=>{const v=b.closest("section.view")
 return v?v.id.replace(/^v-/,""):""}
 function msWant(pg){const auto=msN(),st=S&&S.settings||{},p=st.msPage&&st.msPage[pg],g=p&&p!=="gen"?p:st.msCols
 if(!g||g==="oto"||(window.innerHeight||999)<560)return auto
@@ -32343,9 +32621,12 @@ if(n!==MS.n){MS.n=n
 force=true}document.body.classList.toggle("ms2",n>=2)
 document.body.classList.toggle("ms3",n>=3)
 if(!MS.ro&&n>1&&"ResizeObserver"in window)MS.ro=new ResizeObserver((ents=>{let re=false
+const G=new Set
 ents.forEach((e=>{const c=e.target,old=c._msH||0,h=e.contentRect.height
 if(old<1!==h<1)re=true
-msSpan(c)}))
+msSpan(c)
+MS.boxes.forEach((b=>{if(b._msGen&&b.contains(c))G.add(b)}))}))
+G.forEach(msDenge)
 if(re)msSoon(false)}))
 msBoxes().forEach((b=>{try{msBox(b,b.closest("#sheet")?Math.min(msN(),2):msWant(msPageOf(b)),force)}catch(e){}}))
 document.body.classList.toggle("mspg",n>1)}function msSoon(force){cancelAnimationFrame(MS.raf)
@@ -32581,7 +32862,7 @@ x.bottom=bed.bottom
 x.bottomAuto=true
 delete x.bottomTried}else x.bottomTried=Date.now()
 persist()
-try{indexAll()}catch(e){}renderTop()}),(()=>{})).then((()=>{DIP_SOR.is=null}))}const CIZ={today:()=>renderToday(),fishing:()=>renderFishing(),baliklar:()=>renderBaliklar(),takvim:()=>renderCalendar(),avlar:()=>renderCatches(),rigler:()=>renderRigs(),envanter:()=>renderInventory(),daha:()=>renderMore(),biggame:()=>renderBigGame(),captain:()=>renderCaptain(),araclar:()=>renderAraclar(),bakim:()=>renderBakim(),masraf:()=>renderMasraf(),izkaydi:()=>renderIzkaydi(),teknem:()=>renderTeknem(),katman:()=>renderKatman(),zipkin:()=>renderZipkin(),modlar:()=>renderModes(),rapor:()=>renderRapor()}
+try{indexAll()}catch(e){}renderTop()}),(()=>{})).then((()=>{DIP_SOR.is=null}))}const CIZ={today:()=>renderToday(),fishing:()=>renderFishing(),baliklar:()=>renderBaliklar(),takvim:()=>renderCalendar(),avlar:()=>renderCatches(),rigler:()=>renderRigs(),envanter:()=>renderInventory(),daha:()=>renderMore(),biggame:()=>renderBigGame(),captain:()=>renderCaptain(),araclar:()=>renderAraclar(),bakim:()=>renderBakim(),masraf:()=>renderMasraf(),izkaydi:()=>renderIzkaydi(),teknem:()=>renderTeknem(),katman:()=>renderKatman(),bgyer:()=>renderBgyer(),zipkin:()=>renderZipkin(),modlar:()=>renderModes(),rapor:()=>renderRapor()}
 const CIZ_SEC={hava:"today",balik:"fishing",takvim:"takvim",cap:"captain",bg:"biggame",blk:"baliklar",zpk:"zipkin",egk:"modlar",drk:"modlar"},CIZ_KART={avrapor:"rapor",nerede:"rapor","cpc-gunes":"captain","cpc-chk":"captain","cpc-bagla":"captain"},CIZ_SAYFA={bugun:"today",egi:"modlar",drone:"modlar"},KIRLI=new Set
 let CIZ_AC=0
 function kartCiz(id){const o=String(id).split("~")[0]
@@ -32620,8 +32901,8 @@ LAY.v=null}cizBosta(2500)
 if(typeof pnavBuild==="function")requestAnimationFrame(pnavBuild)
 if(typeof msSoon==="function")msSoon(false)
 if(S.settings.notif&&S.settings.notif.on)ntfSoon()
-if(gnbCfg().on)gnbYakinda()}const KOYU_V=["biggame","captain","izkaydi","teknem"]
-const VIEWS=["bugun","takvim","baliklar","avlar","fishing","biggame","captain","rigler","envanter","daha","araclar","bakim","masraf","izkaydi","teknem","katman"]
+if(gnbCfg().on)gnbYakinda()}const KOYU_V=["biggame","captain","izkaydi","teknem","bgyer"]
+const VIEWS=["bugun","takvim","baliklar","avlar","fishing","biggame","captain","rigler","envanter","daha","araclar","bakim","masraf","izkaydi","teknem","katman","bgyer"]
 const isView=v=>isUserPage(v)||FIXED_VIEWS.includes(v)
 function show(v){LAY.on++
 try{show0(v)}finally{LAY.on--
@@ -32634,7 +32915,7 @@ document.body.dataset.pv=v
 if(pageHasCal(v)&&CAL_DIRTY)KIRLI.add("takvim")
 tabIsaret(v)
 if(v==="fishing"&&ui.view!=="fishing"){PART_N++
-KIRLI.add("fishing")}if(["baliklar","daha","araclar","bakim","masraf","avlar","izkaydi","teknem","katman"].includes(v))KIRLI.add(v)
+KIRLI.add("fishing")}if(["baliklar","daha","araclar","bakim","masraf","avlar","izkaydi","teknem","katman","bgyer"].includes(v))KIRLI.add(v)
 if(v==="takvim"&&ui.view!=="takvim"&&!ALT.pop&&!(history.state&&history.state.view==="takvim"))altIt({view:v})
 ui.view=v
 altTopla(v)
@@ -33543,7 +33824,6 @@ document.querySelectorAll("#hHead td.selh").forEach((c=>c.classList.remove("selh
 if(!off)document.querySelectorAll("#hScroll tr, #hScroll2 tr, #hHead tr").forEach((tr=>{const c=tr.cells[ci]
 if(c&&c.tagName==="TD"&&!c.classList.contains("graph")&&tr.cells.length===hrow.cells.length)c.classList.add("selh")}))}if(window.ALYSSA_QA)Object.assign(window.ALYSSA_QA,{reelKat,reelInfo,rodOfVar,rodVars,gearCat:()=>(gearCat(),GEARCAT&&GEARCAT.length),katDump:c=>(gearCat(),GEARCAT.filter((e=>!c||e.cat===c)).map((e=>({id:e.id,brand:e.brand,model:e.model,typ:e.typ,sizes:e.sizes||[],src:e.src||null}))))})
 if(window.ALYSSA_QA)Object.assign(window.ALYSSA_QA,{gnb:{plan:gnbPlan,olay:gnbOlay,ornek:gnbOrnek,kur:gnbKur,sayfa:()=>openMore("bildirim"),gun:()=>days()}})
-if(window.ALYSSA_QA)Object.assign(window.ALYSSA_QA,{bgnTest:D=>{BGN_TEST=D},bgnZones})
 if(window.ALYSSA_QA)Object.assign(window.ALYSSA_QA,{ciz:CIZ,kirli:()=>[...KIRLI],renderAll:()=>renderAll(),cizGerek})
 if(window.ALYSSA_QA)Object.assign(window.ALYSSA_QA,{persist:()=>persist(),cb:()=>CB,lsFull:()=>LS_FULL,layout:()=>layout(),pagesSave})
 if(window.ALYSSA_QA)Object.assign(window.ALYSSA_QA,{glass:(g,t)=>{S.settings.glassCard=g
