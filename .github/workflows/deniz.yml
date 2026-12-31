@@ -63,3 +63,25 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=github-pages&per_page=100" \
             --jq '.artifacts | sort_by(.created_at) | reverse | .[2:][].id' | while read -r I; do
               gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$I" && echo "silindi: $I"; done
+  # Aynı paket Cloudflare'a da çıkar: yeni.barbossa.com.tr (deneme adresi). Hata verirse canlı yayını (deploy) etkilemez.
+  # Dosyalar ve kod: hatti/cloudflare. Anahtarlar bu deponun Secrets'ında; işe pull_request tetiği ekleme.
+  cloudflare:
+    needs: build
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+      - name: Haritalar R2'ye, site Worker'a
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: bash hatti/cloudflare/yayin.sh

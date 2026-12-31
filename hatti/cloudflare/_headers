@@ -1,0 +1,11 @@
+/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=600
+/satis/*
+  Cache-Control: no-transform
+/sifre/*
+  Cache-Control: no-transform
+https://yeni.barbossa.com.tr/*
+  X-Robots-Tag: noindex
+https://barbossa-app.ktopdal.workers.dev/*
+  X-Robots-Tag: noindex

@@ -1,0 +1,16 @@
+// Sitenin Cloudflare kopyası (yeni.barbossa.com.tr). Alan adı bağlantısı Cloudflare panelinden yapıldı; buraya routes yazma.
+// Dosyalar "assets"ten, harita karoları (*.pmtiles) R2 kovasından gelir. İş akışı: hatti/github/deniz.yml, "cloudflare" işi.
+{
+  "name": "barbossa-app",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../../_cf",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/deniz/v1/harita/*.pmtiles"]
+  },
+  "r2_buckets": [{ "binding": "DENIZ", "bucket_name": "barbossa-deniz" }]
+}
