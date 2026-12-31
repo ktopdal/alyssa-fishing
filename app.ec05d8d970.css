@@ -3353,6 +3353,8 @@ body.notop #v-rigler #sysTools>.tiles,body.notop #v-envanter #invSeg>.tiles{padd
 .bg-legal b{display:block;font:700 14px/1.3 var(--display);margin-bottom:1px}
 .bg-legal small{display:block;margin-top:3px;color:var(--bgmut,#8FA6BC);font-size:11.5px}
 .bg-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+.bg-lgen{display:block;margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14)}.bg-lgen>span{display:block;position:relative;padding-left:13px}.bg-lgen>span+span{margin-top:4px}.bg-lgen>span::before{content:'';position:absolute;left:1px;top:.58em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6}
 .bg-legal.no{border-color:rgba(255,104,104,.72)}.bg-legal.no svg,.bg-legal.no b{color:#FF9A9A}
 .bg-legal.ok{border-color:rgba(75,227,138,.6)}.bg-legal.ok svg,.bg-legal.ok b{color:#7EF0AE}
 .bg-legal.unk{border-color:rgba(242,176,74,.6)}.bg-legal.unk svg,.bg-legal.unk b{color:#F6C46B}
