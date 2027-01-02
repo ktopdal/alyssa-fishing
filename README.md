@@ -11,4 +11,4 @@ Pusula sayfasının arka planı: Piri Reis’in 1513 tarihli dünya haritası (k
 Harita verileri: © OpenStreetMap katkıcıları (Nominatim, Overpass), OpenSeaMap, EMODnet Bathymetry, Geology ve Seabed Habitats (EUSeaMap), Esri uydu görüntüsü.
 Takım danışmanı, kullanıcının kendi yapay zekâ anahtarıyla doğrudan sağlayıcıya sorar; anahtar yalnız kullanıcının cihazında durur.
 
-© 2026 Barbossa Mühendislik San. ve Tic. Ltd. Şti. (Seferihisar, İzmir) · Barbossa: Navigator · Weather · Fishing. Tüm hakları saklıdır.
+© 2027 Barbossa Mühendislik San. ve Tic. Ltd. Şti. (Seferihisar, İzmir) · Barbossa: Navigator · Weather · Fishing. Tüm hakları saklıdır.
